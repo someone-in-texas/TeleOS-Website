@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-rounded, system-ui, sans-serif;
+  font-synthesis: none;
+  color: #fff;
+  background: #020e35;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2vh 0 13vh;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("assets/twilight.webp") 94% 35% / cover no-repeat;
+}
+
+.intro {
+  width: 58%;
+  text-align: center;
+  text-shadow: 0 3px 18px #01123e80;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  margin: 0;
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-size: clamp(2.25rem, 8vw, 10rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+h1 img {
+  width: 1.56em;
+  height: auto;
+}
+
+p {
+  margin: 0.25em 0 1.35em;
+  font-size: clamp(1.125rem, 2.15vw, 2.75rem);
+  font-weight: 500;
+  color: #e2edff;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.35em;
+  border-radius: 2em;
+  background: linear-gradient(#fff, #e3efff);
+  color: #0c1944;
+  box-shadow: 0 4px 18px #000d364d;
+  font-size: clamp(1rem, 1.3vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+a img {
+  width: 1.35em;
+  height: auto;
+}
+
+a svg {
+  width: 0.95em;
+  height: auto;
+}
+
+a:focus-visible {
+  outline: 3px solid #76fcff;
+  outline-offset: 5px;
+}
+
+a:hover {
+  background: #fff;
+  box-shadow: 0 0 28px #78eaff66;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, a svg {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  a:hover {
+    transform: translateY(-2px);
+  }
+
+  a:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Stack the sky below the text and blend its top edge into the star field. */
+@media (max-aspect-ratio: 11/10), (max-width: 30rem) {
+  main {
+    grid-template-rows: minmax(min-content, 43svh) 1fr;
+    padding: 0;
+    background: url("assets/twilight.webp") left top / auto 130% no-repeat;
+  }
+
+  main::before {
+    position: static;
+    grid-row: 2;
+    align-self: stretch;
+    margin-top: -9svh;
+    min-height: 43vw;
+    background-position: right 36%;
+    mask-image: linear-gradient(transparent, black 23%);
+  }
+
+  .intro {
+    width: auto;
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, min(15vw, 9.5svh), 5.8rem);
+  }
+
+  p {
+    font-size: clamp(1.125rem, min(5.4vw, 3.25svh), 2rem);
+  }
+}
