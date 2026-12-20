@@ -1,0 +1,42 @@
+## Start with a short round {#loop}
+
+Write down one change you can see or feel. With [Orbit Tap](/make-games/#iterate), try a wider target. Play the same speed before and after. Watch the light near each edge of the arc and check that the score agrees with what you saw.
+
+1. Save the game files. If you use a build tool, regenerate the web output in the game’s own folder.
+2. Open the built entry in a browser. Test the first input, a full round, a loss and a restart. Check for missing files in the browser console.
+3. In TeleOS, save your progress and close the old game. Choose **All Games → Refresh Library**, then launch it again. **Resume Game** returns to the old document.
+
+You can repeat this loop without rebuilding TeleOS. Keep your project’s own checks alongside its source.
+
+## Check the controls {#input}
+
+- Start from the title using only a keyboard, then only a gamepad. Try a quick tap, a long press and two buttons together.
+- Try each supported seat. Swap Player 1 in **Controllers → Change Order**. Disconnect a pad with the stick held, reconnect it and release the stick.
+- On a multiplayer game, check joining, leaving, rematches and the return to solo play. A hidden seat should have no effect.
+- Try a pad without rumble. Provide a visible cue when a vibration would normally signal a hit.
+
+## Suspend and recover {#suspend}
+
+Start a timed action, hold a direction and press **⌘H**. Release the control on Home and wait a few seconds. Open a log or check your photos. Press **⌘H** again. The timer should pick up where you left off, with the direction released and audio playing once.
+
+Save in a disposable slot. Close the game and open it again. Verify the save, then repeat with the new build under the same ID. Check missing and older save formats with test data. Keep the player’s real progress intact.
+
+[Runtime and save examples](/developers/lifecycle/#saves)
+
+## Try a TV and a small window {#display}
+
+Play from the sofa. Check the score, subtitles, focus indicator and restart control. Try a narrow window and a large screen. Enter full screen with **⌃⌘F** and verify that file import and export are unavailable until you return to a window. Check [TV scaling](/tv/#full-screen) if you use a reference width.
+
+## Check the release {#release}
+
+Unpack the finished ZIP into a fresh location. Use an isolated test library or keep just one active copy of that ID. Open the packaged folder and check its cover, title, controls, log and entry. Play offline if the game uses the default network policy. Make sure it works with the development server stopped.
+
+For console contributors, the [Mac project’s testing guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/TESTING.md) explains isolated test stores and simulated controllers. These checks complement playing your own game with real hardware.
+
+If you tested a release in the player’s regular library, use **Game Details → Mark as Unread** to restore its update dot. This keeps existing play history. The equivalent command uses the manifest ID.
+
+```sh
+"$HOME/Applications/TeleOS.app/Contents/MacOS/TeleOS" --mark-unread example.orbit-tap
+```
+
+[Package your game](/developers/publishing/#zip)

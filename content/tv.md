@@ -1,0 +1,47 @@
+[[tv]]
+
+## Set up before you sit down {#setup}
+
+[Install TeleOS](/install/) and open it in a window. Add your games, pair controllers and check the seat order while you still have the mouse and keyboard nearby. Start with Comet Run if you want to test the setup together.
+
+## Connect your display {#display}
+
+### Mirror with AirPlay {#airplay}
+
+1. Connect your Mac and an AirPlay-compatible TV or Apple TV to the same Wi-Fi network.
+2. On the Mac, choose **Control Center → Screen Mirroring** and select the TV.
+3. Enter the code if one appears. Choose to mirror the Mac display. Open TeleOS and switch to full screen.
+
+If the screen is missing from the list, check [Apple’s AirPlay guide](https://support.apple.com/guide/mac-help/mchld7e543a0/mac).
+
+### Connect by cable {#cable}
+
+Connect the Mac to a compatible TV input using the right display cable or adapter for your Mac. Select that input on the TV. If you use an extended desktop, move the TeleOS window onto the TV before entering full screen. Check the Mac’s audio output if sound still plays through the laptop.
+
+## Go full screen {#full-screen}
+
+Use **⌃⌘F**, the green window button or the display icon on Home. You can turn on automatic full-screen startup in Settings. **TV scaling** makes menus larger in games that declare a reference width. Games can also handle their own scaling.
+
+In full screen, you can play, save normally, capture photos, test gamepads and change their order. Use a mouse or keyboard to switch back to a window for pairing a new pad, adding a game, importing files or installing updates. A gamepad cannot toggle the display mode.
+
+## Gather up to four players {#multiplayer}
+
+Open **Controllers**. Wake each paired pad with a button, then release the controls. In **Change Order**, press **X** on the pad you want as Player 1. The first player slots go to the game, up to its declared limit.
+
+![Four players ready on the Comet Run grid](/assets/screens/comet-grid.webp)
+
+1. Choose **Comet Run → Quick Race**. Pick a world and a 60- or 150-second race.
+2. Select **Start together**. Other players press **A** to join or **B** to leave.
+3. Player 1 selects **Start race**. Steer with the stick or D-pad. Tap **A** to boost.
+
+Prefer to join mid-race? Choose **Fly now** and let new players press **A** when ready. [See the full Comet Run guide](/docs/comet-run/#race).
+
+## Pause for a handoff {#handoff}
+
+Press **Home** on the controller. If it has no usable Home button, press **Menu + View** together. TeleOS keeps one game in memory while you change players, browse photos or check play time. Choose **Resume Game** to continue.
+
+## End game night {#power-off}
+
+Save in the game first. Return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. The app tries to put supported controllers to sleep before quitting. Your Mac stays on. Ordinary **⌘Q** leaves controller power alone.
+
+[Pairing and player order](/docs/controllers/) · [Keyboard shortcuts](/docs/controls/)

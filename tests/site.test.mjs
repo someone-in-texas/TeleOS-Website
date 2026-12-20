@@ -1,0 +1,319 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { relative, sep } from 'node:path'
+import { DOMParser, parseHTML } from 'linkedom'
+import { unzipSync } from 'fflate'
+import { guides, installPrompt, gamePrompt, repo, screens, site, variants, worlds } from '../src/catalog.mjs'
+import { agentFiles, linkHeader, questions } from '../src/discovery.mjs'
+import { manifest } from '../static/assets/manifest.js'
+import { preview } from '../scripts/serve.mjs'
+
+const read = name => readFileSync('dist' + name, 'utf8')
+const xml = data => new DOMParser().parseFromString(data, 'application/xml')
+const files = new Set(readdirSync('dist', {recursive:true,withFileTypes:true})
+  .filter(item => item.isFile())
+  .map(item => '/' + relative('dist',item.parentPath+sep+item.name).split(sep).join('/')))
+const pages = new Map([...files].filter(file => file.endsWith('.html')).map(file => [
+  file.replace(/index\.html$/, ''), parseHTML(read(file)).document,
+]))
+
+function checkLink(source, href) {
+  assert.ok(href && !href.startsWith('javascript:'), source)
+  const {pathname,origin,hash} = new URL(href, site + source)
+  if (origin !== site) return
+  const dest = decodeURIComponent(pathname)
+  const file = dest.endsWith('/') ? dest+'index.html' : dest
+  assert.ok(files.has(file), `${source} links to missing ${file}`)
+  if (hash) assert.ok(pages.get(dest)?.getElementById(hash.slice(1)), `${source} links to missing ${href}`)
+}
+
+test('every static destination is reachable, with correct filename case and fragment', () => {
+  const visited = new Set(['/'])
+  for (const path of visited) {
+    const doc = pages.get(path)
+    for (const el of doc.querySelectorAll('a[href], iframe[src]')) {
+      const url = new URL(el.getAttribute('href') || el.getAttribute('src'), site + path)
+      if (url.origin === site && pages.has(url.pathname)) visited.add(url.pathname)
+    }
+  }
+  for (const [url,doc] of pages) {
+    if (url !== '/404.html') assert.ok(visited.has(url), 'Orphan page ' + url)
+    const ids = [...doc.querySelectorAll('[id]')].map(node => node.id)
+    assert.equal(ids.length, new Set(ids).size, 'Duplicate id in ' + url)
+    assert.equal(doc.querySelectorAll('main h1').length, 1, url)
+    for (const attr of ['href','src','poster','data-src','data-poster','data-captions','data-share','data-download']) {
+      for (const node of doc.querySelectorAll('[' + attr + ']')) {
+        const value = node.getAttribute(attr)
+        if (attr === 'data-share' && !value) continue
+        checkLink(url, value)
+      }
+    }
+    for (const node of doc.querySelectorAll('[data-image]')) checkLink(url,'/assets/screens/' + node.dataset.image + '.webp')
+    for (const node of doc.querySelectorAll('[data-copy]')) assert.equal(doc.querySelectorAll(node.dataset.copy).length,1,url)
+    for (const node of doc.querySelectorAll('img')) assert.ok(node.matches('[alt][width][height]'),url+' needs alt and dimensions')
+  }
+  for (const css of [...files].filter(file => file.endsWith('.css'))) {
+    for (const match of read(css).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) checkLink(css,match[1])
+  }
+})
+
+test('every external link opens in an isolated new tab and internal links stay local', () => {
+  const external = new Set()
+  const placeholder = parseHTML(readFileSync('public/index.html','utf8')).document
+  for (const [url,doc] of [...pages,['/public/',placeholder]]) {
+    for (const link of doc.querySelectorAll('a')) {
+      const dest = new URL(link.getAttribute('href'),site+url)
+      if (dest.origin === site) {
+        assert.ok(!link.hasAttribute('target'),url+' → '+dest)
+        continue
+      }
+      external.add(dest.href)
+      assert.equal(dest.protocol,'https:')
+      assert.equal(link.getAttribute('target'),'_blank',url+' → '+dest)
+      assert.match(link.getAttribute('rel'),/\bnoopener\b/)
+      assert.match(link.getAttribute('rel'),/\bnoreferrer\b/)
+      assert.match(link.getAttribute('aria-label'),/opens in a new tab/)
+    }
+  }
+  assert.ok(external.size > 5)
+})
+
+test('pages have unique titles, canonical routes and share metadata', () => {
+  const sitemap = xml(read('/sitemap.xml'))
+  const urls = [...sitemap.querySelectorAll('loc')].map(el=>el.textContent)
+  assert.deepEqual(urls.sort(), [...pages.keys()].filter(url=>url!=='/404.html').map(url=>site+url).sort())
+  const titles = new Set()
+  for (const [url,doc] of pages) {
+    assert.ok(doc.title && !titles.has(doc.title),doc.title)
+    titles.add(doc.title)
+    assert.ok(doc.querySelector('meta[name=description]').getAttribute('content'))
+    assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'),site + url)
+    assert.equal(doc.querySelector('meta[property="og:url"]').getAttribute('content'),site + url)
+    checkLink(url,doc.querySelector('meta[property="og:image"]').getAttribute('content'))
+    for (const item of ['title','description','image','image:alt']) {
+      assert.equal(doc.querySelector(`meta[name="twitter:${item}"]`).getAttribute('content'),
+        doc.querySelector(`meta[property="og:${item}"]`).getAttribute('content'),url)
+    }
+    assert.equal(doc.querySelectorAll('meta[name=robots]').length,1)
+    const first = Buffer.from(doc.toString()).subarray(0,1024).toString()
+    for (const [href,type] of agentFiles) {
+      assert.ok(first.includes(`href="${href}"`),url+' early discovery of '+href)
+      assert.ok(doc.head.querySelector(`link[rel=help][href="${href}"][type="${type}"]`),url)
+    }
+    const ld = doc.querySelector('script[type="application/ld+json"]')
+    if (url==='/404.html') { assert.equal(ld,null); continue }
+    const data = JSON.parse(ld.textContent)
+    assert.equal(data['@context'],'https://schema.org')
+    const graph = data['@graph']
+    const web = graph.find(entry=>entry['@id']===site+url+'#page')
+    assert.equal(web.url, site+url)
+    assert.equal(web.description,doc.querySelector('meta[name=description]').getAttribute('content'))
+    assert.ok(web.relatedLink.includes(site+'/agents.md'))
+    if (url==='/') {
+      assert.equal(graph.find(entry=>entry['@type']==='WebSite').name,'TeleOS')
+      assert.equal(graph.find(entry=>entry['@type']==='SoftwareSourceCode').codeRepository,repo)
+    } else {
+      const crumbs = web.breadcrumb.itemListElement
+      assert.equal(crumbs.at(-1).item,site+url)
+      for (const {item} of crumbs) checkLink(url,item)
+    }
+    if (guides.some(g=>g.url===url)) {
+      assert.equal(web.mainEntity['@type'],'TechArticle')
+      assert.deepEqual(web.mainEntity.hasPart.map(section=>section.url),
+        [...doc.querySelectorAll('.prose h2,.prose h3')].map(node=>site+url+'#'+node.id))
+      assert.equal(web.mainEntity.encoding.contentUrl,site+doc.querySelector('[rel=alternate]').getAttribute('href'))
+    }
+  }
+  assert.equal(pages.get('/404.html').querySelector('meta[name=robots]').getAttribute('content'),'noindex')
+})
+
+test('each guide heading has a copyable, searchable anchor and a table of contents link', () => {
+  const data = JSON.parse(read('/assets/search.json'))
+  const indexed = new Set(data.map(item=>item.url))
+  assert.equal(indexed.size,data.length)
+  for (const url of indexed) checkLink('/',url)
+  for (const {url,markdown} of guides) {
+    const doc = pages.get(url)
+    assert.equal(doc.querySelector('link[rel=alternate]').getAttribute('href'),markdown)
+    const headers = doc.querySelectorAll('.prose h2, .prose h3')
+    assert.ok(headers.length, url)
+    for (const el of headers) {
+      const id = el.id
+      assert.match(id,/^[a-z0-9-]+$/)
+      assert.equal(el.querySelector('a[data-section]').getAttribute('href'),'#'+id)
+      assert.equal(doc.querySelectorAll('.toc nav a[href="#'+id+'"]').length,1)
+      assert.equal(doc.querySelectorAll('.mobile-doc-nav a[href="#'+id+'"]').length,1)
+      assert.ok(indexed.has(url+'#'+id),url+'#'+id)
+    }
+  }
+})
+
+test('agent index, plain Markdown and HTML share working links and matching prompts', () => {
+  const all = read('/llms-full.txt')
+  const contents = read('/llms.txt')
+  for (const source of ['/index.md','/agents.md']) {
+    const start = read(source).slice(0,1024)
+    assert.ok(start.includes('www.teleos.games'))
+    assert.ok(start.includes(repo))
+    assert.ok(start.includes('/docs/agent-install-instructions.md'))
+  }
+  assert.ok(contents.slice(0,512).includes(site+'/agents.md'))
+  assert.ok(all.startsWith(read('/index.md')))
+  for (const path of ['/index.md','/llms.txt','/overview/index.md']) {
+    for (const [,link] of read(path).matchAll(/\]\(([^)]+)\)/g)) checkLink(path,link)
+  }
+  for (const [id,question,answer] of questions) {
+    const el = pages.get('/').getElementById(id)
+    assert.equal(el.querySelector('summary').textContent.trim(),question)
+    assert.equal(el.querySelector('p').textContent,answer)
+    assert.ok(all.includes(answer))
+  }
+  for (const {markdown,title} of guides) {
+    const text = read(markdown)
+    assert.ok(text.startsWith('# '+title))
+    assert.ok(contents.includes(site + markdown))
+    assert.ok(all.includes(text))
+    assert.doesNotMatch(text,/\[\[\w+\]\]|\{\{\w+\}\}|\{#[a-z-]+\}/)
+    for (const [,link] of text.matchAll(/\]\(([^)]+)\)/g)) {
+      assert.match(link,/^https:\/\//)
+      checkLink(markdown,link)
+    }
+  }
+  assert.equal(pages.get('/').querySelector('#install-prompt').textContent,installPrompt)
+  assert.equal(pages.get('/install/').querySelector('.prompt code').textContent,installPrompt)
+  for (const prompt of [installPrompt,gamePrompt]) assert.ok(read('/agents.md').includes(prompt))
+})
+
+test('tour navigation is circular and every world has a direct link', () => {
+  for (const {id,url} of [...screens,...worlds]) {
+    const doc = pages.get(url)
+    const i = screens.findIndex(item=>item.id===id)
+    assert.equal(doc.querySelector('.screen-list [aria-current]').getAttribute('href'),screens[i].url)
+    assert.equal(doc.querySelector('[data-prev]').getAttribute('href'),screens.at(i-1).url)
+    assert.equal(doc.querySelector('[data-next]').getAttribute('href'),screens[(i+1)%screens.length].url)
+    if (url !== screens[i].url) assert.equal(doc.querySelector('.worlds [aria-current]').getAttribute('href'),url)
+  }
+})
+
+test('each starter ZIP has two offline files, a unique ID and the selected rule', () => {
+  const ids = new Set()
+  for (const {download,suffix,arc} of variants) {
+    const archive = unzipSync(readFileSync('dist'+download))
+    const names = Object.keys(archive)
+    const folder = names[0].split('/')[0] + '/'
+    assert.deepEqual(names.sort(),[folder+'cartridge.xml',folder+'index.html'])
+    const html = Buffer.from(archive[folder+'index.html']).toString()
+    const source = Buffer.from(archive[folder+'cartridge.xml']).toString()
+    const original = readFileSync('static/examples/orbit-tap/index.html','utf8')
+    assert.equal(html,original.replace('const defaultArc = 64','const defaultArc = '+arc))
+    assert.equal(pages.get('/examples/orbit-tap/').body.innerHTML,parseHTML(original).document.body.innerHTML)
+    assert.ok(html.includes('const defaultArc = '+arc))
+    if (!suffix) assert.equal(source,read('/examples/orbit-tap/cartridge.xml'))
+    const doc = xml(source)
+    assert.equal(doc.querySelector('cartridge').getAttribute('schema'),'1')
+    assert.equal(doc.querySelector('runtime').getAttribute('network'),'offline')
+    ids.add(doc.querySelector('cartridge').getAttribute('id'))
+  }
+  assert.equal(ids.size,variants.length)
+})
+
+test('manifest XML escapes display text, validates identifiers and constrains input', () => {
+  const valid = {title:'Joy < & > "🌙"',id:'studio.moon-2',players:'4',root:'dist'}
+  const doc = xml(manifest(valid))
+  assert.equal(doc.querySelector('title').textContent,valid.title)
+  assert.equal(doc.querySelector('cartridge').getAttribute('id'),valid.id)
+  assert.equal(doc.querySelector('players').getAttribute('max'),'4')
+  assert.equal(doc.querySelector('runtime').getAttribute('root'),'dist')
+  assert.equal(doc.querySelector('runtime').getAttribute('entry'),'index.html')
+  const invalid = {id:['','Upper','a..b','a.-b','a.b-','0.a','a.x_y','a'.repeat(64),'a'.repeat(60)+'.'+'b'.repeat(60)],
+    title:['',' ','hi\u0007','x'.repeat(81)],players:['0','5','2.1'],root:['../private','/site','']}
+  for (const [key,values] of Object.entries(invalid)) {
+    for (const value of values) assert.throws(() => manifest({...valid,[key]:value}))
+  }
+})
+
+test('preview host supports direct URLs, case alias, Markdown, downloads and 404s', async t => {
+  const {server,url} = await preview()
+  t.after(() => server.close())
+  const get = (path,options) => fetch(new URL(path,url),options)
+  const direct = await get('/docs/comet-run', {redirect:'manual'})
+  assert.equal(direct.status,301)
+  assert.equal(direct.headers.get('location'),'/docs/comet-run/')
+  for (const name of ['/AGENTS.md','/agents.md','/llms.txt','/llms-full.txt','/docs/games/index.md']) {
+    const response = await get(name)
+    assert.equal(response.status,200)
+    assert.equal(response.headers.get('content-type'),name.endsWith('.md')?'text/markdown; charset=utf-8':'text/plain; charset=utf-8')
+    assert.equal(await response.text(),read(name==='/AGENTS.md'?'/agents.md':name))
+  }
+  const file = await get('/downloads/orbit-tap.zip',{method:'HEAD'})
+  assert.equal(file.headers.get('content-type'),'application/zip')
+  for (const name of ['/no/such/page','/.htaccess','/%2egit/config','/package.json','/static/','/bad%ZZ']) {
+    const response = await get(name)
+    assert.equal(response.status,404,name)
+    assert.match(await response.text(),/Page not found/)
+  }
+})
+
+test('agent requests can negotiate Markdown while Safari, crawlers and ordinary visits receive HTML', async t => {
+  const {server,url} = await preview()
+  t.after(()=>server.close())
+  const get = (path,Accept) => fetch(new URL(path,url),{headers:{Accept}})
+  const sources = [{url:'/',markdown:'/index.md'},{url:'/overview/',markdown:'/overview/index.md'},...guides]
+  for (const {url:path,markdown} of sources) {
+    for (const accept of ['text/markdown','text/markdown, text/html;q=0.9','text/markdown; q=1']) {
+      const response = await get(path,accept)
+      assert.equal(response.status,200)
+      assert.equal(response.headers.get('link'),linkHeader)
+      assert.equal(response.headers.get('vary'),'Accept')
+      assert.equal(response.headers.get('content-disposition'),'inline')
+      assert.equal(response.headers.get('content-type'),'text/markdown; charset=utf-8')
+      assert.equal(await response.text(),read(markdown))
+    }
+  }
+  for (const accept of ['text/html,application/xhtml+xml,*/*;q=0.8','*/*','text/markdown;q=0, text/html']) {
+    const response = await get('/',accept)
+    assert.equal(response.headers.get('link'),linkHeader)
+    assert.equal(response.headers.get('vary'),'Accept')
+    assert.equal(await response.text(),read('/index.html'))
+  }
+  assert.equal(await (await get('/preview/','text/markdown')).text(),read('/preview/index.html'))
+  assert.equal((await get('/missing/','text/markdown')).status,404)
+  assert.ok(read('/.htaccess').includes(linkHeader))
+  assert.ok(read('/robots.txt').includes('Sitemap: '+site+'/sitemap.xml'))
+})
+
+test('the overview has a matching poster, caption track, chapters and self-hosted seekable video', async t => {
+  const {server,url} = await preview()
+  t.after(()=>server.close())
+  const media = JSON.parse(readFileSync('media/overview.json','utf8'))
+  const doc = pages.get('/overview/')
+  const data = JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent)['@graph'].at(-1).mainEntity
+  const video = doc.querySelector('video')
+  assert.equal(data['@type'],'VideoObject')
+  assert.equal(data.duration,'PT'+media.duration+'S')
+  assert.equal(data.contentUrl,site+video.getAttribute('src'))
+  assert.equal(data.thumbnailUrl,site+video.getAttribute('poster'))
+  assert.equal(pages.get('/').querySelector('video'),null)
+  assert.equal(pages.get('/').querySelector('[data-src]').dataset.src,video.getAttribute('src'))
+  const track = video.querySelector('track[kind=captions][srclang=en]')
+  const captionFile = await fetch(new URL(track.getAttribute('src'),url))
+  assert.match(captionFile.headers.get('content-type'),/^text\/vtt/)
+  assert.match(await captionFile.text(),/^WEBVTT/)
+  assert.deepEqual([...doc.querySelectorAll('.chapter-list a')].map(a=>Number(a.dataset.cue)),media.chapters.map(c=>c.start))
+  for (const cue of doc.querySelectorAll('[data-cue]')) assert.ok(Number(cue.dataset.cue)<media.duration)
+  const src = new URL(video.getAttribute('src'),url)
+  const head = await fetch(src,{method:'HEAD'})
+  assert.equal(head.headers.get('accept-ranges'),'bytes')
+  assert.equal(head.headers.get('content-type'),'video/mp4')
+  const size = Number(head.headers.get('content-length'))
+  for (const [Range,start,end] of [['bytes=0-127',0,127],['bytes=-16',size-16,size-1],['bytes='+(size-10)+'-',size-10,size-1]]) {
+    const response = await fetch(src,{headers:{Range}})
+    assert.equal(response.status,206)
+    assert.equal(response.headers.get('content-range'),`bytes ${start}-${end}/${size}`)
+    const bytes = await response.arrayBuffer()
+    assert.equal(bytes.byteLength,end-start+1)
+    if (!start) assert.ok(Buffer.from(bytes).includes('moov'),'fast-start metadata')
+  }
+  assert.equal((await fetch(src,{headers:{Range:'bytes='+size+'-'}})).status,416)
+})

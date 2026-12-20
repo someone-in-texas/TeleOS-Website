@@ -1,0 +1,29 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType text/markdown .md
+AddType text/vtt .vtt
+AddType video/mp4 .mp4
+AddCharset UTF-8 .md .txt .vtt
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|md)$">
+    Header merge Vary Accept
+    Header add Link '{{linkHeader}}'
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    Header set Content-Disposition "inline"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^AGENTS\.md$ /agents.md [R=301,L]
+
+  # Offer Markdown only when explicitly preferred. Browsers and */* get HTML.
+  RewriteCond %{HTTP:Accept} "^text/markdown(?:\s*;\s*q=1(?:\.0{0,3})?)?\s*(?:,|$)" [NC]
+  RewriteRule ^agents/(?:index\.html)?$ agents.md [L]
+
+  RewriteCond %{HTTP:Accept} "^text/markdown(?:\s*;\s*q=1(?:\.0{0,3})?)?\s*(?:,|$)" [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+  RewriteRule ^((?:[a-z0-9-]+/)*)(?:index\.html)?$ $1index.md [L]
+</IfModule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cartridge schema="1" id="example.orbit-tap">
+  <title>Orbit Tap</title>
+  <version>1.0.0</version>
+  <genre>Arcade</genre>
+  <players min="1" max="1"/>
+  <description>Catch the gold arc five times before you miss three times.</description>
+  <controls>Click, tap, press Space or use A on Player 1. Escape pauses the round.</controls>
+  <runtime type="web" network="offline" suspension="managed"/>
+  <input gamepads="standard"/>
+</cartridge>

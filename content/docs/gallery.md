@@ -1,0 +1,29 @@
+## Capture the screen {#capture}
+
+Press **⇧⌘S**, choose **Game → Take Screenshot** or press **Capture** on a supported controller. This works in a window and in full screen. Look for the save confirmation. You can turn the shutter chime off in **Settings → Menu sounds**.
+
+A capture during play records the game ID, title and supplied version. A capture on Home or in a console menu belongs to TeleOS, even with a game suspended.
+
+## Browse photos {#browse}
+
+Open **Gallery** on Home, press **V** on Home or use **⇧⌘G**. Choose a photo with Return, **A** or a click.
+
+![TeleOS Gallery with a selection of game and console screenshots](/assets/screens/gallery.webp)
+
+| Action | Keyboard | Controller |
+| --- | --- | --- |
+| Move | Arrows | D-pad or stick |
+| Page | Page Up or Page Down | L or R |
+| Cycle sort | I | X |
+| Hide controls | H | Y |
+| Bring controls back | Esc or click | B |
+
+## Make a filtered copy {#filters}
+
+Open a shot and select **Filters**. Choose Sepia, B&W, Wireframe, Neon Glow, Pixel, Twilight, Halftone or Instant. Toggle **Before / After** with **I** or **X**. **Save a Copy** writes a new full-resolution PNG. Your original is preserved. Press **Esc** or **B** to leave without saving.
+
+![A Neon Glow preview with Save a Copy selected](/assets/screens/photo-filters.webp)
+
+## Find and back up captures {#files}
+
+Use the folder button in windowed Gallery. Local builds store pictures in **MyPhotos** in the linked checkout. Portable builds use `~/Games/TeleOS/MyPhotos/`. Copy the original PNG files to keep their capture information. After moving them in Finder, press **⌘R** in Gallery. TeleOS skips files without valid capture metadata.

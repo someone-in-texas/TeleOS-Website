@@ -1,0 +1,69 @@
+{
+  "title": "Pass the controller",
+  "edition": "1.5.0",
+  "source": "https://github.com/someone-in-texas/TeleOS-for-Mac/releases/download/v1.5.0/TeleOS-1.5.0-Overview.mp4",
+  "checksum": "sha256:cf713895443f07a6ce3aaffa250f33d7bff79ff2eaf9083e92e75c68adbc651c",
+  "ref": "5f253fad8247e1e7976df034aa6bd5f7a7b97493",
+  "uploadDate": "2026-12-18T23:07:13Z",
+  "width": 1920,
+  "height": 1080,
+  "duration": 140,
+  "chapters": [
+    {
+      "title": "Pass the controller",
+      "start": 0
+    },
+    {
+      "title": "Home",
+      "start": 6.4
+    },
+    {
+      "title": "Start a race",
+      "start": 15.75
+    },
+    {
+      "title": "Suspend and resume",
+      "start": 24.8
+    },
+    {
+      "title": "Capture and Gallery",
+      "start": 31.9
+    },
+    {
+      "title": "All Games and Play Stats",
+      "start": 48.5
+    },
+    {
+      "title": "The big screen",
+      "start": 57.75
+    },
+    {
+      "title": "Two custom cartridges",
+      "start": 65.57
+    },
+    {
+      "title": "Install with a coding agent",
+      "start": 79.3
+    },
+    {
+      "title": "Design a game",
+      "start": 88.55
+    },
+    {
+      "title": "Cartridge XML",
+      "start": 99
+    },
+    {
+      "title": "Custom controllers",
+      "start": 110.3
+    },
+    {
+      "title": "Review GitHub updates",
+      "start": 116.9
+    },
+    {
+      "title": "Pass it on",
+      "start": 126.1
+    }
+  ]
+}

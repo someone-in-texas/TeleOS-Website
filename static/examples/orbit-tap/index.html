@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Tap · TeleOS starter game</title>
+  <meta name="description" content="Tap when the light reaches gold. Play Orbit Tap with a tap, Space or a controller. Get five hits before three misses.">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; color: white; color-scheme: dark; text-align: center;
+      font: 600 clamp(14px, 3.7vmin, 24px)/1.3 ui-rounded, system-ui, sans-serif;
+      background: #080929; overflow-x: hidden;
+    }
+    main {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 3vmin; padding: 4vmin; min-height: 100svh; isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 44%, #44278c99, #150f4066 43%, transparent 70%),
+        radial-gradient(ellipse at 3% 118%, #0d69a8, transparent 62%),
+        radial-gradient(ellipse at 88% -6%, #3b1f76, transparent 70%), #080929;
+    }
+    main::before {
+      content:""; inset: 0; position: absolute; z-index: -1; opacity: .65;
+      background: radial-gradient(1.3px 1.3px at 17% 30%,#c6e8ff,transparent) 0 0/81px 95px,
+        radial-gradient(1px 1px at 60% 65%,white,transparent) 0 0/47px 53px;
+    }
+    h1 { font-size: 1.65em; letter-spacing: -.045em; line-height: 1; margin: 0 }
+    h1 span { color: #91f6ff }
+    .status { display: flex; justify-content: space-around; gap: 1.4em; color: #dfdbff; font-variant-numeric: tabular-nums; font-size: .92em }
+    b { color: white }
+    #dial { width: min(82vw, 46svh); min-width: 128px; aspect-ratio: 1; overflow: visible }
+    #target { stroke:#ffcf64; filter:drop-shadow(0 0 5px #ff9d39); stroke-linecap:round }
+    #spark { filter:drop-shadow(0 0 5px #33f9ff) }
+    #hint { min-height:1.3em; margin:0; color: #efeaff; font-size: .94em; text-wrap:balance }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.6em }
+    button,select { min-height:44px; padding:.65em 1.3em; color:#fff; background:#201e51; border:1px solid #8b8ec8; font:inherit; border-radius:2em; cursor:pointer; touch-action:manipulation }
+    select { padding-inline:.8em; font-size:.9em }
+    #play { min-width:7em; color:#100d36; background:#93f5ff; font-weight:800; border:1px solid white }
+    button:focus-visible,select:focus-visible { outline:3px solid #ffe59a; outline-offset:3px }
+    button:active { filter:brightness(.86) }
+    @media (max-width:345px) {
+      .actions { gap:.4em }
+      button,select { padding-inline:.7em }
+      #play { min-width:5.3em }
+    }
+    @media (max-height:340px) {
+      main { display:grid; grid-template-columns: 40% 60%; justify-items:center; align-content:center; column-gap:0 }
+      #dial { grid-column:1; grid-row:1/5; width:min(34vw,76svh) }
+      .status { font-size:.86em }
+    }
+  </style>
+</head>
+<body>
+<main aria-label="Orbit Tap game">
+  <h1>Orbit <span>Tap</span></h1>
+  <div class="status"><span>Hits <b id="hits">0 / 5</b></span><span>Misses <b id="misses">0 / 3</b></span></div>
+  <svg id="dial" viewBox="-120 -120 240 240" aria-hidden="true">
+    <defs>
+      <radialGradient id="planet" cx=".32" cy=".18" r=".86">
+        <stop stop-color="#a1e7ff"/><stop offset=".22" stop-color="#7464f1"/>
+        <stop offset=".6" stop-color="#492399"/><stop offset="1" stop-color="#110d46"/>
+      </radialGradient>
+      <linearGradient id="ring"><stop stop-color="#87fbff"/><stop offset="1" stop-color="#d5a1ff"/></linearGradient>
+    </defs>
+    <circle r="110" fill="none" stroke="#938fff" stroke-dasharray="1 7" opacity=".6"/>
+    <circle r="96" stroke="#8490ff" fill="#090c362e" stroke-width="3"/>
+    <circle id="target" r="96" pathLength="360" stroke-width="10" stroke-dasharray="64 296" fill="none"/>
+    <g transform="rotate(-26)">
+      <ellipse rx="76" ry="14" stroke="url(#ring)" stroke-width="2" fill="none"/>
+      <circle r="47" fill="url(#planet)"/>
+      <path d="M-76 0A76 14 0 0 0 76 0" stroke="url(#ring)" fill="none" stroke-width="4"/>
+    </g>
+    <circle id="spark" r="10" cx="96" cy="0" fill="#ecffff" stroke="#4af5ff" stroke-width="4"/>
+  </svg>
+  <p id="hint" role="status">Tap when the light reaches the gold arc.</p>
+  <div class="actions">
+    <select id="pace" aria-label="Orbit speed">
+      <option value="80">Slow</option><option value="125" selected>Normal</option><option value="190">Fast</option>
+    </select>
+    <button id="play" type="button">Start</button>
+    <button id="pause" type="button" hidden>Pause</button>
+  </div>
+</main>
+<script>
+  // Change these rules, then reload to try another round.
+  const goal = 5
+  const limit = 3
+  const defaultArc = 64
+  // The website can preview another target size without editing your copy.
+  const previewArc = Number(new URLSearchParams(location.search).get('arc'))
+  const arc = [36, 90].includes(previewArc) ? previewArc : defaultArc
+  const get = id => document.getElementById(id)
+  let state = 'ready', angle = 0, center = 240, hits = 0, misses = 0, last, pressed = false
+
+  function draw() {
+    get('target').setAttribute('stroke-dasharray', arc + ' ' + (360 - arc))
+    get('target').setAttribute('transform', 'rotate(' + (center - arc / 2) + ')')
+    get('spark').setAttribute('transform', 'rotate(' + angle + ')')
+  }
+
+  function update(message) {
+    get('hint').textContent = message
+    get('hits').textContent = hits + ' / ' + goal
+    get('misses').textContent = misses + ' / ' + limit
+    get('play').textContent = {ready:'Start',playing:'Tap',paused:'Resume',done:'Play again'}[state]
+    get('pause').hidden = state !== 'playing'
+    draw()
+  }
+
+  function play() {
+    if (state !== 'playing') {
+      if (state !== 'paused') {
+        hits = misses = 0
+        angle = 0
+        center = 240
+      }
+      state = 'playing'
+      last = undefined
+      update('Tap when the light reaches the gold arc.')
+      return
+    }
+    const distance = Math.abs((angle - center + 540) % 360 - 180)
+    const hit = distance <= arc / 2
+    if (hit) {
+      hits++
+      center = (center + 130 + Math.random() * 100) % 360
+    } else misses++
+    if (hits >= goal || misses >= limit) {
+      state = 'done'
+      update(hits >= goal ? 'Perfect orbit! You win.' : 'Out of tries. Give it another spin.')
+    } else update(hit ? 'Hit! Find the next arc.' : 'Miss. Wait for the gold arc.')
+  }
+
+  function pause() {
+    if (state !== 'playing') return
+    state = 'paused'
+    update('Paused. Resume when you’re ready.')
+  }
+
+  let canPoll = true
+  function playerOne() {
+    if (!canPoll) return
+    try {
+      return (window.TeleOS?.pollGamepads?.() ?? navigator.getGamepads?.())?.[0]
+    } catch {
+      // Some embedded browsers block gamepads. Pointer and keyboard play still work.
+      canPoll = false
+    }
+  }
+
+  function frame(t) {
+    const pad = playerOne()
+    const down = pad?.buttons[pad.switchLayout ? 1 : 0]?.pressed ?? false
+    if (down && !pressed && document.hasFocus()) play()
+    pressed = down
+    if (state === 'playing') {
+      const dt = Math.max(0, Math.min((t - (last ?? t)) / 1000, 0.05))
+      angle = (angle + dt * Number(get('pace').value)) % 360
+      draw()
+    }
+    last = t
+    requestAnimationFrame(frame)
+  }
+
+  get('play').onclick = play
+  get('pause').onclick = () => { pause(); get('play').focus() }
+  get('dial').onclick = play
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return
+    if (e.code === 'Space' && e.target !== get('pause')) {
+      e.preventDefault()
+      if (!e.repeat) play()
+    }
+    if (e.key === 'Escape') pause()
+  })
+  addEventListener('blur', pause)
+  addEventListener('teleos:suspend', pause)
+  update('Tap when the light reaches the gold arc.')
+  requestAnimationFrame(frame)
+</script>
+</body>
+</html>
