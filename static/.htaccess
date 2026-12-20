@@ -10,8 +10,17 @@ AddCharset UTF-8 .md .txt .vtt
     Header merge Vary Accept
     Header add Link '{{linkHeader}}'
   </FilesMatch>
+  # LiteSpeed can omit AddCharset for static text. State it explicitly for
+  # standalone readers that have no HTML meta tag to fall back to.
   <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
     Header set Content-Disposition "inline"
+  </FilesMatch>
+  <FilesMatch "\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "\.vtt$">
+    Header set Content-Type "text/vtt; charset=utf-8"
   </FilesMatch>
 </IfModule>
 

@@ -246,8 +246,13 @@ test('a shared question opens to the correct answer and links to the raw guide',
   expect(await page.evaluate(()=>window.copied)).toBe(baseURL+'/#codex-setup')
   await target.locator('a').click()
   await expect(page).toHaveURL(/\/agents\.md$/)
+  expect(await page.evaluate(()=>document.characterSet)).toBe('UTF-8')
+  await expect(page.locator('body')).toContainText('· TeleOS')
   await expect(page.locator('body')).toContainText('www.teleos.games')
   await expect(page.locator('body')).toContainText(repo)
+  await page.goto('/llms.txt')
+  expect(await page.evaluate(()=>document.characterSet)).toBe('UTF-8')
+  await expect(page.locator('body')).toContainText('—')
 })
 
 test('a same-fragment search reopens the question the user closed',async ({page})=>{
