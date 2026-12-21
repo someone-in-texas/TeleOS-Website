@@ -1,0 +1,191 @@
+/* The launch buttons jump to the two shelves even without JavaScript. */
+.games-page { --sea: #83f5e0; --glass: #b4c9ff35 }
+.play-hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(to top,var(--ink),transparent 36%),
+    linear-gradient(90deg,#060814ee,#09102365 50%,transparent 75%),
+    url(photos/rings.webp) 74% 18% / cover;
+}
+.play-hero .wrap { padding-block: clamp(50px,5.5vw,94px) clamp(58px,6vw,108px) }
+.play-hero .eyebrow, .play-help .eyebrow { color: var(--sea); gap: .65rem }
+.play-hero h1 { font-size:clamp(3.25rem,6.25vw,6.25rem); line-height:1.035; margin: .26em 0 .29em; letter-spacing:-.048em }
+.play-hero h1 span { color: var(--sea) }
+.play-hero p:not(.eyebrow) { max-width: 26em; font-size: clamp(1.0625rem,1.47vw,1.25rem); color: #e4ebff }
+.play-hero p strong { white-space:nowrap }
+.play-hero p a { color: var(--sea); font-weight:650; text-decoration:underline; text-underline-offset:.2em }
+.play-hero p a:hover { color:white }
+.play-hero .actions { margin-top:1.8rem }
+.play-hero .button.secondary { background-color:#0d1835bb; gap:.6em }
+.play-hero .button.secondary:hover { background-color:#1d3459; border-color:var(--sea) }
+.game-shelf { padding-block: clamp(12px,1.5vw,28px) clamp(35px,5.4vw,78px) }
+.shelf-heading, .pick-heading, .pick-foot, .shelf-heading span, .pick-foot summary {
+  display:flex; gap: .65rem; align-items:center; flex-wrap:wrap;
+}
+.shelf-heading { gap:1.2rem; margin-bottom:clamp(20px,2vw,32px) }
+.shelf-heading h2 { font-size:clamp(2rem,3.2vw,2.875rem) }
+.shelf-heading span { color:var(--sea); font-size:.9375rem; font-weight:590; margin-top:.3em; gap:.45rem }
+.shelf-heading::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--glass),transparent) }
+.game-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,52px) }
+.game-pick { min-width:0; position:relative }
+.game-scene { aspect-ratio:16 / 9; position:relative; background:var(--panel); border-radius:clamp(14px,1.4vw,24px); overflow:hidden; isolation:isolate }
+.game-scene img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease-out }
+.game-scene button { display:flex; align-items:flex-end; justify-content:flex-end; position:absolute; inset:0; width:100%; height:100%; padding:14px; cursor:pointer; border-radius:inherit }
+.game-scene button span { display:inline-flex; align-items:center; gap:8px; font-size:.87rem; font-weight:600; padding:9px 14px; backdrop-filter:blur(12px); background:#060814d9; border:1px solid #ffffff4a; border-radius:100px }
+.game-scene button:hover span { background:#122349; border-color:var(--sea) }
+.game-scene figcaption { display:grid; place-items:center; align-content:center; gap:.9rem; height:100%; color:var(--soft); background:radial-gradient(ellipse at center top,#173252,transparent 86%) }
+.game-scene figcaption svg { color:var(--sea) }
+.game-scene:focus-within { outline:3px solid var(--aqua); outline-offset:4px }
+.game-scene:has(button:hover) img { transform:scale(1.025) }
+.pick-heading { margin: 1.38rem 0 .8rem; justify-content:space-between; gap:.35rem .7rem; align-items:baseline }
+.pick-heading h3 { font-size:clamp(1.56rem,2.2vw,2rem); letter-spacing:-.036em }
+.pick-heading .permalink { margin:0 0 0 .45rem; vertical-align:middle }
+.pick-heading span { color:var(--lavender); font-size:.9rem; font-weight:570 }
+.game-pick p, .play-help p:not(.eyebrow) { line-height:1.63; color:var(--soft); font-size:1.04rem; max-width:58ch }
+.pick-foot { justify-content:space-between; align-items:baseline; margin-top:.9rem; gap:0 1rem; position:relative }
+.pick-foot summary { list-style:none; cursor:pointer; width:fit-content; font-weight:610; gap:.42rem; font-size:.97rem; padding-block:.5rem; color:var(--sea) }
+.pick-foot summary::-webkit-details-marker {display:none}
+.pick-foot details[open] summary svg:last-child { transform:rotate(180deg) }
+.pick-foot details { display:contents }
+.pick-foot details p { order:1; width:100%; max-width:none; background:#10182e; border-radius:12px; padding:16px 18px; margin:.25rem 0 .6rem; font-size:.97rem }
+.pick-foot a { font-size:.93rem; line-height:2.7; color:var(--muted) }
+.pick-foot a:hover { color:var(--aqua) }
+.play-help { margin-block:clamp(22px,4vw,58px) clamp(64px,9vw,132px); display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:center; gap:clamp(30px,5vw,78px) }
+.play-help img { border-radius:24px }
+.play-help h2 { font-size:clamp(2rem,3vw,2.85rem); margin:.38em 0 .45em }
+.play-help .actions { margin:1.5rem 0 1.1rem; gap:1.25rem }
+.play-help > div > .text-link { font-size:.9rem; color:var(--muted) }
+.play-help .shop-invite { margin-top:1.4rem; padding-top:1.2rem; border-top:1px solid var(--glass) }
+.shop-invite a { color:var(--sea); font-weight:600; text-decoration:underline; text-underline-offset:.17em }
+@media (min-width: 1800px) {
+  .play-hero { background-size:100% 100%,100% 100%,1780px auto; background-repeat:no-repeat; background-position:center,center,center 17%; mask-image:linear-gradient(to right,transparent,#000 calc(50% - 660px),#000 calc(50% + 660px),transparent) }
+}
+@media (max-width: 940px) {
+  .play-hero { background-position: center,center,82% 30% }
+  .play-hero p:not(.eyebrow) { max-width: 24em }
+  .game-pair { gap:30px }
+  .pick-heading { display:block }
+  .pick-heading span { display:block; margin-top:.5rem }
+  .play-help { grid-template-columns:1fr 1.25fr; gap:24px }
+}
+@media (max-width: 750px) {
+  .play-hero {
+    background: linear-gradient(to top,var(--ink) 32%,#080e2080 56%,transparent 80%),
+      radial-gradient(ellipse 70% 60% at 10% 40%,#060814cb,transparent),
+      url(photos/rings.webp) right top / auto min(109vw,510px) no-repeat;
+  }
+  .play-hero .wrap { padding: clamp(194px,57vw,264px) 0 44px }
+  .play-hero h1 { font-size:clamp(2.8rem,11vw,4rem); margin:.4em 0 .46em }
+  .play-hero .eyebrow { font-size:.78rem; letter-spacing:.09em; text-shadow:0 2px 6px var(--ink) }
+  .play-hero .actions { margin-top:1.35rem; gap:10px }
+  .play-hero .button.secondary { min-height:46px; padding: .8rem 1.1rem; font-size:.94rem }
+  .game-pair, .play-help { grid-template-columns:minmax(0,1fr) }
+  .game-pair { gap:40px }
+  .game-shelf { padding-bottom:50px }
+  .shelf-heading { gap:.4rem 1rem }
+  .shelf-heading h2 { font-size:clamp(1.7rem,6.8vw,2.25rem) }
+  .pick-heading { display:flex; margin-top:1rem }
+  .game-pick p {font-size:1rem}
+  .game-scene button {padding:10px}
+  .game-scene button span {font-size:.8rem;padding:7px 11px}
+  .play-help { margin-top:8px }
+}
+@media (min-width: 595px) and (max-width: 750px) {
+  .play-hero .wrap { padding-top:178px }
+}
+@media (max-width: 430px) {
+  .play-hero .button.secondary { padding-inline:.83rem; font-size:.9rem }
+  .play-hero .button.secondary svg:last-child, .shelf-heading::after {display:none}
+  .shelf-heading span { font-size:.86rem }
+}
+@media (max-width: 358px) {
+  .play-hero .button.secondary { gap:.4em; padding-inline:.71rem; font-size:.81rem }
+  .shelf-heading { flex-direction:column; align-items:flex-start }
+}
+/* The close control stays in reach when a short display needs to scroll. */
+.game-dialog {
+  --space:clamp(16px,2vw,32px);
+  width:min(1280px,95vw, max(920px, (100dvh - 200px) * 16/9 + 390px));
+  max-width:calc(100vw - 32px); max-height:94dvh; overflow:auto;
+  overscroll-behavior:contain; background:#0c1329;
+}
+.game-bar { display:flex; align-items:center; justify-content:space-between; gap:12px;
+  position:sticky; z-index:2; top:0; background:#0c1329f7;
+  padding:14px var(--space); backdrop-filter:blur(12px) }
+.game-bar h2 { font-size:clamp(1.5rem,2.2vw,2rem); letter-spacing:-.032em }
+.game-bar button { width:44px; height:44px; flex:none; color:white; background:#ffffff0d; border:1px solid #bacdfc4f }
+.game-bar button:hover { background:#ffffff22 }
+.game-inside { padding:2px var(--space) var(--space); display:grid; grid-template-columns:minmax(0,2.45fr) minmax(252px,1fr); gap:var(--space) }
+.game-track { display:flex; overflow:auto hidden; position:relative;
+  scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain;
+  border-radius:14px; background:#111e41 }
+.game-track::-webkit-scrollbar {display:none}
+.game-track:focus-visible { outline:3px solid var(--aqua); outline-offset:3px }
+.game-frame { flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always;
+  display:grid; place-items:center; aspect-ratio:16/9; min-width:0 }
+#shots-comet-run .game-frame { aspect-ratio:1440/782 }
+.game-frame img { width:100%; height:auto; pointer-events:none; user-select:none }
+.game-label { display:flex; justify-content:space-between; gap:.8em; margin:13px 0 18px; color:#dae5ff; font-size:.95rem; line-height:1.46 }
+.game-label [data-count] { color:var(--sea); font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap }
+.game-strip { display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.1vw,15px) }
+.game-strip button { display:grid; place-items:center; min-width:0; overflow:hidden }
+.shot-step { border:1px solid #c5ceff4d; border-radius:50%; width:44px; height:44px; flex:none; background:#d2dcff0c }
+.shot-step:hover { background:#d2dcff26; border-color:var(--sea) }
+[data-still] { flex:1; max-width:120px; aspect-ratio:16/9; border-radius:8px; background:#263555; opacity:.7 }
+[data-still] img { width:100%; height:100%; object-fit:cover }
+[data-still]:hover, [data-still]:focus-visible, [data-still][aria-current="true"] { opacity:1 }
+[data-still][aria-current="true"] { box-shadow:0 0 0 2px #0c1329,0 0 0 4px var(--sea) }
+[data-still]:focus-visible { outline-offset:6px }
+.game-about { font-size:clamp(.96rem,1.18vw,1.07rem); line-height:1.56; color:var(--soft); text-wrap:pretty }
+.game-genre { font-weight:670; line-height:1.25; color:var(--sea); font-size:1.16em; letter-spacing:-.02em }
+.game-players { display:flex; gap:.54em; align-items:center; font-weight:550; color:var(--paper); margin:.42em 0 1em; font-size:.94em }
+.game-about h3 { margin:1.22em 0 .35em; color:var(--paper); font-size:1.06em; letter-spacing:-.025em }
+.game-about .text-link { margin-top:1.3em; line-height:1.5 }
+@media (max-width: 860px) {
+  .game-dialog { max-width:min(calc(100vw - 20px),680px); border-radius:18px }
+  .game-inside { grid-template-columns:minmax(0,1fr); gap:24px }
+  .game-bar { padding-block:8px }
+  .game-bar button { margin-right:-5px }
+  .game-label { font-size:.89rem; min-height:2.9em; margin:12px 0 }
+  .game-about { padding:18px 1px 6px; border-top:1px solid var(--glass) }
+  .game-about h3 { margin-top:.9em }
+  .game-players { margin-bottom:.75em }
+  [data-still] { min-height:44px; border-radius:6px }
+}
+@media (max-width:520px) {
+  .game-dialog { --space:12px }
+  .game-track { border-radius:10px }
+  .game-strip { gap:8px }
+  .game-bar h2 { font-size:1.35rem }
+  .game-inside { gap:18px }
+}
+@media (max-width:370px) {
+  .game-strip { gap:7px }
+  .shot-step { width:37px; height:40px; border-radius:13px }
+  [data-still][aria-current="true"] { box-shadow:0 0 0 1px #0c1329,0 0 0 3px var(--sea) }
+}
+@media (min-width:635px) and (max-height:635px) {
+  .game-dialog { max-width:min(96vw, max(620px, (94dvh - 178px) * 16/9 + 316px)); --space:14px }
+  .game-inside { grid-template-columns:minmax(0,1.9fr) minmax(212px,1fr); gap:18px }
+  .game-about { margin:0; padding:0; border:0; font-size:.92rem }
+  .game-bar { padding-block:6px }
+  .game-bar h2 { font-size:1.32rem }
+  .game-strip { gap:9px }
+  .game-label { font-size:.88rem; margin:10px 0 12px; min-height:0 }
+  .game-strip [data-still] { min-height:36px; max-width:78px }
+  .game-viewer { align-self:start; position:sticky; top:62px }
+  .game-track { max-width:max(262px, (94dvh - 176px) * 16/9); margin-inline:auto }
+}
+@media (min-width:520px) and (max-width:634px) and (max-height:380px) {
+  .game-dialog { width:96vw; --space:12px }
+  .game-bar { padding-block:3px }
+  .game-inside { grid-template-columns:minmax(0,1.45fr) minmax(172px,1fr); gap:15px }
+  .game-about { padding:0; border:0; font-size:.9rem }
+  .game-viewer { align-self:start; position:sticky; top:50px }
+  .game-track { max-width:max(218px, (94dvh - 154px) * 16/9); margin-inline:auto }
+  .game-label { font-size:.81rem; margin:7px 0 9px; min-height:0 }
+  .game-strip button { min-height:36px; max-height:36px }
+  .shot-step { width:36px }
+}
+@media (scripting: none) { .game-scene button {display:none} }
+@media (prefers-reduced-motion: reduce) { .game-scene:has(button:hover) img { transform:none } }

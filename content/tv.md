@@ -24,6 +24,12 @@ Use **⌃⌘F**, the green window button or the display icon on Home. You can tu
 
 In full screen, you can play, save normally, capture photos, test gamepads and change their order. Use a mouse or keyboard to switch back to a window for pairing a new pad, adding a game, importing files or installing updates. A gamepad cannot toggle the display mode.
 
+## Choose your next game {#shops}
+
+![Two controllers on the table with the TeleOS Game Gallery on a TV](/assets/photos/game-night.webp)
+
+Choose the **Discover** compass on Home or press **A** on **Add Game**. Open **TeleOS Game Gallery** to [choose a game](/play-games/). Press **X** on a listing to save it for later. Have your keyboard and mouse handy for installation. You can also [approve a specific version for a controller](/docs/shops/#controller) before sitting down.
+
 ## Gather up to four players {#multiplayer}
 
 Open **Controllers**. Wake each paired pad with a button, then release the controls. In **Change Order**, press **X** on the pad you want as Player 1. The first player slots go to the game, up to its declared limit.

@@ -2,6 +2,8 @@
 
 Pick something fun to do in the first ten seconds. In **Orbit Tap**, you watch a light circle a planet and tap as it crosses a gold arc. A complete first game can be that small.
 
+Already have a sketchbook or a soundtrack? [For Artists](/for-artists/) lets you try your own files in a moving scene and ask Codex to build the game around them.
+
 ## Try a playable cartridge {#play}
 
 Select **Start**. Click the orbit, tap the button or press **Space** when the light reaches gold. Get five hits before three misses. Change the size of the gold arc to restart with an easier or harder target.
@@ -10,7 +12,7 @@ Select **Start**. Click the orbit, tap the button or press **Space** when the li
 
 Try **Wide** at the same speed as **Classic**. Both the picture and the hit detection use the new angle. **Copy setup link** shares your target size. The download includes that version of `index.html` and its `cartridge.xml`. Each variation has a separate ID so you can compare them on your Mac.
 
-Unzip the download, then choose **Add Game → Choose Local** in windowed TeleOS and select the extracted folder.
+Unzip the download, then choose **Add Game → Add Manually… → Choose Local…** in windowed TeleOS and select the extracted folder.
 
 ## Start a new game with Codex {#codex}
 
@@ -54,5 +56,7 @@ Play from across the room. Check that the score is readable, a controller can re
 ## Make it yours {#next}
 
 Give a **new** project a fresh ID before other people start saving. Preserve the ID on subsequent updates. Add a square cover, controller support or a second player as separate changes.
+
+Try [opening your own shop](/developers/shops/) with the same Orbit Tap download. When your game is ready, put it on the first shelf and share the shop’s address with players.
 
 [Build a cartridge by hand](/developers/first-cartridge/) · [Generate a manifest](/cartridge-spec/#builder) · [Share a playable build](/developers/publishing/)

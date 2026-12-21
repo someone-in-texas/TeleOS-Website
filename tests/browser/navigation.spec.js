@@ -127,13 +127,14 @@ test('screen choice, zoom, interactive destinations and tour keyboard navigation
   await page.goto('/')
   await page.locator('[data-image="gallery"]').click()
   const image = page.locator('.spotlight [data-display]')
-  await expect(image).toHaveAttribute('src', '/assets/screens/gallery.webp')
+  await expect(image).toHaveAttribute('src', /^\/assets\/screens\/gallery\.webp\?v=[a-f0-9]{12}$/)
   await page.locator('.spotlight [data-zoom]').click()
-  await expect(page.locator('#lightbox img')).toHaveJSProperty('src',baseURL+'/assets/screens/gallery.webp')
+  await expect(page.locator('#lightbox img')).toHaveJSProperty('src',baseURL+await image.getAttribute('src'))
   await page.keyboard.press('Escape')
   await page.getByRole('link',{name:'Open the interactive tour'}).click()
   await expect(page).toHaveURL(/\/preview\/$/)
-  await page.locator('.target[href="/preview/controllers/"]').click()
+  await page.locator('.target[data-tip="controllers"]').click()
+  await page.locator('#tip-controllers a').click()
   await expect(page).toHaveURL(/\/preview\/controllers\/$/)
   await page.keyboard.press('ArrowRight')
   await expect(page).toHaveURL(/\/preview\/gallery\/$/)
@@ -157,7 +158,9 @@ test('the TV changes pictures and the chosen button is announced', async ({page}
     await selector.click()
     await expect(selector).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.segments [aria-pressed=true]')).toHaveCount(1)
-    await expect(page.locator('.room [data-display]')).toHaveAttribute('src','/assets/screens/'+file+'.webp')
+    const url = await selector.getAttribute('data-screen-src')
+    expect(new URL(url, 'https://teleos.games').pathname).toBe('/assets/screens/'+file+'.webp')
+    await expect(page.locator('.room [data-display]')).toHaveAttribute('src',url)
   }
 })
 
@@ -173,7 +176,7 @@ test('share a specific world, then open that exact preview in a fresh tab', asyn
   await fresh.goto(link)
   await expect(fresh.locator('.tour-aside h2')).toHaveText('Black Sun')
   await expect(fresh.locator('.worlds [aria-current]')).toHaveText('Black Sun')
-  await expect(fresh.locator('.tour-image > img')).toHaveAttribute('src','/assets/screens/comet-eclipse.webp')
+  await expect(fresh.locator('.tour-image > img')).toHaveAttribute('src',/^\/assets\/screens\/comet-eclipse\.webp\?v=[a-f0-9]{12}$/)
 })
 
 test('changing the target updates the game, download and shared URL', async ({page,baseURL}) => {

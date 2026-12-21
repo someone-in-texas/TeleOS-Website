@@ -1,16 +1,22 @@
+## Find games in Discover {#shops}
+
+Choose **Discover → TeleOS Game Gallery** on Home to [meet the four free games](/play-games/). You can also press **⌘B** to [browse shops, save games and install them](/docs/shops/). Installed games stay on the shelves. Choose **Play**, **Resume** or, when offered, **Update**.
+
+Press **A** on **Add Game** with a controller to go straight to Discover. With a keyboard or mouse, choose **Discover** to browse or **Add Manually…** to use a local folder or GitHub link.
+
 ## Add a game from disk {#local}
 
 A TeleOS cartridge is a folder with a `cartridge.xml` file and a playable web game. If you have a ZIP, extract it first. Only open games from authors you trust.
 
 1. Return to windowed mode with **⌃⌘F** if necessary.
 2. Choose **Add Game** on Home or press **⌘O**.
-3. Choose **Choose Local**. Select the folder containing `cartridge.xml` or the file itself. TeleOS remembers that location. Keep the files in place.
+3. Select **Add Manually… → Choose Local…** and pick the folder containing `cartridge.xml` or the file itself. TeleOS remembers that location. Keep the files in place.
 
 Want a small example? [Download Orbit Tap](/downloads/orbit-tap.zip) or [play it first](/make-games/#play).
 
 ## Install from GitHub {#github}
 
-Select **Add Game → From GitHub** and enter the repository’s HTTPS address in the form `https://github.com/OWNER/REPO`. Use the repository itself, without branch links, credentials or a ZIP suffix. It needs a root manifest and built game files.
+In a normal window, select **Add Game → Add Manually… → From GitHub…** and enter the repository’s HTTPS address in the form `https://github.com/OWNER/REPO`. Use the repository itself, without branch links, credentials or a ZIP suffix. It needs a root manifest and built game files.
 
 Check the owner, branch, commit, game ID and requested access. Approve only a source you trust. TeleOS runs the game’s JavaScript when you play. It never runs a cartridge’s package scripts or compiles missing files.
 

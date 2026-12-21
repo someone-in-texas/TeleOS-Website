@@ -28,4 +28,5 @@ Suspension lasts for the current session. [Saved progress](/docs/saves/) can sur
 
 - [Pair a controller](/docs/controllers/#pair) and pass Player 1 to a friend.
 - [Play on your TV](/tv/) or explore [the interactive tour](/preview/).
+- Choose [Discover](/docs/shops/) → **TeleOS Game Gallery** to [find a free game](/play-games/). You can browse while your race is suspended.
 - [Add a trusted game](/docs/games/) or [make one of your own](/make-games/).

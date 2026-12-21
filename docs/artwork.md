@@ -1,10 +1,22 @@
 # TeleOS site artwork
 
-The TeleOS logo, twilight background and screen captures come from the [public TeleOS for Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac/tree/5f253fad8247e1e7976df034aa6bd5f7a7b97493). Keep [the project’s media notice](../public/NOTICE.txt) with redistributed media. The console tour uses real screenshots. The TV previews combine screenshots with an illustrative room in CSS. The Orbit Tap cover and playable scene use CSS and SVG.
+The TeleOS logo, twilight background and original Comet Run captures come from the [public TeleOS for Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac/tree/5f253fad8247e1e7976df034aa6bd5f7a7b97493). Keep [the project’s media notice](../public/NOTICE.txt) with redistributed media. The console tour uses real screenshots. The TV previews combine screenshots with an illustrative room in CSS. The Orbit Tap cover and playable scene use CSS and SVG.
 
 The [overview video and captions](../media/) are a web edition of the Mac project's film. The [media manifest](../media/overview.json) records the upstream download, revision, checksum, edition and chapters. The poster is a frame from the film. See [refresh instructions](../README.md#refresh-the-overview) for a replacement.
 
 Two illustrations were made for the site with the built-in image generation tool, then encoded as WebP. The controller is an illustration of the idea of a game console. TeleOS is software for Mac and does not come with hardware.
+
+## TeleOS 2.0 and Play Games
+
+The 2.0 menu images come from isolated TeleOS smoke checks with disposable data. The room in `static/assets/photos/game-night.webp` is a Blender scene with the Game Gallery on the TV. The pearl-white controller is a concept render based on the illustration below. TeleOS is software for existing controllers.
+
+The ringed planet and aurora come from the [official Game Gallery](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/68b0440d763733f66d3e31f004d6ea4168243fb9), with the original [media notice](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/68b0440d763733f66d3e31f004d6ea4168243fb9/NOTICE). It is a TeleOS illustration made with OpenAI image generation and encoded here as WebP. The shop score stays in TeleOS.
+
+Each title has four captioned screenshots. Comet Run, Splitstone and Lantern Isles use stills from the reviewed game repositories. Sustain uses gameplay captures hosted in the Game Gallery. [Reviewed paths and digests](../src/game-gallery.mjs) match the catalog. These works appear with the creator’s permission and keep their original terms. [Local preview instructions](../README.md#update-the-game-gallery).
+
+## For Artists
+
+The [Paper Crossing preview](../src/artists.mjs) uses original [landscape and boat drawings](../static/assets/artists/). Its [social card](../static/assets/artists/preview.jpg) uses the same scene in Chromium with the built-in artwork. Run `npm run share-card -- --artists` to refresh it. Files chosen in a visitor’s browser never enter the shared page, card or build.
 
 ## Controller
 

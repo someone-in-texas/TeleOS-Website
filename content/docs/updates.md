@@ -20,6 +20,14 @@ Select a game or controller in **Settings → Updates** to see its source and al
 
 The review shows changes to that rule before you install. Check the exact commit, too. A branch can include work in progress. If a published tag has moved, wait for the author to release a new version. [How authors choose the rule](/developers/publishing/#policies).
 
+Console maintainers can mark an individual commit with a blank line followed by the exact footer `TeleOS-Update: quiet`. This works for documentation, videos, scripts or any other files. The next regular update includes those changes. It preserves earlier outstanding reminders. Independent games and controllers use their own policies.
+
+## Shop updates {#shops}
+
+A game installed from a pinned shop listing follows the version its curator reviewed. A direct GitHub copy keeps its own update policy. To check a shop, open [Discover](/docs/shops/), select the shop and press **⌘R**. New arrivals and software updates have separate indicators.
+
+If an update requires a newer TeleOS, keep using your current copy and update the console first. Approve updates in a window with your keyboard or mouse, even if you have enabled controller installations. Removing a shop leaves installed copies and saves on disk. Restore the original source to resume its pinned updates.
+
 ## Change reminders {#reminders}
 
 **Hide This Version on Home** skips a particular release. **Mute All Updates for This Item** keeps future reminders off Home. The item remains available in Settings, where you can reverse either choice. For a private project, GitHub CLI access is optional and requires an account with permission.

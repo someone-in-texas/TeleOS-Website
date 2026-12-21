@@ -4,45 +4,58 @@ import MarkdownIt from 'markdown-it'
 import { site } from './catalog.mjs'
 import { icon, esc, layout, textLink, permalink } from './layout.mjs'
 
-const film = JSON.parse(readFileSync('media/overview.json','utf8'))
-export const transcript = readFileSync('media/transcript.md','utf8')
+const time = seconds => [Math.floor(seconds/60), Math.floor(seconds%60)].map(t=>String(t).padStart(2,'0')).join(':')
+const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+export const movieAssets = []
 function asset(name) {
   const path = '/media/'+name
   const key = createHash('sha256').update(readFileSync('.'+path)).digest('hex').slice(0,12)
+  movieAssets.push(name)
   return path+'?v='+key
 }
-const src = asset('overview.mp4')
-const poster = asset('poster.jpg')
-const captions = asset('overview.en.vtt')
-const label = `TeleOS ${film.edition} overview`
-const name = `TeleOS for Mac overview · ${film.title}`
-const description = 'Watch TeleOS turn a Mac into a game console. See a multiplayer race, TV play and a first game made with Codex. Includes English captions and a transcript.'
-const time = seconds => [Math.floor(seconds/60), Math.floor(seconds%60)].map(t=>String(t).padStart(2,'0')).join(':')
-const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-const used = new Set()
-const chapters = film.chapters.map(({title,start},i)=>{
-  const base = 'chapter-'+(slug(title) || (i+1))
-  let id = base
-  let suffix = 1
-  while (used.has(id)) id = base+'-'+(++suffix)
-  used.add(id)
-  return {title,start,id}
-})
 
-export const moviePage = {
-  url:'/overview/', title:film.title, searchTitle:name, label:'Watch overview', description, markdown:'/overview/index.md',
-  video:{
-    '@type':'VideoObject', name, description, thumbnailUrl:site+poster,
-    uploadDate:film.uploadDate, duration:`PT${film.duration}S`, contentUrl:site+src,
-    inLanguage:'en', isAccessibleForFree:true, encodingFormat:'video/mp4',
-  },
+function movie(id, url, kind, description) {
+  const film = JSON.parse(readFileSync('media/'+id+'.json','utf8'))
+  const transcript = readFileSync(`media/${id==='overview'?'':'launch-'}transcript.md`,'utf8')
+  const src = asset(id+'.mp4')
+  const poster = asset(id==='overview'?'poster.jpg':'launch-poster.jpg')
+  const captions = asset(id+'.en.vtt')
+  const label = `TeleOS ${film.edition} ${kind}`
+  const name = `TeleOS for Mac ${kind} · ${film.title}`
+  const used = new Set()
+  const chapters = film.chapters.map(({title,start},i)=>{
+    const base = 'chapter-'+(slug(title) || (i+1))
+    let id = base
+    let suffix = 1
+    while (used.has(id)) id = base+'-'+(++suffix)
+    used.add(id)
+    return {title,start,id}
+  })
+  const page = {
+    url, title:film.title, searchTitle:name, label:'Watch '+kind, description, markdown:url+'index.md',
+    video:{
+      '@type':'VideoObject', name, description, thumbnailUrl:site+poster,
+      uploadDate:film.uploadDate, duration:`PT${film.duration}S`, contentUrl:site+src,
+      inLanguage:'en', isAccessibleForFree:true, encodingFormat:'video/mp4',
+      hasPart:chapters.map(({id,title,start},i)=>({
+        '@type':'Clip',name:title,startOffset:start,endOffset:chapters[i+1]?.start ?? film.duration,url:site+url+'#'+id,
+      })),
+    },
+  }
+  const fallback = `<p class="movie-fallback" hidden role="status">Playback unavailable. <a href="${src}" download>Download the video</a> or <a href="${url}#transcript">read the transcript</a>.</p>`
+  return {id,film,src,poster,captions,transcript,label,name,chapters,page,fallback,duration:time(film.duration).replace(/^0/,'')}
 }
 
-const fallback = `<p class="movie-fallback" hidden role="status">Playback unavailable. <a href="${src}" download>Download the video</a> or <a href="/overview/#transcript">read the transcript</a>.</p>`
+const overview = movie('overview','/overview/','overview',
+  'Watch TeleOS turn a Mac into a game console. Race with friends, find Sustain in Discover, play on a TV and make a first game with Codex.')
+const release = movie('launch','/overview/release/','release film',
+  'Meet the four free games in the TeleOS Game Gallery. Follow Sustain from Discover to the station piano in this short film about TeleOS 2.0 for Mac.')
+export const movies = [overview,release]
 
 // On Home there is no media element or preload. A normal link still works
 // with scripts disabled, in a new tab or when a browser lacks dialog support.
 export function movieDialog() {
+  const {src,poster,captions,label,fallback} = overview
   return `<dialog id="movie-dialog" aria-labelledby="movie-title">
     <div class="movie-toolbar">
       <h2 id="movie-title">${esc(label)}</h2>
@@ -54,7 +67,7 @@ export function movieDialog() {
   </dialog>`
 }
 
-function renderTranscript() {
+function renderTranscript(transcript) {
   const body = new MarkdownIt().render(transcript.replace(/^# .+\n/,''))
   return body.replace(/<h2>(.+?)<\/h2>/g, (_,title)=>{
     const id = slug(title)
@@ -65,11 +78,17 @@ function renderTranscript() {
   })
 }
 
-export function watch() {
+export function watch(current) {
+  const {film,src,poster,captions,label,name,chapters,page,transcript,fallback,duration} = current
+  const other = current === overview ? release : overview
+  const more = current === overview ? 'Watch the release film' : 'Watch the full overview'
   const content = `<div class="wrap film">
     <div class="film-intro">
-      <div><p class="eyebrow">${esc(label)}</p><h1>${esc(film.title)}</h1></div>
-      <button type="button" class="mini-copy" data-share="/overview/">${icon('link',16)} Copy link</button>
+      <div><p class="eyebrow">${esc(label)} · ${duration}</p><h1>${esc(film.title)}</h1></div>
+      <div class="actions film-tools">
+        <a class="text-link" href="${other.page.url}">${icon('circle-play',19)} ${more} · ${other.duration}</a>
+        <button type="button" class="mini-copy" data-share="${page.url}">${icon('link',16)} Copy link</button>
+      </div>
     </div>
     <div class="film-grid">
       <div>
@@ -91,13 +110,13 @@ export function watch() {
       </nav>` : ''}
     </div>
     <section class="film-script prose" aria-label="Video transcript">
-      ${renderTranscript()}
-      <div class="markdown-link"><a href="${moviePage.markdown}">${icon('file-text',16)} Read as Markdown</a>
+      ${renderTranscript(transcript)}
+      <div class="markdown-link"><a href="${page.markdown}">${icon('file-text',16)} Read as Markdown</a>
         <a href="${captions}" download>${icon('download',16)} English captions</a></div>
     </section>
     <div class="tour-bottom"><h2>Try TeleOS.</h2><div class="actions">
       <a class="button" href="/install/">Install with Codex ${icon('arrow-right',18)}</a>
-      ${textLink('/preview/', 'Take the tour')}</div></div>
+      ${current===overview ? textLink('/preview/', 'Take the tour') : textLink('/play-games/','Explore the games')}</div></div>
   </div>`
-  return layout(moviePage,content,'film')
+  return layout(page,content,'film')
 }

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "cache:gallery": "node scripts/cache-gallery.mjs",
     "share-card": "npm run build && node scripts/share-card.mjs",
     "update:overview": "node scripts/update-overview.mjs",
     "preview": "node scripts/serve.mjs",

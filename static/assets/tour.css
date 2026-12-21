@@ -1,0 +1,106 @@
+/* Regions are measured on the Home screen with a charging Mac. Keep the
+   original picture and TeleOS selection ring visible without annotations. */
+.tour-image.tour-home { container-type:inline-size; isolation:isolate; overflow:visible }
+.tour-home > img { border-radius:inherit }
+.tour-home:has(.tour-tip:not([hidden])) { z-index:1 }
+.tour-home .target {
+  position:absolute; display:block; border:0; border-radius:9px;
+  touch-action:pan-y pinch-zoom; background:transparent;
+}
+.tour-home [data-tip="mark"] { left:6%; width:14%; top:5%; height:9% }
+.tour-home :is([data-tip="sound"],[data-tip="pads"],[data-tip="battery"],[data-tip="time"],[data-tip="power"]) {
+  top:9.4%; height:max(24px,9%); translate:0 -50%;
+}
+.tour-home [data-tip="sound"] { right:34.5%; width:max(24px,4.6%) }
+.tour-home [data-tip="pads"] { left:65.5%; width:5.6% }
+.tour-home [data-tip="battery"] { left:72.1%; width:7.8% }
+.tour-home [data-tip="time"] { left:80%; width:9.3% }
+.tour-home [data-tip="power"] { left:92%; width:max(24px,4.5%); aspect-ratio:1; height:auto; border-radius:50%; translate:-50% -50% }
+.tour-home [data-tip="summary"] { left:6%; top:18.4%; width:33%; height:7.2% }
+.tour-home [data-tip="comet"] { left:5.5%; top:27.4%; width:20.2%; height:36%; border-radius:12% }
+.tour-home [data-tip="add"] { left:27.35%; top:29.35%; width:18.25%; height:32.45%; border-radius:12% }
+.tour-home .tool { width:10.8%; top:67.9%; height:16.5%; translate:-50% 0 }
+.tour-home .tool::after {
+  content:""; position:absolute; width:54%; aspect-ratio:1; top:7%; left:23%; border-radius:50%;
+  transition:box-shadow .15s, background-color .15s;
+}
+.tour-home [data-tip="library"] { left:5.7%; top:90.5%; width:13.6%; height:7.9% }
+.tour-home [data-tip="details"] { left:76.6%; top:90%; width:9.9%; height:8.6% }
+.tour-home [data-tip="play"] { left:86.7%; top:90%; width:8%; height:8.6% }
+@container (width < 430px) {
+  .tour-home [data-tip="sound"] { right:35.5% }
+  .tour-home [data-tip="pads"] { left:64.5%; width:7.8% }
+  .tour-home [data-tip="battery"] { left:72.3%; width:8.1% }
+  .tour-home [data-tip="time"] { left:80.4%; width:8.2% }
+  .tour-home [data-tip="power"] { left:93% }
+  .tour-home [data-tip="summary"] { height:9%; top:17% }
+  .tour-home :is([data-tip="library"],[data-tip="play"],[data-tip="details"]) { top:auto; bottom:0; height:24px; max-height:15% }
+  .tour-home [data-tip="play"] { width:11% }
+}
+@container (width < 315px) {
+  /* Keep five status targets at least 24px wide when the picture shrinks. */
+  .tour-home [data-tip="sound"] { right:auto; left:calc(76.5% - 60px); width:24px }
+  .tour-home [data-tip="pads"] { left:calc(76.5% - 36px); width:24px }
+  .tour-home [data-tip="battery"] { left:calc(76.5% - 12px); width:24px }
+  .tour-home [data-tip="time"] { left:calc(76.5% + 12px); width:24px }
+  .tour-home [data-tip="power"] { left:calc(76.5% + 48px); width:24px }
+}
+@container (width < 375px) {
+  .tour-home [data-tip="mark"] { top:0; height:24px }
+  .tour-home [data-tip="summary"] { top:24px; height:24px }
+  .tour-home [data-tip="comet"] { top:max(48px,27.4%); bottom:36.6%; height:auto }
+  .tour-home [data-tip="add"] { top:max(48px,29.35%); bottom:38.2%; height:auto }
+}
+@media (hover:hover) {
+  .tour-home .target:not(.tool):hover,.tour-home .tool:hover::after {
+    background:#dcfdff1c; box-shadow:0 0 0 1.5px #e4faffbf, 0 0 15px #7defff59;
+  }
+}
+.tour-home .target[aria-expanded=true]:not(.tool),.tour-home .tool[aria-expanded=true]::after {
+  background:#dcfdff16; box-shadow:0 0 0 1.5px white,0 0 12px #70fffc88;
+}
+.tour-home .target:focus-visible { outline:2px solid white; outline-offset:1px; box-shadow:0 0 0 4px #04374f }
+.tour-home .tool:focus-visible { outline:none; box-shadow:none }
+.tour-home .tool:focus-visible::after { outline:2px solid white; outline-offset:1px; box-shadow:0 0 0 4px #04374f }
+
+.tour-tip {
+  position:absolute; z-index:1; width:min(19.75rem,100% - 12px);
+  padding:14px 16px; color:#e3eaff; background:#101937; border:1px solid #c7e0ff52;
+  line-height:1.45; font-size:.895rem; border-radius:15px; box-shadow:0 9px 36px #02071eba;
+}
+.tour-tip::before {
+  content:""; position:absolute; width:10px; height:10px; transform:rotate(45deg);
+  background:inherit; border:solid #c7e0ff52; border-width:1px 0 0 1px;
+  top:-6px; left:calc(var(--arrow) - 6px);
+}
+.tour-tip.above::before { top:auto; bottom:-6px; transform:rotate(225deg) }
+.tour-tip.detached::before { display:none }
+.tour-tip strong { display:block; font-size:1.06em; color:white; padding-right:28px; margin-bottom:5px }
+.tour-tip :is(a,[data-expand]) {
+  display:flex; align-items:center; gap:7px; width:fit-content; min-height:30px; color:#93f5e1; font-size:.95em; font-weight:650;
+}
+.tour-tip :is(a,[data-expand]):is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px }
+.tour-tip p:has(+ a),.tour-tip p:has(+ [data-expand]) { margin-bottom:6px }
+.tour-tip [data-dismiss] {
+  position:absolute; top:7px; right:7px; display:grid; place-items:center;
+  width:32px; height:32px; border-radius:50%; background:#c3d9ff12;
+}
+.tour-tip [data-dismiss]:hover { background:#c3d9ff27 }
+@container (width < 570px) {
+  .tour-tip { font-size:.84rem; padding:12px 14px; line-height:1.38; border-radius:13px }
+}
+.tour-wide {
+  overflow:visible; margin:auto; padding:0; width:min(97vw,(100dvh - 96px) * 16 / 9);
+  max-width:97vw; max-height:none; border:0; background:transparent;
+}
+.tour-wide::backdrop { background:#020516f7 }
+.tour-wide > button { position:absolute; bottom:calc(100% + 5px); right:0; background:#131936; width:36px; height:36px }
+.tour-wide .tour-home { width:100% }
+@media (max-height:400px) {
+  .tour-tip { padding:10px 13px; font-size:.815rem; line-height:1.33 }
+  .tour-tip strong { margin-bottom:3px }
+  .tour-tip :is(a,[data-expand]) { min-height:26px }
+}
+@media (forced-colors:active) {
+  .tour-home .target:focus-visible,.tour-home .tool:focus-visible::after { outline-color:Highlight }
+}

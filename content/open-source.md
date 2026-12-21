@@ -12,20 +12,24 @@ The logo, screenshots, artwork, audio and video have [separate media terms](http
 
 ## Sell your own game {#commercial}
 
-Choose your own license, storefront and price. Your original game can stay private. TeleOS takes no share of sales and requires no project approval. A convenient distribution format is a ZIP containing a root `cartridge.xml` and the playable files.
+All official TeleOS games are free. We encourage independent developers to [open a shop](/developers/shops/) and decide how to fund their games. Try [a free demo and a paid edition](/developers/shops/#selling), or choose your own way to sell and distribute your work. Your original game can stay private. TeleOS takes no share of sales and requires no project approval. A convenient distribution format is a ZIP containing a root `cartridge.xml` and the playable files.
 
 [Packaging and updates](/developers/publishing/) · [Commercial use guidance](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/COMMERCIAL-USE.md)
 
 ## Get involved {#contribute}
 
-Build a small game, share a controller profile or [report an issue](https://github.com/someone-in-texas/TeleOS-for-Mac/issues). Include the TeleOS version, macOS version, exact steps, what you expected and what happened. Remove personal details from screenshots.
+Build a small game, share a controller profile or [open your own shop](/developers/shops/). You can give players one GitHub address for a whole collection.
 
-If you want to change the console itself, read its [contributor instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and [test guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/TESTING.md). Making a personal game or controller is a separate workflow.
+To [report a console issue](https://github.com/someone-in-texas/TeleOS-for-Mac/issues), include the TeleOS version, macOS version, exact steps, what you expected and what happened. Remove personal details from screenshots.
+
+If you want to change the console itself, read its [contributor instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and [test guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/TESTING.md). You can make personal games, profiles and shops with contributor mode off.
 
 ## Release notes {#releases}
 
+In TeleOS 2.0, open [Discover](/docs/shops/) to browse shops, add new ones and save games to a private wishlist. All four games in the official [TeleOS Game Gallery](/play-games/) are free to play. Each project sets its own license for code and media.
+
 [TeleOS 1.9.1](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/releases/v1.9.1.md) includes Comet Run 4.0.1 with a new view of the ship and clearer gate passes. Existing pilot files, checkpoints and ghosts carry over. The 1.9 series also introduces [offline shop validation](/developers/shops/).
 
-Check **Settings → TeleOS Developer Log** on your Mac for notes matching the installed build. The [video overview](/overview/) shows an earlier release.
+Check **Settings → TeleOS Developer Log** on your Mac for notes matching the installed build. See the [2.0.0 release on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.0.0), watch the [short film](/overview/release/) or jump to [Discover in the walkthrough](/overview/#chapter-discover).
 
 [View all releases](https://github.com/someone-in-texas/TeleOS-for-Mac/releases) · [Website media and credits](/NOTICE.txt)

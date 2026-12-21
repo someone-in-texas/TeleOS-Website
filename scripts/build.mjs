@@ -1,14 +1,17 @@
+import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseHTML } from 'linkedom'
 import { strToU8, zipSync } from 'fflate'
 import { guides, screens, site, repo, variants, version, worlds } from '../src/catalog.mjs'
+import { artwork, games, cached, filename, remote } from '../src/game-gallery.mjs'
+import { playPage, playGames, playMarkdown } from '../src/play-games.mjs'
 import { home, overview, preview } from '../src/showcase.mjs'
 import { headMetadata, layout } from '../src/layout.mjs'
 import { readGuide, guide, hub, hubs } from '../src/guides.mjs'
 import { homeMarkdown, linkHeader, questions } from '../src/discovery.mjs'
-import { moviePage, watch, transcript } from '../src/movie.mjs'
+import { movies, watch, movieAssets } from '../src/movie.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 process.chdir(root)
@@ -21,12 +24,25 @@ function write(name, value) {
 }
 rmSync(output, { recursive: true, force: true })
 cpSync('static', output, { recursive: true })
-for (const name of ['overview.mp4','overview.en.vtt','poster.jpg']) cpSync('media/'+name,join(output,'media',name))
+for (const name of movieAssets) cpSync('media/'+name,join(output,'media',name))
 write('.htaccess',read('static/.htaccess').replace('{{linkHeader}}', linkHeader))
 // The standalone coming-soon page and full site share these brand assets.
 for (const name of ['teleos.png','twilight.webp','github.svg']) {
   cpSync('public/assets/'+name,join(output,'assets',name))
 }
+
+// The production host caches images, scripts and stylesheets for a week.
+// Keep stable paths, with a new URL whenever the file's bytes change.
+const assetURLs = new Map()
+function assetURL(path) {
+  if (!assetURLs.has(path)) {
+    const key = createHash('sha256').update(readFileSync(join(output, path))).digest('hex').slice(0, 12)
+    assetURLs.set(path, path + '?v=' + key)
+  }
+  return assetURLs.get(path)
+}
+write('assets/guides.css', read('static/assets/guides.css')
+  .replace(/url\((thumbs\/[\w-]+\.webp)\)/g, (_, path) => 'url(' + assetURL('/assets/' + path) + ')'))
 
 let credits = read('public/NOTICE.txt') + '\n' + read('docs/teleos-mac-license.txt')
 for (const [type, font] of Object.entries({ display:'plus-jakarta-sans', body:'inter' })) {
@@ -42,6 +58,13 @@ const index = []
 const markdown = new Map()
 function publish(page, html) {
   const {document} = parseHTML(html)
+  for (const node of document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"], script[src^="/assets/"], img[src^="/assets/screens/"]')) {
+    const attr = node.hasAttribute('href') ? 'href' : 'src'
+    node.setAttribute(attr, assetURL(node.getAttribute(attr)))
+  }
+  for (const button of document.querySelectorAll('button[data-image]')) {
+    button.setAttribute('data-screen-src', assetURL('/assets/screens/' + button.dataset.image + '.webp'))
+  }
   // Apply the same link behavior to authored Markdown and generated navigation.
   for (const link of document.querySelectorAll('a[href]')) {
     const href = new URL(link.getAttribute('href'), site + page.url)
@@ -59,7 +82,8 @@ function publish(page, html) {
   }
   write(page.url + 'index.html', document.toString())
   pages.push(site + page.url)
-  index.push({ url:page.url, title:page.title, section:'', text:page.description })
+  const title = page.label && !page.title.includes(page.label) ? page.label + ' · ' + page.title : page.title
+  index.push({ url:page.url, title, section:'', text:page.description })
   for (const heading of document.querySelectorAll('.prose h2, .prose h3')) {
     const lines = []
     let sibling = heading.nextElementSibling
@@ -72,8 +96,26 @@ function publish(page, html) {
   }
 }
 publish(overview,home())
-publish(moviePage,watch())
-write(moviePage.markdown,transcript)
+// A cold build never needs a network connection. Local previews can use
+// npm run cache:gallery to test the real artwork offline.
+const images = new Map()
+for (const frame of artwork) {
+  const bytes = cached(frame)
+  const asset = '/assets/games/' + filename(frame)
+  if (bytes) write(asset,bytes)
+  images.set(frame.hash, bytes ? asset : remote(frame))
+}
+publish(playPage,playGames(images))
+const picks = playMarkdown()
+write(playPage.markdown,picks)
+markdown.set(playPage.id,picks)
+for (const game of games) {
+  index.push({url:playPage.url+'#'+game.id,title:'Play Games',section:game.name,text:[game.genre,game.about,game.hint].join(' ')})
+}
+for (const movie of movies) {
+  publish(movie.page,watch(movie))
+  write(movie.page.markdown,movie.transcript)
+}
 const introduction = homeMarkdown()
 write(overview.markdown, introduction)
 for (const [id, section, text] of questions) {
@@ -112,7 +154,9 @@ write('llms.txt', `# TeleOS for Mac
 - [Install and verify TeleOS](${site}/install/index.md)
 - [Mac project installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-install-instructions.md)
 - [Overview and common questions](${site}/index.md)
-- [Video transcript](${site}/overview/index.md)
+- [Play Games in the TeleOS Game Gallery](${site}/play-games/index.md)
+- [Overview transcript](${site}/overview/index.md)
+- [TeleOS 2.0 release film transcript](${site}/overview/release/index.md)
 - [Complete guides in one text file](${site}/llms-full.txt)
 - [Public repository](${repo})
 - [Repository instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/AGENTS.md)
@@ -124,7 +168,7 @@ ${guides.filter(p => !['agents','install'].includes(p.id)).map(p => `- [${p.titl
 `)
 const agentGuide = markdown.get('agents')
 markdown.delete('agents')
-write('llms-full.txt', [introduction,agentGuide,...markdown.values(),transcript].join('\n---\n\n'))
+write('llms-full.txt', [introduction,agentGuide,...markdown.values(),...movies.map(movie=>movie.transcript)].join('\n---\n\n'))
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}

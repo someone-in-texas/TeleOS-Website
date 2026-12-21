@@ -23,10 +23,12 @@ The [standalone coming-soon page](public/index.html) stays in `public/`. Open it
 | --- | --- |
 | Copy the installation prompt or install by hand | [Install TeleOS](https://teleos.games/install/#codex) |
 | Open Terminal for the first time and install Codex | [Optional beginner guide](https://teleos.games/docs/terminal/#install-codex) |
-| Watch the film with captions and a transcript | [Overview](https://teleos.games/overview/) |
+| Watch the films with captions and transcripts | [Overview](https://teleos.games/overview/) · [2.0 release film](https://teleos.games/overview/release/) |
+| Choose a game | [Play Games](https://teleos.games/play-games/) and [Discover](https://teleos.games/docs/shops/) |
 | Explore the console and seven Comet Run worlds | [Interactive tour](https://teleos.games/preview/) |
 | Connect the TV and gather four players | [Play on TV](https://teleos.games/tv/#multiplayer) |
 | Play Orbit Tap and download the variation you chose | [Make a game](https://teleos.games/make-games/#play) |
+| Make a game with your own artwork or music | [For Artists](https://teleos.games/for-artists/) |
 | Find a control, game or save | [Player guides](https://teleos.games/docs/) |
 | Build a cartridge, controller profile or catalog | [Developer guides](https://teleos.games/developers/) |
 | Generate and download a schema 1 manifest | [Cartridge specification](https://teleos.games/cartridge-spec/#builder) |
@@ -48,15 +50,29 @@ Source HTML contains the page text, useful questions, descriptive titles, canoni
 
 ## Edit pages
 
-- `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides follow the [public Mac project at version 1.9.1, build 16](https://github.com/someone-in-texas/TeleOS-for-Mac/tree/5f253fad8247e1e7976df034aa6bd5f7a7b97493). Check the project’s README, specs and agent guides when updating these details.
+- `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 2.0.0, build 19. Check the [Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac) for the matching release before publishing the site. Check the project’s README, specs and agent guides when updating these details.
 - `content/` contains the source Markdown. Register a guide in the catalog and create `content/<id>.md`. Give every level-two and level-three heading an explicit fragment, such as `## Connect a controller {#pair}`. Keep published IDs stable when rewording headings. Link with paths such as `/docs/controllers/#pair`.
-- `src/guides.mjs` renders the guide body, table of contents, syntax-highlighted snippets, embedded examples and plain Markdown. Use `prompt` as the language for a copyable Codex prompt. The `[[agent]]`, `[[tv]]`, `[[play]]`, `[[terminal]]` and `[[manifest]]` blocks have HTML and text versions.
-- `src/layout.mjs` holds the shared navigation, social metadata, footer and dialogs. `src/showcase.mjs` renders Home and the tour. Site styles and small browser modules are in `static/assets/`.
+- `src/guides.mjs` renders the guide body, table of contents, syntax-highlighted snippets, embedded examples and plain Markdown. Use `prompt` as the language for a copyable Codex prompt. The `[[agent]]`, `[[tv]]`, `[[play]]`, `[[terminal]]`, `[[studio]]`, `[[localfiles]]` and `[[manifest]]` blocks have HTML and text versions.
+- `src/layout.mjs` holds the shared navigation, social metadata, footer and dialogs. `src/showcase.mjs` renders Home and the tour. [Home controls](src/tour.mjs) align with a real 16∶9 screen capture. After changing that capture, check the tips, links, keyboard focus and charging indicator at phone and desktop sizes. The tour uses no device controls. Site styles and small browser modules are in `static/assets/`.
 - `scripts/build.mjs` generates real directories with an `index.html` per route and an `index.md` per guide. The agent guide has the shorter path `/agents.md`. The build also writes the local search index, `llms.txt`, `llms-full.txt`, sitemap, credits and starter ZIPs. All external web links in generated pages open a new tab with `noopener noreferrer`.
 - `static/examples/orbit-tap/` is the two-file Classic game. Tight and Wide use the same code with a different default angle and a separate manifest ID. Each ZIP works offline. The site never installs a game or modifies a Mac library.
 - [Artwork sources and generation prompts](docs/artwork.md) document the two original illustrations and the Mac assets. Keep the [media notice](public/NOTICE.txt) and [Mac documentation license](docs/teleos-mac-license.txt). The build includes the font and Lucide notices in `dist/NOTICE.txt`.
 
-## Refresh the overview
+## Update the Game Gallery
+
+[Play Games](src/play-games.mjs) features four titles from the [official catalog](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/main/TeleOS-Shop.xml). Compare `src/game-gallery.mjs` with the reviewed pins before changing a title, screenshot or first move. Verify the developer’s artwork, dimensions, media permission and SHA-256 digest. Match the player counts, labels and links in the guide. Run the browser checks and open the small-screen tour.
+
+Each card opens a gallery of four captioned screenshots. Check the order and descriptions in all four galleries, including keyboard and touch controls. The official shop features the TeleOS team’s free games. Point developers to [creating a shop](content/developers/shops.md) for their own games and sales.
+
+By default an offline build writes lazy image links to pinned revisions in the three game repositories and the Game Gallery for Sustain. To preview the same images offline, run `npm run cache:gallery` while connected, then rebuild. This checks the pinned bytes, keeps them in ignored `.work/gallery/` and copies only matching artwork into the next local `dist/`. Do a clean build without that cache for a site using the original URLs. Keep game images out of Git.
+
+## Review and refresh the films
+
+The full overview, **Pass the controller**, runs 2:52. Its Discover chapter follows Sustain from the official Gallery through the Mac’s trust review and onto Home. **Follow the compass**, a separate 46-second film with music and game sound, appears on Play Games and at `/overview/release/`. Each page has its own chapters, transcript, caption file, poster and download. The two MP4s in `media/` contain picture and stereo sound. Each player loads its captions separately.
+
+Review both pages in the local preview before publishing. When the source field in the media metadata is a filename, it identifies a local master. The checksum covers that master. Keep the public upload date unset until the corresponding media is actually published. A console release and a website deployment require separate approval. Avoid refreshing a pending review cut from an earlier GitHub release.
+
+The release film uses `launch.mp4`, `launch.json`, `launch.en.vtt`, `launch-poster.jpg` and `launch-transcript.md`. Replace those together from the approved production bundle. The update command below only refreshes the featured overview.
 
 The homepage creates a player only after **Watch overview** is activated. The standalone page at `/overview/` also works without JavaScript. Its chapters link by name, so links keep working when the times shift. A build uses the files in `media/` and requires no video tools or GitHub connection.
 
@@ -74,13 +90,14 @@ To choose a specific revision, pass `npm run update:overview -- <full-commit-has
 
 ```sh
 npm test
+npm run cache:gallery
 npx playwright install chromium firefox webkit
 npm run test:browser
 ```
 
 The browser install is only needed if the matching binaries are missing. The browser suite starts and stops a separate loopback server on port 48173. Use `TEST_PORT` to override it. Tests cover local links and sections, external tab behavior, prompts, clipboard fallback, deep links, search, layouts, accessibility, the builder and interactive game. They use simulated controller input. Physical controller and TV checks require the hardware.
 
-Run `npm run share-card` after changing the hero to regenerate `static/assets/preview.jpg` from a 1200 × 630 Chromium capture. Review the result before committing.
+Run `npm run share-card` after changing the hero to regenerate `static/assets/preview.jpg` from a 1200 × 630 Chromium capture. Run `npm run share-card -- --artists` for the artist guide’s separate card. Review the results before committing.
 
 ## Hosting
 

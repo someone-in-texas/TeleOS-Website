@@ -6,7 +6,7 @@ Games can write progress to a separate WebKit data store for each cartridge ID. 
 
 ## Move a game on the same Mac {#move}
 
-Keep the cartridge ID unchanged. Move the complete folder and choose **All Games → Refresh Library**. For a folder outside the scanned locations, add the new location using **Add Game → Choose Local**. Remove a stale manual library entry if necessary.
+Keep the cartridge ID unchanged. Move the complete folder and choose **All Games → Refresh Library**. For a folder outside the scanned locations, add the new location using **Add Game → Add Manually… → Choose Local…**. Remove a stale manual library entry if necessary.
 
 The same ID on that Mac keeps the game’s saves and play history. Changing the ID creates a separate store. Progress in a standalone browser lives separately from progress in TeleOS.
 

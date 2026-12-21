@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { basics, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, version } from './catalog.mjs'
 import { layout, esc, icon, arrow, guideCard, searchButton, textLink, permalink } from './layout.mjs'
 import { room } from './showcase.mjs'
+import { studio, localFiles } from './artists.mjs'
 
 hljs.registerLanguage('xml', xml)
 hljs.registerLanguage('javascript', javascript)
@@ -26,6 +27,14 @@ function snippet(content, language, index) {
 }
 
 const components = {
+  studio: {
+    html: studio,
+    markdown: 'On the [interactive page](/for-artists/#studio), try a backdrop, transparent character and soundtrack in a local browser preview. Choose Play scene or drag the slider. Reset clears all selections.',
+  },
+  localfiles: {
+    html: localFiles,
+    markdown: '**What stays on your Mac.** TeleOS plays local cartridges from disk. It doesn’t send your art or music to the TeleOS team or use it for model training. Installed games, saves and captures can remain on your Mac. Publishing and sharing files with a coding service are separate steps.',
+  },
   terminal: {
     html: () => `<details class="terminal-example">
       <summary>${icon('square-terminal',18)} See an example Terminal window ${icon('chevron-down',16)}</summary>
@@ -175,7 +184,10 @@ export function guide(page, {html, headings}) {
       <a class="raw-doc" href="/agents.md">${icon('bot',16)} agents.md</a>
     </aside>
   </div>`
-  return layout(page,content,'docs','',headings)
+  const resources = page.id === 'for-artists'
+    ? '<link rel="stylesheet" href="/assets/artists/scene.css"><script type="module" src="/assets/artists/scene.js"></script>'
+    : ''
+  return layout(page,content,'docs',resources,headings)
 }
 
 export const hubs = [

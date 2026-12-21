@@ -4,7 +4,7 @@ An installation request for **teleos.games** or **www.teleos.games** refers to [
 
 ## Choose your task {#tasks}
 
-Read the [checkout’s AGENTS.md](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and any instructions in the game or profile you’re working on. Check the local version and source before using commands from this guide.
+Read the [checkout’s AGENTS.md](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and any instructions in the game, profile or shop you’re working on. Check the local version and source before using commands from this guide.
 
 | Task | Read first |
 | --- | --- |
@@ -13,7 +13,8 @@ Read the [checkout’s AGENTS.md](https://github.com/someone-in-texas/TeleOS-for
 | Make a game | [Game walkthrough](/make-games/index.md) and [project game instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-game-instructions.md) |
 | Wrap a web game | [Cartridge format](/cartridge-spec/index.md) and [authoritative spec](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/CARTRIDGE-SPEC.md) |
 | Add controller support | [Game input](/developers/input/index.md) and [controller profiles](/developers/controllers/index.md) |
-| Validate a catalog | [Shop guide](/developers/shops/index.md) and [shop specification](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/SHOP-SPEC.md) |
+| Browse shops in Discover | [Play Games](/play-games/index.md) and [Shops player guide](/docs/shops/index.md) |
+| Create or validate a shop | [Shop guide](/developers/shops/index.md) and [shop specification](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/SHOP-SPEC.md) |
 | Update or recover | [Update guide](/docs/updates/index.md) and [source and recovery notes](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md) |
 
 ## Install with Codex {#install}
@@ -43,11 +44,17 @@ Start with the player’s idea. Ask about the first action, how many players wil
 4. Test keyboard and pointer controls, then gamepads when available. Check a small window, TV layout, Home, resume and save recovery. Close the old game and refresh the library to test a rebuild.
 5. Report what changed, what you tested and what still requires hardware. Ask separately before installing optional tools or publishing anything.
 
+## Create or edit a shop {#shops}
+
+Keep each shop in its own Git repository under `MyShops/Projects/`. Use a fresh folder and ID for a new project. Verify the selected folder and Git root before editing. Put `TeleOS-Shop.xml` at the root and run the installed app’s [offline validator](/developers/shops/#validate) on that folder. Leave remote listings unchecked during validation.
+
+Ask separately before publishing. Players can add a published shop through **Discover → Manage Shops → Add Shop**. Developers can also look for independent shops that accept submissions. The official Game Gallery currently features only games made by the TeleOS development team.
+
 ## Preserve the library {#library}
 
 - A cartridge ID owns the game’s persistent WebKit store and history. Keep it stable across updates. Browser and console saves are separate.
 - Personal games, profiles and photos belong in `MyCartridges/`, `MyControllers/` and `MyPhotos/`. In a local build these are in the linked checkout. Portable builds use `~/Games/TeleOS/`.
-- Preserve `MyShops/`. Keep independent catalog projects under `MyShops/Projects/` and separate from subscriptions. Installing TeleOS requires no checks of a personal shop.
+- Preserve the player’s shop subscriptions, reviews and wishlist. Leave requests for new access, controller installs and native updates to the player.
 - Review origin and working tree before an update. Avoid resets, overwrites and deleting local changes. Never put credentials in prompts, logs or repository URLs.
 
 ## Find more Markdown {#markdown}

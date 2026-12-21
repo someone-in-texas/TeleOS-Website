@@ -43,7 +43,7 @@ Select the cover on Home and press **L** to read it. Use **⌘R** to reload the 
 
 Create a clean release folder with `cartridge.xml` at its top level. Include the compiled game, log, cover and every file the game uses. Use relative links. Leave out Git history, credentials, caches, test saves and private material. Check the rights to your art, fonts, music and dependencies.
 
-In Finder, select the folder, then choose **File → Compress**. [Test a fresh copy](/developers/testing/#release) before sending it. Players unzip the download, open TeleOS in a window and use **Add Game → Choose Local** to select the folder.
+In Finder, select the folder, then choose **File → Compress**. [Test a fresh copy](/developers/testing/#release) before sending it. Players unzip the download, open TeleOS in a window and use **Add Game → Add Manually… → Choose Local…** to select the folder.
 
 [Download an example ZIP](/downloads/orbit-tap.zip) · [Licensing your game](/open-source/#commercial)
 
@@ -51,7 +51,15 @@ In Finder, select the folder, then choose **File → Compress**. [Test a fresh c
 
 Publish only from your game’s own repository. Review its visibility, history, license and files first. The root needs a `cartridge.xml` with a working entry in that checkout. Include built output even if your source uses a bundler. TeleOS installs playable files and never runs the game’s package scripts.
 
-Give players the repository URL, such as `https://github.com/OWNER/REPO`. They can choose **Add Game → From GitHub** and review the exact source. Branch links, archive URLs, submodules and symbolic links are unsupported for this flow.
+Give players the repository URL, such as `https://github.com/OWNER/REPO`. They can choose **Add Game → Add Manually… → From GitHub…** in a window and review the exact source. Branch links, archive URLs, submodules and symbolic links are unsupported for this flow.
+
+## List your game in a shop {#shops}
+
+All official TeleOS games are free. For your own games, we encourage you to [create a shop](/developers/shops/) with one XML file linking to your game. Share a free version or [sell the full game through your own service](/developers/shops/#selling). Give players the shop’s GitHub address and invite them to choose **Discover → Manage Shops → Add Shop**.
+
+You can also find an independent shop that accepts submissions and share the exact playable commit with its curator. The [official Game Gallery](/play-games/) currently features only games made by the TeleOS development team.
+
+Add an icon, captioned previews, device requirements or a recommended age to [your package listing](/developers/shops/#listing). If a new feature requires a newer console, set a [minimum TeleOS version](/developers/shops/#compatibility) so players can update first.
 
 ## Deliver updates {#updates}
 

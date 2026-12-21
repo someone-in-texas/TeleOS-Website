@@ -94,7 +94,7 @@ p.eyebrow { display: flex; justify-content: flex-start; margin-bottom: 15px }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; gap: 9px; font: 800 1.57rem/1 var(--display); letter-spacing: -.06em }
 .brand img { width: 1.9em; margin: .11em 0 0 -.12em }
 #site-nav, .nav-tools { display: flex; align-items: center }
-#site-nav { gap: clamp(16px,2.2vw,36px) }
+#site-nav { gap: clamp(16px,1.7vw,30px) }
 #site-nav a { font-size: .915rem; font-weight: 535; letter-spacing: -.015em; color: #d2d9f0; white-space: nowrap; padding-block: 10px }
 #site-nav a:hover, #site-nav [aria-current] { color: var(--aqua) }
 .nav-tools { gap: 4px }
@@ -206,6 +206,15 @@ p.eyebrow { display: flex; justify-content: flex-start; margin-bottom: 15px }
 .g1 { top: 4%; right: 12% }
 .g2 { width: 4%; top: 18%; left: 14% }
 .g3 { width: 3%; right: 30%; bottom: 12% }
+.home-games { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.24fr); align-items:center; gap:clamp(24px,4vw,64px); padding-bottom:clamp(52px,6vw,108px) }
+.home-games img { border-radius:clamp(15px,1.8vw,26px) }
+.home-games h2 { font-size:clamp(2rem,3.15vw,3.2rem); margin:.34em 0 .38em }
+.home-games p:not(.eyebrow) { max-width:42ch; color:var(--soft); font-size:clamp(1rem,1.36vw,1.17rem) }
+.home-games .actions { gap:1rem 1.4rem; margin-top:1.55rem }
+@media (max-width:840px) {
+  .home-games {grid-template-columns:1fr}
+  .home-games p:not(.eyebrow) {max-width:55ch}
+}
 .section { padding-block: clamp(54px,6vw,96px) }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--gap); margin-bottom: clamp(24px,3vw,42px) }
 .section-heading > .text-link { margin-bottom: 6px }
@@ -329,6 +338,7 @@ dialog::backdrop { background:#020514bd; backdrop-filter:blur(10px) }
 #manual-copy textarea { margin:22px 5%; padding:10px; width:90%; min-height:10rem; border-radius:10px }
 #lightbox { background:none; border:none; overflow:visible; width:fit-content; max-width:94vw; max-height:90svh; border-radius:12px }
 #lightbox img { max-width:94vw; max-height:88svh; object-fit:contain; border-radius:12px }
+#lightbox p { padding:5rem 2rem 3rem; background:var(--panel); border-radius:12px; text-align:center }
 #lightbox button { position:absolute; top:10px; right:10px; background:#070a19db; color:white; border:1px solid #ffffff58 }
 .toast { position:fixed; bottom:max(24px,env(safe-area-inset-bottom)); left:50%; translate:-50% 0; z-index:15; background:#dcf9ff; color:#0b1a37; padding:12px 22px; border-radius:14px; box-shadow:0 10px 40px #0007; max-width:90%; width:max-content; text-align:center; font-size:.93rem; font-weight:620; pointer-events:none }
 .toast:empty { display:none }
@@ -342,7 +352,9 @@ dialog::backdrop { background:#020514bd; backdrop-filter:blur(10px) }
   :root { --gutter:4.8vw }
   .nav-tools {gap:0}
   .nav-tools .button {margin-left:8px}
-  #site-nav { gap:18px }
+  #site-nav { gap:clamp(11px,1.25vw,15px) }
+  #site-nav a { font-size:.88rem }
+  .nav-row { gap:14px }
   .hero h1 { font-size:6.5vw }
   .hero .actions { gap:10px }
   .hero .button { font-size:.94rem; padding-inline:1.15rem }

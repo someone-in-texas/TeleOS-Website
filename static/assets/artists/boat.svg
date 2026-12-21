@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <title>Folded paper boat</title>
+  <defs>
+    <linearGradient id="bow" x2="0.3" y2="1">
+      <stop stop-color="#fff9ce"/><stop offset="1" stop-color="#f6ab82"/>
+    </linearGradient>
+    <linearGradient id="sail" x2="1" y2="0.3">
+      <stop stop-color="#ffdea8"/><stop offset="1" stop-color="#fffde0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#081837" opacity=".6" d="M18 145q109-8 215-2l-22 3-49 1-9 4-120-2 18-2z"/>
+  <path fill="#a55570" d="m5 63 87 23 65-4 78-23-39 55-85 10-79-20z"/>
+  <path fill="url(#sail)" d="m55 98 62-91 67 94-68 32z"/>
+  <path fill="#e5a098" d="m117 7 67 94-67 22z"/>
+  <path fill="#ffd5a8" d="m117 7 5 82-5 18z"/>
+  <path fill="url(#bow)" d="m5 63 164 49 9 32-115-2z"/>
+  <path fill="#dc7771" d="m5 63 164 49-5 14z"/>
+  <path fill="url(#sail)" d="m61 142 174-83-59 85z"/>
+  <path fill="#f8b992" d="m61 142 116-13 58-70-59 85z"/>
+  <path fill="#fffbdb" d="m61 142 174-83-8 7z"/>
+  <path fill="#fff0c8" d="m3 148 57-2 19 3-56 1zm59 7 44-2 22 2-34 2zm115-10 51 1-17 3-46-1z"/>
+</svg>

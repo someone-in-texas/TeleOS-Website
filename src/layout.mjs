@@ -29,14 +29,14 @@ export const searchButton = `<button type="button" class="search-button" data-se
 
 function header(url) {
   const links = [
-    ['/preview/', 'Preview'], ['/tv/', 'Play on TV'], ['/make-games/', 'Make games'],
-    ['/docs/', 'Docs'], ['/developers/', 'Developers'], ['/agents/', 'For agents'],
+    ['/preview/', 'Preview'], ['/tv/', 'Play on TV'], ['/make-games/', 'Make Games'], ['/play-games/', 'Play Games'],
+    ['/docs/', 'Docs'], ['/developers/', 'Developers'], ['/agents/', 'For Agents'],
   ]
   return `<a class="skip" href="#main">Skip to content</a>
     <header class="masthead"><div class="wrap nav-row">
       ${brand}
       <nav id="site-nav" aria-label="Main">${links.map(([href, text]) =>
-        `<a href="${href}" ${url.startsWith(href) || (href === '/developers/' && url === '/cartridge-spec/') ? 'aria-current="location"' : ''}>${text}</a>`
+        `<a href="${href}" ${url.startsWith(href) || (href === '/developers/' && ['/cartridge-spec/', '/for-artists/'].includes(url)) ? 'aria-current="location"' : ''}>${text}</a>`
       ).join('')}
         <a class="mobile-link" href="/agents.md">${icon('file-text', 18)} agents.md</a>
         <a class="mobile-link" href="${repo}">${github} GitHub ${external}</a>
@@ -58,7 +58,8 @@ function footer() {
         <div>${brand}<p>A free, open-source game console for Mac.</p></div>
         <div><h2>Play</h2>
           <a href="/install/">Install TeleOS</a><a href="/overview/">Watch overview</a><a href="/preview/">Console tour</a>
-          <a href="/tv/">Play on TV</a><a href="/docs/comet-run/">Comet Run</a>
+          <a href="/tv/">Play on TV</a><a href="/play-games/">Play Games</a>
+          <a href="/docs/shops/">Discover &amp; shops</a><a href="/docs/comet-run/">Comet Run</a>
         </div>
         <div><h2>Learn</h2>
           <a href="/docs/">Player docs</a><a href="/developers/">Developer docs</a>
@@ -101,8 +102,8 @@ function utilities() {
 export function headMetadata(page, sections = []) {
   const title = page.searchTitle || (page.title.includes('TeleOS') ? page.title : `${page.title} · TeleOS for Mac`)
   const error = page.url === '/404.html'
-  const image = page.video?.thumbnailUrl || site+'/assets/preview.jpg'
-  const alt = page.video?.name || 'TeleOS for Mac, a free and open-source game console'
+  const image = page.video?.thumbnailUrl || site+(page.shareImage || '/assets/preview.jpg')
+  const alt = page.video?.name || page.shareAlt || 'TeleOS for Mac, a free and open-source game console'
   return `<title>${esc(title)}</title>
   <meta name="description" content="${esc(page.description)}">
   ${agentFiles.map(([path, type, label]) =>

@@ -55,4 +55,6 @@ A custom mapping handles input only. Handshakes, variable-length protocols and o
 
 For a GitHub profile, add `updatePolicy="version"` to the opening `<controller>` tag if you want alerts only when the version goes up. A controller stores the policy in an **attribute**. A game uses a child element. The [three policies](/developers/publishing/#policies) work for both. Keep a controller version within 24 characters.
 
-An optional `<shopListing>` child can describe your profile and show it in a [catalog](/developers/shops/#listing). Device matching and access stay the same.
+A profile can include `<minimumTeleOSVersion>2.0.0</minimumTeleOSVersion>` as a child of `<controller>`. Only set it when needed. [Compatibility checks](/developers/shops/#compatibility) apply to new versions too.
+
+Add an optional [`<shopListing>`](/developers/shops/#listing) to describe your profile. [Create a shop](/developers/shops/#repository) with a `<controller>` entry and share the shop’s GitHub address. Players can add it in **Discover → Manage Shops → Add Shop**. Device matching and access stay the same.

@@ -20,6 +20,9 @@ export const questions = [
   ['free', 'Is TeleOS free?',
     'Yes. The console and Comet Run are free. The code uses the MIT license, and the project’s artwork and audio have separate terms. You can build TeleOS from Terminal without a coding agent.',
     '/open-source/', 'Code and media terms'],
+  ['more-games', 'Where can I find more games?',
+    'Open Discover from Home and choose TeleOS Game Gallery. Comet Run, Splitstone, Lantern Isles and Sustain are free. You can also add a local game or a GitHub repository you trust.',
+    '/play-games/', 'Meet the games'],
   ['multiplayer', 'Can we play together on a TV?',
     'Connect your Mac to the TV with a display cable or AirPlay. Pair controllers with the Mac, then start a local race in Comet Run for up to four players.',
     '/tv/#multiplayer', 'Set up a race'],
@@ -45,8 +48,10 @@ For a new installation, give your local coding agent this prompt.
 
 ## Play and build
 
+- [Play Games](${site}/play-games/index.md) · [Find games in Discover](${site}/docs/shops/index.md)
 - [Explore the console](${site}/preview/)
 - [Watch the overview](${site}/overview/) · [Transcript](${site}/overview/index.md)
+- [Watch the 2.0 release film](${site}/overview/release/) · [Transcript](${site}/overview/release/index.md)
 - [Play your first game](${site}/docs/getting-started/index.md)
 - [Set up a TV and controllers](${site}/tv/index.md)
 - [Make a game with Codex](${site}/make-games/index.md)
@@ -99,7 +104,7 @@ export function structuredData(page, sections = []) {
   const url = site + page.url
   const graph = []
   const web = {
-    '@type': page.url === '/docs/' || page.url === '/developers/' ? 'CollectionPage' : 'WebPage',
+    '@type': ['/docs/','/developers/','/play-games/'].includes(page.url) ? 'CollectionPage' : 'WebPage',
     '@id':url+'#page', url, name:page.title, description:page.description, inLanguage:'en',
     isAccessibleForFree:true, isPartOf:reference('website'), about:reference('project'),
     relatedLink:agentFiles.map(([path])=>site+path),
@@ -110,8 +115,12 @@ export function structuredData(page, sections = []) {
   } else {
     web.breadcrumb = crumbList(page)
     if (page.video) web.mainEntity = page.video
+    if (page.url === '/play-games/') {
+      web.hasPart = sections.map(({title,id})=>({'@type':'VideoGame',name:title,url:url+'#'+id,gamePlatform:'TeleOS for Mac'}))
+    }
     if (page.group) {
       web.mainEntity = {
+        ...(page.shareImage && { image:site+page.shareImage }),
         '@type':'TechArticle', headline:page.title, description:page.description, url,
         inLanguage:'en', about:reference('project'), isAccessibleForFree:true,
         encoding:{'@type':'MediaObject',contentUrl:site+page.markdown,encodingFormat:'text/markdown'},

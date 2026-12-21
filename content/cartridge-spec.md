@@ -74,6 +74,7 @@ Use schema **1**. The manifest limit is **8 MiB** including embedded art. Use ea
 | `description`, `controls` | Up to 480 and 360 characters respectively. Keep these readable from the couch. |
 | `repository` | Optional HTTPS GitHub repository for updates to a shared folder. A Git checkout uses its own origin. |
 | `updatePolicy` | Optional alert rule for an independent game. Use `version`, `release` or `commit` in lowercase. [Choose a policy](/developers/publishing/#policies). |
+| `minimumTeleOSVersion` | Optional [minimum console version](/developers/shops/#compatibility) for this build. Use a numeric version such as `2.0.0`. |
 | `shopListing` | Optional details for a [shop catalog](/developers/shops/#listing), including an icon, screenshots and requirements. |
 
 The ID connects saved data, history and recency. Keep it fixed through renames, moves and updates. Each library can have only one game with that ID.

@@ -162,11 +162,93 @@ for (const dialog of all('dialog')) {
   })
 }
 
+for (const scene of all('.game-scene')) {
+  const image = one('img', scene)
+  function showCaption() {
+    image.hidden = true
+    one('figcaption', scene).hidden = false
+  }
+  image.addEventListener('error', showCaption, {once:true})
+  if (image.complete && !image.naturalWidth) showCaption()
+}
+
+// Keep each game's full set off the network until its gallery opens.
+// Native scroll snapping supports touch and trackpads without blocking zoom.
+for (const trigger of all('[data-shots]')) {
+  const dialog = document.getElementById(trigger.getAttribute('aria-controls'))
+  const track = one('.game-track',dialog)
+  const buttons = all('[data-still]',dialog)
+  let selected = 0
+  function populate() {
+    for (const [i, button] of buttons.entries()) {
+      const {src,alt,width,height} = button.dataset
+      const frame = document.createElement('div')
+      frame.className = 'game-frame'
+      const image = new Image(Number(width),Number(height))
+      image.alt = alt
+      image.referrerPolicy = 'no-referrer'
+      const thumb = new Image()
+      thumb.alt = ''
+      thumb.referrerPolicy = 'no-referrer'
+      image.addEventListener('error', () => {
+        frame.textContent = 'Screenshot unavailable'
+        button.textContent = i + 1
+      }, {once:true})
+      thumb.addEventListener('error', () => { button.textContent = i + 1 }, {once:true})
+      frame.append(image)
+      track.append(frame)
+      button.replaceChildren(thumb)
+      image.src = thumb.src = src
+    }
+  }
+  function show(i, scroll = true) {
+    selected = (i + buttons.length) % buttons.length
+    const slide = track.children[selected]
+    if (scroll) track.scrollLeft = slide.offsetLeft
+    buttons.forEach((button,j) => {
+      button.setAttribute('aria-current',String(j === selected))
+      track.children[j].setAttribute('aria-hidden',String(j !== selected))
+    })
+    one('[data-caption]',dialog).textContent = buttons[selected].dataset.text
+    one('[data-count]',dialog).textContent = (selected + 1) + ' / ' + buttons.length
+  }
+  trigger.addEventListener('click', () => {
+    if (!track.childElementCount) populate()
+    dialog.showModal()
+    dialog.scrollTop = 0
+    show(0)
+  })
+  dialog.addEventListener('close', () => trigger.focus({preventScroll:true}))
+  buttons.forEach((button,i) => button.addEventListener('click', () => show(i)))
+  one('[data-previous]',dialog).addEventListener('click', () => show(selected-1))
+  one('[data-next]',dialog).addEventListener('click', () => show(selected+1))
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+    const keys = {ArrowLeft:selected-1, ArrowRight:selected+1, Home:0, End:buttons.length-1}
+    if (!Object.hasOwn(keys,event.key)) return
+    event.preventDefault()
+    show(keys[event.key])
+    if (buttons.includes(event.target)) buttons[selected].focus({preventScroll:true})
+  })
+  track.addEventListener('scroll', () => {
+    if (!dialog.open || !track.clientWidth) return
+    const i = Math.max(0, Math.min(buttons.length-1, Math.round(track.scrollLeft/track.clientWidth)))
+    if (i !== selected) show(i,false)
+  }, {passive:true})
+}
+
 const lightbox = one('#lightbox')
 for (const button of all('[data-zoom]')) {
   button.addEventListener('click', () => {
     const original = one('img', button) || one('img', button.parentElement)
     const large = new Image()
+    large.referrerPolicy = 'no-referrer'
+    large.addEventListener('error', () => {
+      if (!lightbox.contains(large)) return
+      const fallback = document.createElement('p')
+      fallback.textContent = 'Preview unavailable'
+      large.replaceWith(fallback)
+    }, {once:true})
     large.src = original.src
     large.alt = original.alt
     one('div', lightbox).replaceChildren(large)
@@ -227,6 +309,13 @@ if (film) {
     current?.removeAttribute('aria-current')
     selected?.setAttribute('aria-current','time')
     current = selected
+    if (!selected) return
+    const list = selected.parentElement
+    // Scroll only the chapter pane. Leave readers browsing earlier chapters alone.
+    if (!film.paused && list.matches(':hover, :focus-within')) return
+    const viewport = list.getBoundingClientRect(), row = selected.getBoundingClientRect()
+    if (row.top < viewport.top || row.bottom > viewport.bottom)
+      list.scrollTop += row.top - viewport.top - (viewport.height-row.height)/2
   }
   function jump(link,play) {
     if (!link?.hasAttribute('data-cue')) return
@@ -242,7 +331,10 @@ if (film) {
   // WebKit can perform its native fragment scroll after load, leaving the
   // player above the selected transcript line. Reveal it on the next frame.
   const followLink = () => requestAnimationFrame(()=>{
-    jump(document.getElementById(location.hash.slice(1)),false)
+    const id = location.hash.slice(1)
+    // The 2.0 walkthrough added 32 seconds before the last four spoken sections.
+    const old = location.pathname==='/overview/' ? new Map([['at-66','at-98'],['at-79','at-111'],['at-99','at-131'],['at-117','at-149']]) : null
+    jump(document.getElementById(id) || document.getElementById(old?.get(id) || ''),false)
   })
   film.addEventListener('timeupdate', markChapter)
   film.addEventListener('seeked', markChapter)
@@ -263,7 +355,7 @@ for (const set of all('[data-switcher]')) {
   const display = one('[data-display]', set)
   const options = all('[data-image]', set)
   options.forEach(option => option.addEventListener('click', () => {
-    display.src = '/assets/screens/' + option.dataset.image + '.webp'
+    display.src = option.dataset.screenSrc || '/assets/screens/' + option.dataset.image + '.webp'
     display.alt = option.dataset.alt
     options.forEach(item => item.setAttribute('aria-pressed',String(item === option)))
   }))
@@ -282,7 +374,7 @@ if (tour) {
   let start
   screen.addEventListener('touchstart', e => {start = e.touches.length === 1 ? e.touches[0] : null}, {passive:true})
   screen.addEventListener('touchend', e => {
-    if (!start) return
+    if (!start || one('dialog[open]')) return
     const [end] = e.changedTouches
     const dx = end.clientX - start.clientX
     if (Math.abs(dx) > 54 && Math.abs(dx) > 1.5 * Math.abs(end.clientY - start.clientY)) step(dx < 0)
@@ -352,7 +444,7 @@ function renderSearch() {
   if (!entries) return
   const query = normalize(input.value)
   const words = query.split(' ')
-  let matches = entries.filter(entry => !entry.section && ['/install/','/tv/','/make-games/','/docs/','/developers/','/cartridge-spec/','/agents/'].includes(entry.url))
+  let matches = entries.filter(entry => !entry.section && ['/install/','/tv/','/make-games/','/play-games/','/docs/shops/','/docs/','/developers/','/cartridge-spec/','/agents/'].includes(entry.url))
   if (query) {
     matches = entries.map(entry => {
       const section = normalize(entry.section)

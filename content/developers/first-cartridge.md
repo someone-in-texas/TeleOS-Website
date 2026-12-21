@@ -51,7 +51,7 @@ Place this `index.html` beside the manifest. A native button handles keyboard an
 ## Play and change it {#test}
 
 1. Open the HTML file in your browser. Click the button and press Space. Both should add one moon.
-2. In TeleOS, choose **All Games → Refresh Library**. For a project outside your library, use **Add Game → Choose Local** and select the folder.
+2. In TeleOS, choose **All Games → Refresh Library**. For a project outside your library, use **Add Game → Add Manually… → Choose Local…** in a normal window and select the folder.
 3. Launch the game, add a few moons, then press **⌘H** twice. Your count should still be there.
 4. Close the game. Change the label, refresh and launch again. Try a [saved score](/developers/lifecycle/#saves) or [gamepad input](/developers/input/#poll) next.
 

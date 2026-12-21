@@ -1,6 +1,6 @@
 export const site = 'https://teleos.games'
 export const repo = 'https://github.com/someone-in-texas/TeleOS-for-Mac'
-export const version = '1.9.1'
+export const version = '2.0.0'
 export const installPrompt = `Clone ${repo} into a new folder on this Mac. Read docs/agent-install-instructions.md there and follow it with me to install and verify TeleOS.`
 export const gamePrompt = 'Read AGENTS.md and docs/agent-game-instructions.md. Ask me about my idea, players and controls. Guide me from a small playable prototype to a tested, polished game in a new MyCartridges folder. Let me play and give feedback along the way.'
 
@@ -24,6 +24,7 @@ export const groups = [
     ['docs/controls', 'Controls & shortcuts', 'Controls and shortcuts', 'Navigate from the couch or keyboard, customize shortcuts and get back to Home.', 'keyboard'],
     ['docs/controllers', 'Controllers', 'Connect your controllers', 'Pair and test gamepads, hand Player 1 to a friend and check battery levels.', 'gamepad-2'],
     ['docs/games', 'Game library', 'Add and organize games', 'Open trusted local folders and GitHub cartridges. Learn what the badges and developer logs mean.', 'library'],
+    ['docs/shops', 'Discover & shops', 'Find games in Discover', 'Open Discover, browse free games, keep a private wishlist and choose which downloads to approve from the couch.', 'compass'],
     ['docs/comet-run', 'Comet Run', 'Fly Comet Run', 'Race through seven worlds, share a starting grid and work toward all 42 stars.', 'rocket'],
     ['docs/gallery', 'Gallery', 'Capture a moment', 'Take screenshots, browse the gallery, try a filter and find your original files.', 'images'],
     ['docs/saves', 'Saves & play stats', 'Saves and play stats', 'See where progress lives, keep it when moving a cartridge and explore the play calendar.', 'chart-no-axes-column'],
@@ -32,6 +33,7 @@ export const groups = [
   ]],
   ['Developer guide', [
     ['make-games', 'Make a game', 'Make your own game', 'Go from a one-sentence idea to a playable cartridge. Try a small game and change one rule at a time.', 'sparkles'],
+    ['for-artists', 'For Artists', 'Make a game with your own art and music', 'Bring a drawing, a song and one thing you want a player to do. Try your files in a scene, then let Codex write the code for a TeleOS game on Mac.', 'palette'],
     ['developers/first-cartridge', 'First cartridge', 'Build your first cartridge', 'Create a two-file game with HTML and a small XML manifest. Test it in a browser and in TeleOS.', 'file-code-2'],
     ['cartridge-spec', 'Cartridge specification', 'Cartridge specification', 'Schema 1 defines the game identity, entry point, media, inputs and optional developer log. Try the manifest builder.', 'package-open'],
     ['developers/input', 'Gamepad input', 'Read gamepad input', 'Poll player slots, buffer a quick tap and use rumble when the controller supports it.', 'joystick'],
@@ -39,7 +41,7 @@ export const groups = [
     ['developers/controllers', 'Controller profiles', 'Build a controller profile', 'Map a macOS extended gamepad or a fixed HID input report with Controller.xml.', 'sliders-horizontal'],
     ['developers/testing', 'Test & iterate', 'Test and iterate', 'Keep the feedback loop short. Verify saves, input, full screen and the offline build before sharing.', 'flask-conical'],
     ['developers/publishing', 'Share a game', 'Publish a cartridge', 'Package a ready-to-play folder, write a developer log and release updates under the same ID.', 'send'],
-    ['developers/shops', 'Shop catalogs', 'Create a shop catalog', 'Group games and controller profiles into collections. Validate a local catalog with the Orbit Arcade example.', 'store'],
+    ['developers/shops', 'Create a shop', 'Create your own shop', 'Start with one game and an XML file. Check your shop offline, then share its GitHub address with players.', 'store'],
   ]],
   ['Project', [
     ['agents', 'Agents & Markdown', 'TeleOS for coding agents', 'Use Codex or another local coding agent to install TeleOS for Mac, make games and troubleshoot your setup.', 'bot'],
@@ -64,6 +66,12 @@ export const getGuide = id => {
   return result
 }
 
+Object.assign(getGuide('for-artists'), {
+  searchTitle:'For Artists · Make a game with your own art and music | TeleOS',
+  shareImage:'/assets/artists/preview.jpg',
+  shareAlt:'For Artists. A folded paper boat drifts across a painted mountain lake at sunset.',
+})
+
 // The game captures use a wider viewport than the Home and Settings screens.
 export function screenshotHeight(name) {
   if (name === 'developer-log') return 726
@@ -71,12 +79,13 @@ export function screenshotHeight(name) {
 }
 
 export const screens = [
-  ['home', 'Home', 'home', 'gamepad-2', 'Pick up where you left off.', 'Start a game or jump back into the one you suspended. Choose a highlighted part of the screen to explore it.', 'Comet Run selected on the TeleOS Home shelf above five circular controls.', 'docs/getting-started'],
+  ['home', 'Home', 'home', 'gamepad-2', 'Pick up where you left off.', 'Try any control on Home to see what it does. Follow a link in the tip when you’re ready to explore.', 'TeleOS Home with Comet Run selected, six circular tools and a Mac charging at 68%.', 'docs/getting-started'],
   ['comet-run', 'Comet Run', 'comet-run', 'rocket', 'Seven worlds to race through.', 'Comet Run comes with TeleOS. Take on 14 courses or race with up to four players. Pick a world below for a closer look.', 'The Comet Run title screen with Campaign, Endless, Daily Run and Quick Race.', 'docs/comet-run'],
   ['controllers', 'Controllers', 'controller-batteries', 'users', 'Pass Player 1 to a friend.', 'Test buttons and sticks, check battery levels and reorder up to four players. Your game stays suspended while you switch.', 'Four gamepads with player numbers, battery levels and connection status.', 'docs/controllers'],
   ['gallery', 'Gallery', 'gallery', 'images', 'Keep the good moments.', 'Capture what’s on screen with ⇧⌘S. Find the shot by game or date, try a filter and save a copy without changing the original.', 'TeleOS Gallery with captures of Comet Run and the console.', 'docs/gallery'],
   ['stats', 'Play Stats', 'play-stats', 'chart-no-axes-column', 'Look back at game night.', 'Explore your play time by day, month or game. This example calendar shows sample activity. Your history stays on your Mac.', 'An example play calendar with time spent in Comet Run.', 'docs/saves'],
-  ['settings', 'Settings', 'keyboard-mouse', 'settings-2', 'Set your own shortcuts.', 'Change Home and Resume, choose a new key for full screen or restore the defaults. TeleOS checks for conflicts as you go.', 'Keyboard and Mouse settings with five editable shortcuts.', 'docs/controls'],
+  ['shops', 'Discover', 'game-gallery', 'compass', 'Find your next game.', 'Visit the TeleOS Game Gallery for four free games. View screenshots, save a favorite and return to the game you suspended.', 'Discover with the official TeleOS Game Gallery selected under a ringed planet.', 'docs/shops'],
+  ['settings', 'Settings', 'keyboard-mouse', 'settings-2', 'Set your own shortcuts.', 'Change Home and Resume, choose a new key for full screen or restore the defaults. TeleOS checks for conflicts as you go.', 'Keyboard and Mouse settings with six editable shortcuts.', 'docs/controls'],
 ].map(([id, label, image, icon, heading, description, alt, guide]) => ({
   id, label, image, icon, heading, description, alt, guide, title: `Console tour · ${label}`,
   url: id === 'home' ? '/preview/' : `/preview/${id}/`,

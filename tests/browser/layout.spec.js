@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { guides, screens, worlds } from '../../src/catalog.mjs'
 
-const routes = ['/', '/overview/', '/docs/', '/developers/', ...[...guides,...screens,...worlds].map(g=>g.url), '/examples/orbit-tap/', '/404.html']
+const routes = ['/', '/play-games/', '/overview/', '/overview/release/', '/docs/', '/developers/', ...[...guides,...screens,...worlds].map(g=>g.url), '/examples/orbit-tap/', '/404.html']
 
 test('every page fits mobile, tablet and desktop screens with working local images', async ({page}) => {
   test.setTimeout(150_000)
@@ -51,7 +51,7 @@ test('main templates and dialogs meet automated accessibility checks', async ({ 
       }
     }
   }
-  for (const route of ['/', '/overview/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
+  for (const route of ['/', '/play-games/', '/docs/shops/', '/for-artists/', '/preview/shops/', '/overview/', '/overview/release/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
     for (const width of [1366,375]) {
       await page.setViewportSize({width,height:850})
       await page.goto(route)

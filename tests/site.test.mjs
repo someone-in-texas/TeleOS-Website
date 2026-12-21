@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { relative, sep } from 'node:path'
@@ -6,6 +7,8 @@ import { DOMParser, parseHTML } from 'linkedom'
 import { unzipSync } from 'fflate'
 import { guides, installPrompt, gamePrompt, repo, screens, site, variants, worlds } from '../src/catalog.mjs'
 import { agentFiles, linkHeader, questions } from '../src/discovery.mjs'
+import { games, artwork, filename, remote, verify } from '../src/game-gallery.mjs'
+import { playPage } from '../src/play-games.mjs'
 import { manifest } from '../static/assets/manifest.js'
 import { preview } from '../scripts/serve.mjs'
 
@@ -56,6 +59,24 @@ test('every static destination is reachable, with correct filename case and frag
   for (const css of [...files].filter(file => file.endsWith('.css'))) {
     for (const match of read(css).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) checkLink(css,match[1])
   }
+})
+
+test('returning players get current scripts, styles and matching tour screenshots', () => {
+  function checkVersioned(value) {
+    const {pathname,search} = new URL(value,site)
+    const key = createHash('sha256').update(readFileSync('dist'+pathname)).digest('hex').slice(0,12)
+    assert.equal(search,'?v='+key,pathname)
+  }
+  for (const doc of pages.values()) {
+    for (const el of doc.querySelectorAll('link[rel="stylesheet"], script[src], img[src^="/assets/screens/"]')) {
+      checkVersioned(el.getAttribute('href') || el.getAttribute('src'))
+    }
+    for (const el of doc.querySelectorAll('button[data-image]')) {
+      assert.equal(new URL(el.dataset.screenSrc,site).pathname,'/assets/screens/'+el.dataset.image+'.webp')
+      checkVersioned(el.dataset.screenSrc)
+    }
+  }
+  checkVersioned(read('/assets/guides.css').match(/url\((\/assets\/thumbs\/home\.webp[^)]+)\)/)[1])
 })
 
 test('every external link opens in an isolated new tab and internal links stay local', () => {
@@ -185,6 +206,81 @@ test('agent index, plain Markdown and HTML share working links and matching prom
   for (const prompt of [installPrompt,gamePrompt]) assert.ok(read('/agents.md').includes(prompt))
 })
 
+test('the Play Games collection shares its titles, anchors and approved artwork with search and Markdown', () => {
+  const page = pages.get(playPage.url)
+  const search = JSON.parse(read('/assets/search.json'))
+  const md = read(playPage.markdown)
+  const graph = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+  const collection = graph.find(entry=>entry['@type']==='CollectionPage')
+  assert.deepEqual(games.map(({id})=>id),['comet-run','splitstone','lantern-isles','sustain'])
+  assert.deepEqual(collection.hasPart.map(item=>item.name),games.map(game=>game.name))
+  for (const game of games) {
+    const url = playPage.url + '#' + game.id
+    assert.ok(md.includes(site+url))
+    assert.equal(search.find(entry=>entry.url===url).section,game.name)
+    const pick = page.getElementById(game.id)
+    assert.ok(pick.querySelector('summary'))
+    const img = pick.querySelector('img')
+    assert.equal(img.getAttribute('referrerpolicy'),'no-referrer')
+    assert.equal(img.getAttribute('loading'),'lazy')
+    const dialog = page.getElementById('shots-'+game.id)
+    assert.equal(pick.querySelector('[data-shots]').getAttribute('aria-controls'),dialog.id)
+    assert.equal(dialog.localName,'dialog')
+    assert.ok(dialog.querySelector('[data-close]'))
+    assert.ok(dialog.textContent.includes(game.about))
+    const choices = [...dialog.querySelectorAll('[data-still]')]
+    assert.equal(choices.length,4)
+    assert.equal(choices.length,game.frames.length)
+    assert.equal(img.getAttribute('src'),choices[0].getAttribute('data-src'))
+    for (const [i, choice] of choices.entries()) {
+      const frame = artwork.find(f => f.hash === game.frames[i].hash)
+      assert.equal(frame.name,game.name)
+      for (const [attr,key] of [['alt','alt'],['text','caption'],['width','width'],['height','height']]) {
+        assert.equal(choice.getAttribute('data-'+attr),String(frame[key]))
+      }
+      const path = choice.getAttribute('data-src')
+      if (path.startsWith('/')) {
+        assert.equal(path,'/assets/games/'+filename(frame))
+        verify(frame,readFileSync('dist'+path))
+      } else assert.equal(path,remote(frame))
+    }
+  }
+  for (const game of artwork) {
+    assert.match(remote(game),/^https:\/\/raw\.githubusercontent\.com\/someone-in-texas\/[\w-]+\/[a-f0-9]{40}\//)
+    assert.throws(()=>verify(game,Buffer.from('incorrect source bytes')),/reviewed artwork/)
+  }
+})
+
+test('For Artists is discoverable in the guides, with a local preview, a privacy tip and FAQ', () => {
+  const path = '/for-artists/'
+  const page = pages.get(path)
+  assert.match(page.title,/For Artists.*art and music/)
+  assert.ok(!pages.get('/').querySelector('a[href="/for-artists/"]'))
+  assert.ok(pages.get('/make-games/').querySelector('a[href="/for-artists/"]'))
+  for (const doc of pages.values()) {
+    const link = doc.querySelector('#site-nav a[href="/agents/"]')
+    if (doc.querySelector('#site-nav')) assert.equal(link.textContent,'For Agents')
+  }
+  const guide = guides.find(g=>g.url===path)
+  const md = read(guide.markdown)
+  const graph = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+  const article = graph.find(item=>item.url===site+path).mainEntity
+  assert.equal(article['@type'],'TechArticle')
+  assert.equal(article.headline,guide.title)
+  assert.equal(article.image,site+'/assets/artists/preview.jpg')
+  assert.equal(page.querySelector('meta[property="og:image"]').getAttribute('content'),article.image)
+  assert.ok(article.hasPart.some(item=>item.url===site+path+'#privacy'))
+  assert.ok(JSON.parse(read('/assets/search.json')).find(row=>row.url===path).title.includes('For Artists'))
+  assert.ok(read('/sitemap.xml').includes(site+path))
+  assert.ok(page.querySelector('#privacy') && page.querySelector('#faq'))
+  assert.equal(page.querySelectorAll('.studio input[type="file"]').length,3)
+  assert.ok(page.querySelector('.studio-note').textContent.includes('model training'))
+  for (const term of ['stand-ins','training','Data Controls','retention','help.openai.com','Can I sell the game?']) {
+    assert.ok(md.includes(term),term)
+    assert.ok(page.querySelector('main').innerHTML.includes(term),term)
+  }
+})
+
 test('tour navigation is circular and every world has a direct link', () => {
   for (const {id,url} of [...screens,...worlds]) {
     const doc = pages.get(url)
@@ -259,7 +355,7 @@ test('agent requests can negotiate Markdown while Safari, crawlers and ordinary 
   const {server,url} = await preview()
   t.after(()=>server.close())
   const get = (path,Accept) => fetch(new URL(path,url),{headers:{Accept}})
-  const sources = [{url:'/',markdown:'/index.md'},{url:'/overview/',markdown:'/overview/index.md'},...guides]
+  const sources = [{url:'/',markdown:'/index.md'},{url:'/overview/',markdown:'/overview/index.md'},{url:'/overview/release/',markdown:'/overview/release/index.md'},playPage,...guides]
   for (const {url:path,markdown} of sources) {
     for (const accept of ['text/markdown','text/markdown, text/html;q=0.9','text/markdown; q=1']) {
       const response = await get(path,accept)
@@ -283,11 +379,11 @@ test('agent requests can negotiate Markdown while Safari, crawlers and ordinary 
   assert.ok(read('/robots.txt').includes('Sitemap: '+site+'/sitemap.xml'))
 })
 
-test('the overview has a matching poster, caption track, chapters and self-hosted seekable video', async t => {
+for (const [id,route] of [['overview','/overview/'],['launch','/overview/release/']]) test(id+' has a matching poster, captions, chapters and seekable video', async t => {
   const {server,url} = await preview()
   t.after(()=>server.close())
-  const media = JSON.parse(readFileSync('media/overview.json','utf8'))
-  const doc = pages.get('/overview/')
+  const media = JSON.parse(readFileSync('media/'+id+'.json','utf8'))
+  const doc = pages.get(route)
   const data = JSON.parse(doc.querySelector('[type="application/ld+json"]').textContent)['@graph'].at(-1).mainEntity
   const video = doc.querySelector('video')
   assert.equal(data['@type'],'VideoObject')
@@ -295,7 +391,13 @@ test('the overview has a matching poster, caption track, chapters and self-hoste
   assert.equal(data.contentUrl,site+video.getAttribute('src'))
   assert.equal(data.thumbnailUrl,site+video.getAttribute('poster'))
   assert.equal(pages.get('/').querySelector('video'),null)
-  assert.equal(pages.get('/').querySelector('[data-src]').dataset.src,video.getAttribute('src'))
+  if (id==='overview') assert.equal(pages.get('/').querySelector('[data-src]').dataset.src,video.getAttribute('src'))
+  assert.equal(doc.querySelector('.film-tools a').getAttribute('href'), id==='overview'?'/overview/release/':'/overview/')
+  assert.deepEqual(data.hasPart.map(clip=>[clip.name,clip.startOffset]),media.chapters.map(({title,start})=>[title,start]))
+  for (const clip of data.hasPart) {
+    assert.ok(clip.endOffset>clip.startOffset && clip.endOffset<=media.duration)
+    assert.equal(doc.getElementById(new URL(clip.url).hash.slice(1)).dataset.cue,String(clip.startOffset))
+  }
   const track = video.querySelector('track[kind=captions][srclang=en]')
   const captionFile = await fetch(new URL(track.getAttribute('src'),url))
   assert.match(captionFile.headers.get('content-type'),/^text\/vtt/)

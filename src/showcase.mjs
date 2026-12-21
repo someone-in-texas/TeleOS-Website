@@ -1,6 +1,7 @@
 import { repo, version, installPrompt, screens, getGuide, screenshotHeight, worlds } from './catalog.mjs'
 import { icon, github, esc, textLink, arrow, external, layout } from './layout.mjs'
 import { questions } from './discovery.mjs'
+import { homePanels, homeTargets } from './tour.mjs'
 import { movieDialog } from './movie.mjs'
 
 export function room(interactive = false) {
@@ -95,6 +96,15 @@ export function home() {
       <span class="text-link">Play and build ${arrow}</span></div>
     </a>
   </section>
+  <section class="wrap home-games" aria-labelledby="games-title">
+    <div>
+      <p class="eyebrow">${icon('compass',18)} TeleOS Game Gallery</p>
+      <h2 id="games-title">What should we play?</h2>
+      <p>Race with friends, bring a lost rock home, light an island or record a song at a train station. Open Discover on your Mac to find four free games from the TeleOS team.</p>
+      <div class="actions"><a class="button" href="/play-games/">Meet the games ${arrow}</a>${textLink('/docs/shops/','How shops work')}</div>
+    </div>
+    <img src="/assets/photos/game-night.webp" alt="Two controllers ready in front of the TeleOS Game Gallery on a TV." loading="lazy" width="1440" height="810">
+  </section>
   <section class="section quick-install" id="install" aria-labelledby="start-title">
     <div class="wrap install-row">
       <div>
@@ -136,15 +146,6 @@ export function home() {
   return layout(overview, content + movieDialog(), 'home', '<link rel="preload" as="image" href="/assets/twilight.webp">')
 }
 
-function homeTargets() {
-  // Centers are measured on the original 16:9 Home screenshot.
-  return `<a class="target cover" href="${screens[1].url}" aria-label="Preview Comet Run" title="Comet Run"></a>
-    <a class="target cover add" href="/docs/games/#local" aria-label="Learn to add a game" title="How to add a game"></a>
-    ${screens.slice(2).map(({url, label}, i) =>
-      `<a class="target tool" href="${url}" aria-label="Preview ${label}" title="${label}" style="left:${50 + (i-2)*11.18}%"></a>`).join('')}
-    <button class="target tool" style="left:72.36%" type="button" data-zoom aria-label="Expand the Home screen" title="Full screen"></button>`
-}
-
 function worldList(screen) {
   return `<nav class="worlds" aria-label="Explore Comet Run worlds">${worlds.map(world =>
     `<a href="${world.url}" ${world === screen ? 'aria-current="page"' : ''}>
@@ -164,10 +165,10 @@ export function preview(screen) {
       <button class="icon-button" data-share aria-label="Copy link to this preview" title="Copy preview link">${icon('link',20)}</button>
     </div>
     <div class="tour-stage">
-      <div class="tour-image">
+      <div class="tour-image${screen.id === 'home' ? ' tour-home' : ''}">
         <img src="/assets/screens/${screen.image}.webp" width="1440" height="${screenshotHeight(screen.image)}" alt="${esc(screen.alt)}" fetchpriority="high">
-        ${screen.id === 'home' ? homeTargets() : ''}
-        <button class="icon-button" type="button" data-zoom aria-label="Enlarge screenshot">${icon('maximize-2',18)}</button>
+        ${screen.id === 'home' ? homeTargets() :
+          `<button class="icon-button" type="button" data-zoom aria-label="Enlarge screenshot">${icon('maximize-2',18)}</button>`}
       </div>
       <div class="tour-aside">
         <div><div class="eyebrow">${icon(screen.icon, 18)} ${screen.label} · ${index+1} / ${screens.length}</div>
@@ -179,9 +180,12 @@ export function preview(screen) {
         </div>
       </div>
     </div>
+    ${screen.id === 'home' ? homePanels() : ''}
     ${screen.id === 'comet-run' ? worldList(screen) : ''}
     <p class="tour-help">Interactive screenshot tour · TeleOS ${version} <span>Use ← and → to explore</span></p>
     <div class="tour-bottom"><h2>Ready to play?</h2><div class="actions"><a class="button" href="/install/">Install TeleOS ${arrow}</a>${textLink('/make-games/#play','Try a playable cartridge')}</div></div>
   </section>`
-  return layout(screen, content, 'preview')
+  const resources = screen.id === 'home'
+    ? '<link rel="stylesheet" href="/assets/tour.css"><script type="module" src="/assets/tour.js"></script>' : ''
+  return layout(screen, content, 'preview', resources)
 }

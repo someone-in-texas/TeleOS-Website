@@ -1,0 +1,41 @@
+{
+  "title": "Follow the compass",
+  "edition": "2.0.0",
+  "source": "TeleOS-2.0.0-Follow-the-Compass.mp4",
+  "checksum": "sha256:de23b6893e46d8a5a75a393519a3698dda317b21864d62656eeff94d2efd4dc7",
+  "ref": "05d8d0f45b45d6f8980dc19074c981c7de655acf",
+  "uploadDate": "2026-12-21",
+  "width": 1920,
+  "height": 1080,
+  "duration": 46,
+  "chapters": [
+    {
+      "title": "Follow the compass",
+      "start": 0.0
+    },
+    {
+      "title": "Discover",
+      "start": 5.65
+    },
+    {
+      "title": "Four free games",
+      "start": 11.58
+    },
+    {
+      "title": "Install Sustain",
+      "start": 24.33
+    },
+    {
+      "title": "Back on Home",
+      "start": 32.53
+    },
+    {
+      "title": "Eight notes",
+      "start": 35.04
+    },
+    {
+      "title": "Play on Mac",
+      "start": 42.97
+    }
+  ]
+}

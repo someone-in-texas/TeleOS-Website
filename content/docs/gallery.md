@@ -2,6 +2,8 @@
 
 Press **⇧⌘S**, choose **Game → Take Screenshot** or press **Capture** on a supported controller. This works in a window and in full screen. Look for the save confirmation. You can turn the shutter chime off in **Settings → Menu sounds**.
 
+TeleOS pauses screenshot capture in Discover and during software reviews. The **Gallery** tool holds your photos. The **TeleOS Game Gallery** is a [shop in Discover](/docs/shops/).
+
 A capture during play records the game ID, title and supplied version. A capture on Home or in a console menu belongs to TeleOS, even with a game suspended.
 
 ## Browse photos {#browse}
