@@ -54,7 +54,7 @@ Ask separately before publishing. Players can add a published shop through **Dis
 
 - A cartridge ID owns the game’s persistent WebKit store and history. Keep it stable across updates. Browser and console saves are separate.
 - Personal games, profiles and photos belong in `MyCartridges/`, `MyControllers/` and `MyPhotos/`. In a local build these are in the linked checkout. Portable builds use `~/Games/TeleOS/`.
-- Preserve the player’s shop subscriptions, reviews and wishlist. Leave requests for new access, controller installs and native updates to the player.
+- Preserve the player’s shop subscriptions, trust choices, individual approvals and wishlist. Leave changes to shop permissions and native update approvals to the player.
 - Review origin and working tree before an update. Avoid resets, overwrites and deleting local changes. Never put credentials in prompts, logs or repository URLs.
 
 ## Find more Markdown {#markdown}

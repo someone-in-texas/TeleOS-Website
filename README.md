@@ -50,7 +50,7 @@ Source HTML contains the page text, useful questions, descriptive titles, canoni
 
 ## Edit pages
 
-- `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 2.0.0, build 19. Check the [Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac) for the matching release before publishing the site. Check the project’s README, specs and agent guides when updating these details.
+- `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 2.1.0, build 20. Check the [Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac) for the matching release before publishing the site. Check the project’s README, specs and agent guides when updating these details.
 - `content/` contains the source Markdown. Register a guide in the catalog and create `content/<id>.md`. Give every level-two and level-three heading an explicit fragment, such as `## Connect a controller {#pair}`. Keep published IDs stable when rewording headings. Link with paths such as `/docs/controllers/#pair`.
 - `src/guides.mjs` renders the guide body, table of contents, syntax-highlighted snippets, embedded examples and plain Markdown. Use `prompt` as the language for a copyable Codex prompt. The `[[agent]]`, `[[tv]]`, `[[play]]`, `[[terminal]]`, `[[studio]]`, `[[localfiles]]` and `[[manifest]]` blocks have HTML and text versions.
 - `src/layout.mjs` holds the shared navigation, social metadata, footer and dialogs. `src/showcase.mjs` renders Home and the tour. [Home controls](src/tour.mjs) align with a real 16∶9 screen capture. After changing that capture, check the tips, links, keyboard focus and charging indicator at phone and desktop sizes. The tour uses no device controls. Site styles and small browser modules are in `static/assets/`.
@@ -60,11 +60,13 @@ Source HTML contains the page text, useful questions, descriptive titles, canoni
 
 ## Update the Game Gallery
 
-[Play Games](src/play-games.mjs) features four titles from the [official catalog](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/main/TeleOS-Shop.xml). Compare `src/game-gallery.mjs` with the reviewed pins before changing a title, screenshot or first move. Verify the developer’s artwork, dimensions, media permission and SHA-256 digest. Match the player counts, labels and links in the guide. Run the browser checks and open the small-screen tour.
+[Play Games](src/play-games.mjs) keeps a short set of featured picks. The [Game Gallery](src/gallery-page.mjs) at `/game-gallery/` lists all the games we want to feature from the [official shop](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/main/TeleOS-Shop.xml). It is linked from Play Games and the guides, outside the main navigation.
 
-Each card opens a gallery of four captioned screenshots. Check the order and descriptions in all four galleries, including keyboard and touch controls. The official shop features the TeleOS team’s free games. Point developers to [creating a shop](content/developers/shops.md) for their own games and sales.
+To add a title, put a new entry at the top of `games` in [src/game-gallery.mjs](src/game-gallery.mjs). Check its ID, player count, first move and source against the reviewed game. Verify media permission and record the commit, screenshot paths, pixel dimensions, SHA-256 hashes, captions and image descriptions. The build generates the catalog, image viewers, search entries, Markdown and structured data. Change `shelves` only when the curated picks change. Leave the homepage and films as they are.
 
-By default an offline build writes lazy image links to pinned revisions in the three game repositories and the Game Gallery for Sustain. To preview the same images offline, run `npm run cache:gallery` while connected, then rebuild. This checks the pinned bytes, keeps them in ignored `.work/gallery/` and copies only matching artwork into the next local `dist/`. Do a clean build without that cache for a site using the original URLs. Keep game images out of Git.
+Test the player filters, deep links, keyboard, touch controls, small screens and the links to [shop publishing](content/developers/shops.md). The screenshot count follows each game’s frames.
+
+By default an offline build writes lazy image links to pinned revisions in the game repositories and the Game Gallery for Sustain. To preview the same images offline, run `npm run cache:gallery` while connected, then rebuild. This checks the pinned bytes, keeps them in ignored `.work/gallery/` and copies only matching artwork into the next local `dist/`. Do a clean build without that cache for a site using the original URLs. Keep game images out of Git.
 
 ## Review and refresh the films
 

@@ -40,8 +40,8 @@ export function homeTargets() {
       ['Preview Gallery','/preview/gallery/']],1),
     tip('stats','Play Stats','See how long you played each game and look back on your busiest days. Your play history stays on your Mac.',[
       ['Preview Play Stats','/preview/stats/']],2),
-    tip('shops','Discover','Find games, save a wishlist and add independent shops. The TeleOS Game Gallery includes four free games.',[
-      ['Preview Discover','/preview/shops/'],['Browse the games','/play-games/']],3),
+    tip('shops','Discover','Find games, save a wishlist and add independent shops. Install free games from the TeleOS Game Gallery with your controller.',[
+      ['Preview Discover','/preview/shops/'],['Browse the games','/game-gallery/']],3),
     tip('settings','Settings','Change keyboard shortcuts, set the music level or check for updates. TeleOS remembers your choices.',[
       ['Preview Settings','/preview/settings/']],4),
     tip('expand','Full Screen','Fill the display for a game on the couch. You can still return to Home without closing your game.',[],5),

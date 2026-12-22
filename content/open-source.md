@@ -26,7 +26,9 @@ If you want to change the console itself, read its [contributor instructions](ht
 
 ## Release notes {#releases}
 
-In TeleOS 2.0, open [Discover](/docs/shops/) to browse shops, add new ones and save games to a private wishlist. All four games in the official [TeleOS Game Gallery](/play-games/) are free to play. Each project sets its own license for code and media.
+In TeleOS 2.1, [install or update a game with your controller](/docs/shops/#install) in Discover. Supported controllers also give a subtle tap when browsing. Turn it off in [Settings → Menu haptics](/docs/controllers/#battery).
+
+All games in the official [TeleOS Game Gallery](/game-gallery/) are free to play. Each project sets its own license for code and media.
 
 [TeleOS 1.9.1](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/releases/v1.9.1.md) includes Comet Run 4.0.1 with a new view of the ship and clearer gate passes. Existing pilot files, checkpoints and ghosts carry over. The 1.9 series also introduces [offline shop validation](/developers/shops/).
 

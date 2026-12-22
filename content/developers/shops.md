@@ -88,6 +88,10 @@ Give players the **shop’s address**. Here’s a message you can adapt.
 
 > Open TeleOS in a window and choose **Discover → Manage Shops → Add Shop**. Paste `https://github.com/OWNER/NightSky` and choose **Check Shop**. Review the owner and catalog, then choose **Add Shop**. Open **Night Sky** to find our games.
 
+Players can [trust a shop for game installs and updates](/docs/shops/#controller) when adding it or later in Settings. This is their choice. The box starts unchecked for every manually added shop. A catalog cannot request trust in XML. The included TeleOS Game Gallery starts trusted and players can turn that off.
+
+Trust includes future listings. Keep your sources stable and review each game and update before publishing it. Players still confirm each download. A controller profile needs its own review.
+
 Under the default update policy, raise the shop version when you change shelves, artwork or pins. Push the update to the same repository. Players can press **⌘R** to check for changes.
 
 ## Choose how a listing looks {#presentation}
@@ -151,6 +155,6 @@ For example, add this element to the full game’s listing, replacing the exampl
 
 If you deliver a ZIP, tell the player to extract it and use **Add Game → Add Manually… → Choose Local…**. If your service grants access to a private repository, have them return to the listing after checkout to check access with their GitHub account. The link alone cannot protect a download.
 
-These listings require desktop review. Only the player can [enable controller installs](/docs/shops/#controller) for eligible, pinned versions without an access step.
+These listings require desktop review even when the player trusts your shop. [Controller installs](/docs/shops/#controller) never bypass an access step.
 
 [Full shop specification](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/SHOP-SPEC.md) · [Cartridge fields](/cartridge-spec/#fields) · [Controller profiles](/developers/controllers/#publish)

@@ -6,6 +6,7 @@ import { parseHTML } from 'linkedom'
 import { strToU8, zipSync } from 'fflate'
 import { guides, screens, site, repo, variants, version, worlds } from '../src/catalog.mjs'
 import { artwork, games, cached, filename, remote } from '../src/game-gallery.mjs'
+import { galleryPage, gameGallery, galleryMarkdown } from '../src/gallery-page.mjs'
 import { playPage, playGames, playMarkdown } from '../src/play-games.mjs'
 import { home, overview, preview } from '../src/showcase.mjs'
 import { headMetadata, layout } from '../src/layout.mjs'
@@ -105,12 +106,15 @@ for (const frame of artwork) {
   if (bytes) write(asset,bytes)
   images.set(frame.hash, bytes ? asset : remote(frame))
 }
-publish(playPage,playGames(images))
-const picks = playMarkdown()
-write(playPage.markdown,picks)
-markdown.set(playPage.id,picks)
+for (const [page,render,guideText] of [[playPage,playGames,playMarkdown],[galleryPage,gameGallery,galleryMarkdown]]) {
+  publish(page,render(images))
+  const content = guideText()
+  write(page.markdown,content)
+  markdown.set(page.id,content)
+}
+// One result per game, even when a title is also featured on Play Games.
 for (const game of games) {
-  index.push({url:playPage.url+'#'+game.id,title:'Play Games',section:game.name,text:[game.genre,game.about,game.hint].join(' ')})
+  index.push({url:galleryPage.url+'#'+game.id,title:galleryPage.title,section:game.name,text:[game.genre,game.about,game.hint].join(' ')})
 }
 for (const movie of movies) {
   publish(movie.page,watch(movie))
@@ -154,7 +158,7 @@ write('llms.txt', `# TeleOS for Mac
 - [Install and verify TeleOS](${site}/install/index.md)
 - [Mac project installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-install-instructions.md)
 - [Overview and common questions](${site}/index.md)
-- [Play Games in the TeleOS Game Gallery](${site}/play-games/index.md)
+- [Featured games](${site}/play-games/index.md) · [TeleOS Game Gallery](${site}/game-gallery/index.md)
 - [Overview transcript](${site}/overview/index.md)
 - [TeleOS 2.0 release film transcript](${site}/overview/release/index.md)
 - [Complete guides in one text file](${site}/llms-full.txt)

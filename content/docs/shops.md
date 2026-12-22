@@ -4,7 +4,9 @@ Choose the **Discover** compass on Home or press **⌘B**. During a game, TeleOS
 
 With a controller, press **A** on **Add Game** to go straight to Discover. With a mouse or keyboard, **Add Game** offers **Discover** and [**Add Manually…**](/docs/games/#local).
 
-Discover starts with one shop, **TeleOS Game Gallery**. Look for the **Official** seal and [four free games](/play-games/) from the TeleOS development team. **All official TeleOS games are free.** The Gallery never asks you to pay, sign in or verify your age. You can [add more shops](#manage) with a GitHub address.
+Discover starts with the **[TeleOS Game Gallery](/game-gallery/)**. Look for the **Official** seal. All the games are free. The Gallery never asks you to pay, sign in or verify your age.
+
+**The included Gallery is trusted by default.** You can [install and update its games](#install) with just your controller, even in full screen. To review each download yourself, [turn off trust](#controller).
 
 [Watch Sustain go from Discover to the station piano](/overview/#chapter-discover) in the TeleOS walkthrough.
 
@@ -33,32 +35,44 @@ The heart saves a listing on this Mac. The same game in two shops can share one 
 
 ![The private wishlist with games saved from the Game Gallery](/assets/screens/wishlist.webp)
 
-## Install or play {#install}
+## Install or update a game {#install}
 
-1. Finish saving, close the suspended game and wait for any screenshot to finish. Use **⌃⌘F** to return to a normal window.
-2. Choose **Install** with your keyboard or mouse. Check the publisher, repository, version, exact commit and network access. Games run code on your Mac. Accept only sources you trust.
-3. After installation, choose **Play** on the listing or find the game on Home. You can still read its description and see its screenshots.
+1. Save and close any suspended game. Wait for screenshots to finish saving.
+2. Open a game in a trusted shop. Choose **Install**, or **Update** for a newer version of the same game from that shop.
+3. Check the game, version and internet access. The selection starts on **Cancel**. Press **Right**, then **A** on the same controller to confirm. Press **B** to go back.
+4. Choose **Play** on the listing or find your game on Home.
 
-A new version from the same source can offer **Update**. If a game or controller profile needs a newer TeleOS, its listing stays visible. Open [Settings → Updates](/docs/updates/) first. The copy you already have remains available.
+![Player 1 has moved right from Cancel to Install Game for Sustain, which plays offline](/assets/screens/shop-install.webp)
 
-## Set up controller installs {#controller}
+Trust skips the GitHub approval checkbox. You still choose each download. TeleOS checks the package and its source. Open **About** if you want to see the repository. A developer’s account, age check or purchase still needs a separate step.
 
-Start with a keyboard or mouse in a normal window, even for the official shop. Two steps let anyone with a connected controller install a specific version later.
+If the shop isn’t trusted, use **⌃⌘F** to return to a normal window. With a keyboard or mouse, check the publisher, source, version and requested access. For GitHub, review the exact address and commit before accepting.
 
-1. Open **Manage Shops**, select the verified GitHub shop, choose **Pad installs** and read the permission prompt. This lets you review individual listings. Each download still needs your approval.
-2. Open an eligible listing, choose **Approve for Pad** and review that exact version. Only free, pinned games or controller profiles without an access step qualify. A pin identifies one specific commit.
+If the game requires a newer TeleOS, update the console in [Settings → Updates](/docs/updates/) first. Your installed copy stays available.
 
-With a controller, select **Install**. The confirmation starts on **Cancel**. Press **X** to inspect the sources or **B** to leave. To continue, choose **Install** and press **A** again. This works in full screen. Disconnecting the pad cancels confirmation.
+## Choose which shops to trust {#controller}
 
-Choose **Revoke approval** on the listing or **Revoke pad** in Manage Shops to remove permission. Updates, new versions, permissions and source changes still require a keyboard or mouse.
+Open **Settings → Manage Shops** with a mouse or keyboard in a normal window. Select the shop and choose **Untrust** to restore source review. This works offline, including for the official Gallery. To turn trust on, choose **Trust shop**, read the warning and confirm **Trust Shop**.
+
+![Manage Shops shows the TeleOS Game Gallery, its source and the Untrust control. Orbit Arcade is an example shop.](/assets/screens/shop-trust.webp)
+
+**Trust includes future games and updates.** Anyone with a connected controller can install them without reviewing each repository. Games run code on your Mac and may use the internet. Only trust a shop if you’re comfortable with its curator choosing those sources. For a local shop, consider who can edit its files.
+
+### Approve just one version {#individual}
+
+To allow one controller install from a verified GitHub shop, leave shop trust off. Enable **Pad installs** in **Manage Shops** and use **Approve for Pad** on an eligible listing. Review the exact version on your Mac. This option covers pinned games and controller profiles without an access step. Shop trust only covers games.
+
+Press **X** on the individual confirmation to inspect the sources. **Revoke approval** removes one permission. **Revoke pad** clears the shop’s individual approvals. These are separate from shop trust and don’t carry over to new versions.
 
 ## Refresh or add a shop {#manage}
 
 Press **⌘R** to check the selected catalog. With automatic checks enabled, TeleOS refreshes a few stale catalogs and featured covers in the background after Home opens. Screenshots load as you explore. A failed check leaves the last verified catalog and cached images available.
 
-To add an independent shop, ask its creator for the shop’s GitHub address. In a normal window, choose **Discover → Manage Shops → Add Shop**. Paste the address, select **Check Shop**, review the owner and source, then choose **Add Shop**. Use **Local folder** for a catalog on your Mac.
+1. Ask the creator for the shop’s GitHub address. In a normal window, open **Discover → Manage Shops → Add Shop**. Paste the address and choose **Check Shop**. For a catalog on your Mac, use **Local folder**.
+2. Review the owner, address and shop ID. **Trust this shop for game installs and updates** starts unchecked. Leave it off to review each download, or check it to allow controller installs and updates.
+3. Choose **Add Shop**. If you checked the box, read the risk warning and choose **Trust Shop** to continue. **Cancel** stops the addition.
 
-To restore the official shop, use [the Game Gallery address](https://github.com/someone-in-texas/TeleOS-Game-Gallery). Removing a shop leaves installed games, controller profiles and saves in place.
+Removing a shop clears its trust and leaves installed games, controller profiles and saves in place. To restore the official shop, use [the Game Gallery address](https://github.com/someone-in-texas/TeleOS-Game-Gallery). When you add it back yourself, the trust box starts unchecked.
 
 Another curator may ask you to visit a developer’s website for a purchase, account or age check. Review the address before you leave TeleOS. These steps belong to the developer. Never paste credentials into a shop address.
 

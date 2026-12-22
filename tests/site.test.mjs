@@ -7,7 +7,8 @@ import { DOMParser, parseHTML } from 'linkedom'
 import { unzipSync } from 'fflate'
 import { guides, installPrompt, gamePrompt, repo, screens, site, variants, worlds } from '../src/catalog.mjs'
 import { agentFiles, linkHeader, questions } from '../src/discovery.mjs'
-import { games, artwork, filename, remote, verify } from '../src/game-gallery.mjs'
+import { games, featuredGames, artwork, filename, remote, verify } from '../src/game-gallery.mjs'
+import { galleryPage } from '../src/gallery-page.mjs'
 import { playPage } from '../src/play-games.mjs'
 import { manifest } from '../static/assets/manifest.js'
 import { preview } from '../scripts/serve.mjs'
@@ -206,30 +207,59 @@ test('agent index, plain Markdown and HTML share working links and matching prom
   for (const prompt of [installPrompt,gamePrompt]) assert.ok(read('/agents.md').includes(prompt))
 })
 
-test('the Play Games collection shares its titles, anchors and approved artwork with search and Markdown', () => {
-  const page = pages.get(playPage.url)
+test('Play Games features selected titles and links to the full Gallery outside the main navigation', () => {
+  const featured = pages.get(playPage.url)
+  const catalog = pages.get(galleryPage.url)
+  assert.deepEqual(featuredGames.map(({id})=>id),['comet-run','splitstone','lantern-isles','sustain'])
+  assert.equal(featured.querySelectorAll('article.game-pick').length,featuredGames.length)
+  assert.match(featured.querySelector('main').textContent,/featured games/i)
+  assert.ok([...featured.querySelectorAll('a[href="/game-gallery/"]')].some(link=>link.textContent.trim()==='TeleOS Game Gallery'))
+  assert.ok(!featured.getElementById('soccer-breaker'))
+  assert.ok(catalog.getElementById('soccer-breaker'))
+  assert.ok(catalog.querySelector('aside a[href="/docs/shops/"]'))
+  assert.ok(catalog.querySelector('aside a[href="/developers/shops/"]'))
+  assert.ok(read('/sitemap.xml').includes(site+galleryPage.url))
+  assert.ok(read('/llms.txt').includes(site+galleryPage.markdown))
+  for (const page of pages.values()) assert.ok(!page.querySelector('#site-nav a[href="/game-gallery/"]'))
+})
+
+test('shop instructions describe manual trust, revocation and both installation routes', () => {
+  const guide = pages.get('/docs/shops/').querySelector('main')
+  for (const phrase of ['trusted by default','Manage Shops','Untrust','starts unchecked','Trust Shop','future games and updates','Approve for Pad']) {
+    assert.ok(guide.textContent.includes(phrase),phrase)
+  }
+  assert.ok(guide.querySelector('img[src*="shop-install.webp"]'))
+  assert.ok(guide.querySelector('img[src*="shop-trust.webp"]'))
+  assert.ok(pages.get('/docs/controllers/').querySelector('main').textContent.includes('Menu haptics'))
+})
+
+test('the Gallery shares its titles, anchors and approved artwork with search and Markdown', () => {
+  const page = pages.get(galleryPage.url)
   const search = JSON.parse(read('/assets/search.json'))
-  const md = read(playPage.markdown)
+  const md = read(galleryPage.markdown)
   const graph = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph']
   const collection = graph.find(entry=>entry['@type']==='CollectionPage')
-  assert.deepEqual(games.map(({id})=>id),['comet-run','splitstone','lantern-isles','sustain'])
+  assert.equal(new Set(games.map(game=>game.id)).size,games.length)
+  assert.ok(games.length > featuredGames.length)
+  assert.ok(featuredGames.every(game => games.includes(game)))
   assert.deepEqual(collection.hasPart.map(item=>item.name),games.map(game=>game.name))
   for (const game of games) {
-    const url = playPage.url + '#' + game.id
+    const url = galleryPage.url + '#' + game.id
     assert.ok(md.includes(site+url))
     assert.equal(search.find(entry=>entry.url===url).section,game.name)
     const pick = page.getElementById(game.id)
     assert.ok(pick.querySelector('summary'))
     const img = pick.querySelector('img')
     assert.equal(img.getAttribute('referrerpolicy'),'no-referrer')
-    assert.equal(img.getAttribute('loading'),'lazy')
+    if (game === games[0]) assert.equal(img.getAttribute('fetchpriority'),'high')
+    else assert.equal(img.getAttribute('loading'),'lazy')
     const dialog = page.getElementById('shots-'+game.id)
     assert.equal(pick.querySelector('[data-shots]').getAttribute('aria-controls'),dialog.id)
     assert.equal(dialog.localName,'dialog')
     assert.ok(dialog.querySelector('[data-close]'))
     assert.ok(dialog.textContent.includes(game.about))
     const choices = [...dialog.querySelectorAll('[data-still]')]
-    assert.equal(choices.length,4)
+    assert.ok(choices.length>1)
     assert.equal(choices.length,game.frames.length)
     assert.equal(img.getAttribute('src'),choices[0].getAttribute('data-src'))
     for (const [i, choice] of choices.entries()) {

@@ -1,14 +1,14 @@
 import { site } from './catalog.mjs'
-import { gallery, shelves, games, origin } from './game-gallery.mjs'
+import { shelves, featuredGames, origin } from './game-gallery.mjs'
 import { layout, esc, icon, permalink, textLink, arrow } from './layout.mjs'
 
 export const playPage = {
   id:'play-games', url:'/play-games/', label:'Play Games', markdown:'/play-games/index.md',
   title:'Play Games · TeleOS Game Gallery for Mac',
-  description:'Find four free games for TeleOS on Mac. Race in Comet Run, team up in Splitstone, solve puzzles in Lantern Isles or start a tape in Sustain.',
+  description:'Explore featured games for TeleOS on Mac. Race in Comet Run, team up in Splitstone, solve puzzles in Lantern Isles or start a tape in Sustain.',
 }
 
-function gameDialog(game, images, players) {
+export function gameDialog(game, images, players) {
   const {id,name,genre,about,hint,frames} = game
   return `<dialog class="game-dialog" id="shots-${id}" aria-labelledby="game-${id}" aria-describedby="about-${id}">
     <header class="game-bar">
@@ -42,28 +42,33 @@ function gameDialog(game, images, players) {
   </dialog>`
 }
 
-function gameSpotlight(game, images) {
+export function gameSpotlight(game, images, label = '', first = false) {
   const {id,name,genre,about,hint,frames} = game
   const {alt,width,height,hash} = frames[0]
   const image = images.get(hash)
-  return `<article id="${id}" class="game-pick" aria-labelledby="title-${id}">
+  const heading = label ? 'h2' : 'h3'
+  const mode = game.maxPlayers === 1 ? 'solo' : 'multi'
+  return `<article id="${id}" class="game-pick"${label ? ` data-players="${mode}"` : ''} aria-labelledby="title-${id}">
     <figure class="game-scene">
-      <img src="${esc(image)}" width="${width}" height="${height}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <img src="${esc(image)}" width="${width}" height="${height}" alt="${esc(alt)}" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer">
       <button type="button" data-shots aria-haspopup="dialog" aria-controls="shots-${id}" aria-label="${frames.length} screenshots of ${esc(name)}">
         <span>${icon('images',18)} ${frames.length} screenshots</span>
       </button>
       <figcaption hidden>${icon('image-off',32)} Preview unavailable</figcaption>
     </figure>
-    <div class="pick-heading">
-      <h3 id="title-${id}">${esc(name)}${permalink(id,name)}</h3>
-      <span>${esc(genre)}</span>
-    </div>
-    <p>${esc(about)}</p>
-    <div class="pick-foot">
-      <details><summary>${icon('gamepad-2',19)} First move ${icon('chevron-down',16)}</summary>
-        <p>${esc(hint)}</p>
-      </details>
-      ${textLink(game.guide || origin(game), game.link || name + ' on GitHub')}
+    <div class="pick-body">
+      ${label ? `<p class="pick-players">${icon(mode === 'multi' ? 'users-round' : 'user-round',18)} ${esc(label)} <span>·</span> ${esc(genre)}</p>` : ''}
+      <div class="pick-heading">
+        <${heading} id="title-${id}">${esc(name)}${permalink(id,name)}</${heading}>
+        ${label ? '' : `<span>${esc(genre)}</span>`}
+      </div>
+      <p>${esc(about)}</p>
+      <div class="pick-foot">
+        <details><summary>${icon('gamepad-2',19)} First move ${icon('chevron-down',16)}</summary>
+          <p>${esc(hint)}</p>
+        </details>
+        ${textLink(game.guide || origin(game), game.link || name + ' on GitHub')}
+      </div>
     </div>
   </article>`
 }
@@ -71,12 +76,12 @@ function gameSpotlight(game, images) {
 export function playGames(images) {
   const intro = `<div class="play-hero">
     <div class="wrap">
-      <p class="eyebrow">${icon('compass',20)} TeleOS Game Gallery</p>
+      <p class="eyebrow">${icon('compass',20)} <a href="/game-gallery/">TeleOS Game Gallery</a></p>
       <h1>What should<br><span>we play?</span></h1>
-      <p>Four free games from the TeleOS team. Open <a href="/docs/shops/">Discover</a> on your Mac and choose <strong>TeleOS Game Gallery</strong>.</p>
+      <p>Try these featured games from the TeleOS team. Find more free games in the <a href="/game-gallery/">TeleOS Game Gallery</a>.</p>
       <div class="actions">${shelves.map(({id,icon:symbol,name}) =>
         `<a class="button secondary" href="#${id}">${icon(symbol,19)} ${name} ${icon('arrow-down',16)}</a>`).join('')}
-        <a class="text-link" href="/overview/release/">${icon('circle-play',20)} Watch all four games · 0:46</a>
+        <a class="text-link" href="/overview/release/">${icon('circle-play',20)} Watch the featured games · 0:46</a>
       </div>
     </div>
   </div>`
@@ -90,25 +95,25 @@ export function playGames(images) {
   const instructions = `<section class="play-help" aria-labelledby="play-help-title">
     <img src="/assets/photos/game-night.webp" width="1440" height="810" alt="The TeleOS Game Gallery open on a TV with two white controllers on the table." loading="lazy">
     <div>
-      <p class="eyebrow">${icon('compass',18)} Discover in TeleOS 2.0</p>
+      <p class="eyebrow">${icon('compass',18)} Discover in TeleOS</p>
       <h2 id="play-help-title">From here to the couch.</h2>
-      <p>Choose the compass on Home or press <kbd>⌘B</kbd> to open Discover. Pick a game to see its screenshots, save it to your wishlist or review the download in a window. Already installed? Choose Play.</p>
+      <p>Choose the compass on Home or press <kbd>⌘B</kbd> to open Discover. Choose TeleOS Game Gallery, pick a game and select <strong>Install</strong> with your controller. Already installed? Choose <strong>Play</strong>.</p>
       <div class="actions"><a href="/docs/shops/" class="button">How shops work ${arrow}</a>${textLink('/install/','Install TeleOS')}</div>
-      ${textLink(gallery,'View the catalog on GitHub')}
+      ${textLink('/game-gallery/','Browse all games')}
       <p class="shop-invite">All official TeleOS games are free. Making your own? <a href="/developers/shops/">Create a shop</a> to share games for free or <a href="/developers/shops/#selling">sell them on your terms</a>.</p>
     </div>
   </section>`
   const dialogs = shelves.flatMap(shelf => shelf.games.map(game => gameDialog(game, images, shelf.players))).join('')
   return layout(playPage,intro + `<div class="wrap">${sections}${instructions}</div>` + dialogs,
-    'games','<link rel="stylesheet" href="/assets/games.css">',games.map(({id,name})=>({id,title:name})))
+    'games','<link rel="stylesheet" href="/assets/games.css">',featuredGames.map(({id,name})=>({id,title:name})))
 }
 
 export function playMarkdown() {
   return `# Play Games
 
-In TeleOS 2.0 on Mac, open [Discover](${site}/docs/shops/index.md) and choose [TeleOS Game Gallery](${gallery}). All four games are free and made by the TeleOS team. Review installations with a keyboard or mouse in a window.
+These are featured games from the TeleOS team. Find more free games in the [TeleOS Game Gallery](${site}/game-gallery/index.md). Open [Discover](${site}/docs/shops/index.md) and choose a game to install with your controller.
 
-[Watch all four games](${site}/overview/release/) · [Read the film transcript](${site}/overview/release/index.md)
+[Watch the featured games](${site}/overview/release/) · [Read the film transcript](${site}/overview/release/index.md)
 
 ${shelves.map(({name,players,games:group})=>`## ${name} · ${players}
 

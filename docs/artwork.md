@@ -8,11 +8,11 @@ Two illustrations were made for the site with the built-in image generation tool
 
 ## TeleOS 2.0 and Play Games
 
-The 2.0 menu images come from isolated TeleOS smoke checks with disposable data. The room in `static/assets/photos/game-night.webp` is a Blender scene with the Game Gallery on the TV. The pearl-white controller is a concept render based on the illustration below. TeleOS is software for existing controllers.
+The shop details, controller confirmation and Manage Shops screens use a disposable TeleOS 2.1 build. The 2.0 menu images come from isolated TeleOS smoke checks with disposable data. The room in `static/assets/photos/game-night.webp` is a Blender scene with the Game Gallery on the TV. The pearl-white controller is a concept render based on the illustration below. TeleOS is software for existing controllers.
 
 The ringed planet and aurora come from the [official Game Gallery](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/68b0440d763733f66d3e31f004d6ea4168243fb9), with the original [media notice](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/68b0440d763733f66d3e31f004d6ea4168243fb9/NOTICE). It is a TeleOS illustration made with OpenAI image generation and encoded here as WebP. The shop score stays in TeleOS.
 
-Each title has four captioned screenshots. Comet Run, Splitstone and Lantern Isles use stills from the reviewed game repositories. Sustain uses gameplay captures hosted in the Game Gallery. [Reviewed paths and digests](../src/game-gallery.mjs) match the catalog. These works appear with the creator’s permission and keep their original terms. [Local preview instructions](../README.md#update-the-game-gallery).
+The Play Games page shares its featured titles with the full Game Gallery. Soccer Breaker: Rebound has six captioned screenshots from its [game journal](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/tree/69fb944cef72de0a3ba236fa483a2bed5a672a3f/site/journal). Comet Run, Splitstone and Lantern Isles use stills from the reviewed game repositories. Sustain uses gameplay captures hosted in the Game Gallery. [Reviewed paths and digests](../src/game-gallery.mjs) match the catalog. These works appear with the creator’s permission and keep their original terms. [Local preview instructions](../README.md#update-the-game-gallery).
 
 ## For Artists
 

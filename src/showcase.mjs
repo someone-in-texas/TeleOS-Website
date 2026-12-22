@@ -100,7 +100,7 @@ export function home() {
     <div>
       <p class="eyebrow">${icon('compass',18)} TeleOS Game Gallery</p>
       <h2 id="games-title">What should we play?</h2>
-      <p>Race with friends, bring a lost rock home, light an island or record a song at a train station. Open Discover on your Mac to find four free games from the TeleOS team.</p>
+      <p>Race with friends, bring a lost rock home, light an island or record a song at a train station. Open Discover on your Mac to find more free games from the TeleOS team.</p>
       <div class="actions"><a class="button" href="/play-games/">Meet the games ${arrow}</a>${textLink('/docs/shops/','How shops work')}</div>
     </div>
     <img src="/assets/photos/game-night.webp" alt="Two controllers ready in front of the TeleOS Game Gallery on a TV." loading="lazy" width="1440" height="810">

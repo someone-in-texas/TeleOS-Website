@@ -8,6 +8,8 @@ Automatic checks and GitHub CLI access start off. Daily checks are optional. Git
 
 ## Review and install {#install}
 
+For games from [trusted shops](#shops), you can use your controller in Discover. To review the source in **Settings → Updates**, follow these steps.
+
 1. Save and close any suspended game. Wait for screenshots to finish saving and return to windowed mode.
 2. With your keyboard or mouse, select the item and choose **Review & Install**. Verify the repository, owner, branch, commit, package ID, version and requested access.
 3. Confirm only a source you trust. TeleOS itself asks again before **Build & Restart**, which runs native build scripts with your Mac account’s permissions.
@@ -26,7 +28,9 @@ Console maintainers can mark an individual commit with a blank line followed by 
 
 A game installed from a pinned shop listing follows the version its curator reviewed. A direct GitHub copy keeps its own update policy. To check a shop, open [Discover](/docs/shops/), select the shop and press **⌘R**. New arrivals and software updates have separate indicators.
 
-If an update requires a newer TeleOS, keep using your current copy and update the console first. Approve updates in a window with your keyboard or mouse, even if you have enabled controller installations. Removing a shop leaves installed copies and saves on disk. Restore the original source to resume its pinned updates.
+If an update requires a newer TeleOS, keep using your current copy and update the console first. If the game comes from a [trusted shop](/docs/shops/#controller), choose **Update** on its listing in Discover. Check the version and access, then press **Right** and **A** with the same controller. You can stay in full screen. For other sources, review updates in a window with the keyboard or mouse.
+
+Removing a shop leaves installed copies and saves on disk. Restore the original source to resume its pinned updates.
 
 ## Change reminders {#reminders}
 

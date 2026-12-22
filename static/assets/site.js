@@ -162,6 +162,28 @@ for (const dialog of all('dialog')) {
   })
 }
 
+// The full catalog and deep links work even when scripting is unavailable.
+const gameFilters = one('[data-game-filters]')
+if (gameFilters) {
+  const filters = all('[data-filter]', gameFilters)
+  const games = all('[data-players]', one('.catalog-grid'))
+  function filterGames(mode) {
+    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === mode))
+    for (const game of games) game.hidden = mode !== 'all' && game.dataset.players !== mode
+    const count = games.filter(game => !game.hidden).length
+    one('[data-game-count]').textContent = count + (count === 1 ? ' game' : ' games')
+  }
+  gameFilters.hidden = false
+  for (const button of filters) button.addEventListener('click', () => filterGames(button.dataset.filter))
+  window.addEventListener('hashchange', () => {
+    const target = games.find(game => '#' + game.id === location.hash)
+    if (target?.hidden) {
+      filterGames('all')
+      target.scrollIntoView()
+    }
+  })
+}
+
 for (const scene of all('.game-scene')) {
   const image = one('img', scene)
   function showCaption() {

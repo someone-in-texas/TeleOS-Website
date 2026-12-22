@@ -23,9 +23,10 @@ https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/68b0440d763733f66d3
 The paper boat and mountain lake in For Artists are original SVG drawings
 for this guide. The social preview shows the built-in example.
 
-The Play Games page features images from the following projects with the
-creator’s permission. They retain their own media terms and credits.
+Play Games and the Game Gallery feature images from the following projects
+with the creator’s permission. They retain their own media terms and credits.
 The four Sustain captures are hosted by the Game Gallery.
+https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/blob/69fb944cef72de0a3ba236fa483a2bed5a672a3f/site/credits.txt
 https://github.com/someone-in-texas/TeleOS-for-Mac/tree/5f253fad8247e1e7976df034aa6bd5f7a7b97493
 https://github.com/someone-in-texas/Splitstone-for-TeleOS/tree/d0ab8e782e9a96fc5376fcd05ee5158d8426ebb0
 https://github.com/someone-in-texas/Lantern-Isles-For-TeleOS/blob/978d8ee5e78913ce8372900269e7615b41671436/site/credits.txt

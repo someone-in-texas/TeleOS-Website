@@ -1,6 +1,6 @@
 ## Find games in Discover {#shops}
 
-Choose **Discover → TeleOS Game Gallery** on Home to [meet the four free games](/play-games/). You can also press **⌘B** to [browse shops, save games and install them](/docs/shops/). Installed games stay on the shelves. Choose **Play**, **Resume** or, when offered, **Update**.
+Choose **Discover → TeleOS Game Gallery** on Home to [browse free games](/game-gallery/). You can also press **⌘B** to [browse shops, save games and install them](/docs/shops/). Installed games stay on the shelves. Choose **Play**, **Resume** or, when offered, **Update**.
 
 Press **A** on **Add Game** with a controller to go straight to Discover. With a keyboard or mouse, choose **Discover** to browse or **Add Manually…** to use a local folder or GitHub link.
 
