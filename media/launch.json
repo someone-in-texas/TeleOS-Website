@@ -1,10 +1,9 @@
 {
   "title": "Follow the compass",
   "edition": "2.0.0",
-  "source": "TeleOS-2.0.0-Follow-the-Compass.mp4",
-  "checksum": "sha256:de23b6893e46d8a5a75a393519a3698dda317b21864d62656eeff94d2efd4dc7",
+  "source": "TeleOS-2.1.0-Follow-the-Compass.mp4",
+  "checksum": "sha256:79ffc38142762749234adddb0651480876dd438d66454d454683a21a603a33ec",
   "ref": "05d8d0f45b45d6f8980dc19074c981c7de655acf",
-  "uploadDate": "2026-12-21",
   "width": 1920,
   "height": 1080,
   "duration": 46,

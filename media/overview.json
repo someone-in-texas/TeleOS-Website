@@ -1,10 +1,9 @@
 {
   "title": "Pass the controller",
   "edition": "2.0.0",
-  "source": "https://github.com/someone-in-texas/TeleOS-for-Mac/releases/download/v2.0.0/TeleOS-2.0.0-Overview.mp4",
-  "checksum": "sha256:4a4a097de3909db642305a237f547a541bed6abb83e0e06ba2d92cfb5a924d19",
-  "ref": "81a5936a2af114ea3e0357e5d70681f88ccec850",
-  "uploadDate": "2026-12-21T05:18:58Z",
+  "source": "TeleOS-2.1.0-Overview.mp4",
+  "checksum": "sha256:9bbf099b6934bacce69702a94657d7d92560ab02bc7710ced8d0cbe9add0fc33",
+  "ref": "05d8d0f45b45d6f8980dc19074c981c7de655acf",
   "width": 1920,
   "height": 1080,
   "duration": 172,
@@ -50,7 +49,7 @@
       "start": 75.18
     },
     {
-      "title": "Review and install",
+      "title": "Install Sustain",
       "start": 80.1
     },
     {

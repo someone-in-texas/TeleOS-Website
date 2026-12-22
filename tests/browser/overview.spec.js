@@ -119,7 +119,7 @@ test('the shop guide opens the new Discover chapter, then the player can seek to
   await page.goto('/docs/shops/')
   await page.locator('main a[href="/overview/#chapter-discover"]').first().click()
   const video = page.locator('#watch video')
-  for (const id of ['discover','review-and-install','sustain-on-home','at-the-station-piano']) {
+  for (const id of ['discover','install-sustain','sustain-on-home','at-the-station-piano']) {
     const chapter = page.locator('#chapter-'+id)
     if (id!=='discover') await chapter.click()
     const start = Number(await chapter.getAttribute('data-cue'))
@@ -140,4 +140,13 @@ test('older transcript links follow the same words through the new Discover segm
   await expect(page.locator('#chapter-pass-it-on')).toHaveAttribute('aria-current','time')
   await expect(page.locator('#chapter-pass-it-on')).toBeInViewport()
   await expect(video).toBeInViewport()
+})
+
+test('the previous installation links still seek to the controller sequence',async ({page})=>{
+  await page.goto('/overview/#chapter-review-and-install')
+  const video = page.locator('#watch video')
+  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(80.1,1)
+  await expect(page.locator('#chapter-install-sustain')).toHaveAttribute('aria-current','time')
+  await page.goto('/overview/#at-78')
+  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(81,1)
 })

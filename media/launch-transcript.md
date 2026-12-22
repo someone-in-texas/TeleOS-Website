@@ -44,7 +44,7 @@ A player flips through Sustain’s screenshots in the Gallery.
 
 **00:27**
 
-On the Mac, the player reviews the source, confirms trust and clicks Install Game.
+The player moves right with the controller and selects Install Game.
 
 **00:31**
 
@@ -68,8 +68,8 @@ There is no spoken dialogue. The music is Starlane from the TeleOS Game Gallery 
 
 Discover opens a list of shops. The TeleOS Game Gallery features four free games by the TeleOS team. Other developers can run their own shops. Comet Run comes with TeleOS.
 
-On the Mac, a player checks the source and version of Sustain, confirms trust and chooses Install Game. The new tile appears on Home. Download and setup time have been shortened.
+A player checks the version of Sustain and chooses Install Game with the controller. The new tile appears on Home. Download and setup time have been shortened.
 
 These recordings use a temporary library, sample activity and simulated controller and battery indicators. The games run locally. The controller and television shots are 3D renders.
 
-The film shows TeleOS **2.0.0**. Visit [teleos.games](https://teleos.games/) or [TeleOS for Mac on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac).
+The film shows TeleOS **2.0.0**, with game installation recorded in **2.1.0**. Visit [teleos.games](https://teleos.games/) or [TeleOS for Mac on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac).

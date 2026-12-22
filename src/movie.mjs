@@ -49,7 +49,7 @@ function movie(id, url, kind, description) {
 const overview = movie('overview','/overview/','overview',
   'Watch TeleOS turn a Mac into a game console. Race with friends, find Sustain in Discover, play on a TV and make a first game with Codex.')
 const release = movie('launch','/overview/release/','release film',
-  'Meet the four free games in the TeleOS Game Gallery. Follow Sustain from Discover to the station piano in this short film about TeleOS 2.0 for Mac.')
+  'Meet four free games in the TeleOS Game Gallery. Follow Sustain from Discover to the station piano in this short film about TeleOS 2.0 for Mac.')
 export const movies = [overview,release]
 
 // On Home there is no media element or preload. A normal link still works

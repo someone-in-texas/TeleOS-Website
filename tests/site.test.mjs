@@ -449,3 +449,16 @@ for (const [id,route] of [['overview','/overview/'],['launch','/overview/release
   }
   assert.equal((await fetch(src,{headers:{Range:'bytes='+size+'-'}})).status,416)
 })
+
+test('the controller installation keeps both runtimes and removes the desktop approval instruction', () => {
+  for (const [id,route,duration] of [['overview','/overview/',172],['launch','/overview/release/',46]]) {
+    const film = JSON.parse(readFileSync('media/'+id+'.json','utf8'))
+    const transcript = read(route+'index.md')
+    assert.equal(film.duration,duration)
+    assert.match(transcript,/Install Game/)
+    assert.match(transcript,/controller/)
+    assert.doesNotMatch(transcript,/confirms trust|review the source|checks the source|clicks Install Game/i)
+    assert.doesNotMatch(read('/media/'+id+'.en.vtt'),/review the source|on your Mac|confirms trust/i)
+    assert.ok(film.chapters.some(chapter=>chapter.title==='Install Sustain'))
+  }
+})

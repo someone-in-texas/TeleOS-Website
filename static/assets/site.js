@@ -355,7 +355,8 @@ if (film) {
   const followLink = () => requestAnimationFrame(()=>{
     const id = location.hash.slice(1)
     // The 2.0 walkthrough added 32 seconds before the last four spoken sections.
-    const old = location.pathname==='/overview/' ? new Map([['at-66','at-98'],['at-79','at-111'],['at-99','at-131'],['at-117','at-149']]) : null
+    const old = location.pathname==='/overview/' ? new Map([['at-66','at-98'],['at-79','at-111'],['at-99','at-131'],['at-117','at-149'],
+      ['at-78','at-81'],['chapter-review-and-install','chapter-install-sustain']]) : null
     jump(document.getElementById(id) || document.getElementById(old?.get(id) || ''),false)
   })
   film.addEventListener('timeupdate', markChapter)
