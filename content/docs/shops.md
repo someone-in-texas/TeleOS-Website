@@ -10,11 +10,13 @@ Discover starts with the **[TeleOS Game Gallery](/game-gallery/)**. Look for the
 
 [Watch Sustain go from Discover to the station piano](/overview/#chapter-discover) in the TeleOS walkthrough.
 
-![TeleOS Game Gallery selected in Discover with the Official seal](/assets/screens/game-gallery.webp)
+![TeleOS Game Gallery selected in Discover with the Official seal and notifications on](/assets/screens/game-gallery.webp)
 
 ## Browse and save {#browse}
 
-Press **Up** from any shop or **Right** past the last one to reach the top row. Use **Right** or **Up** to move through music, **Wishlist** and **Manage Shops**. Use **Left** or **Down** to step back to your shop. The music button appears only when the shop has a soundtrack.
+Press **Up** from a shop card or **Right** past the last card to reach that shop’s controls. Keep pressing **Right** or **Up** to reach music, **Wishlist** and **Manage Shops**. Use **Left** or **Down** to step back to your card. The music button appears only when the shop has a soundtrack.
+
+New arrivals light up the stars on **Discover**. From a shop card, press **Up** then **A** to toggle **Get notified about updates**. It starts on, and TeleOS remembers your choice for each shop. Choose **Mark as unread** for a one-time reminder on Home, even with alerts off. Visit that shop or choose **Mark as read** to clear it.
 
 | What you want to do | Keyboard | Controller |
 | --- | --- | --- |

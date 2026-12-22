@@ -228,6 +228,9 @@ test('shop instructions describe manual trust, revocation and both installation 
   for (const phrase of ['trusted by default','Manage Shops','Untrust','starts unchecked','Trust Shop','future games and updates','Approve for Pad']) {
     assert.ok(guide.textContent.includes(phrase),phrase)
   }
+  for (const setting of ['Get notified about updates', 'Mark as unread', 'Mark as read']) {
+    assert.ok(guide.textContent.includes(setting), setting)
+  }
   assert.ok(guide.querySelector('img[src*="shop-install.webp"]'))
   assert.ok(guide.querySelector('img[src*="shop-trust.webp"]'))
   assert.ok(pages.get('/docs/controllers/').querySelector('main').textContent.includes('Menu haptics'))
