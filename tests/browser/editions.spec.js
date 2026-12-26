@@ -43,7 +43,16 @@ for (const [computer, platform, ua, hint, os] of devices) {
     }
     await page.locator('.edition-link').click()
     await expect(page).toHaveURL(mac?/\/install\/#universal$/:/\/install\/#requirements$/)
-    await expect(page.locator('#codex + p + .prompt code')).toHaveText(installPrompt)
+    const tip = page.locator(mac ? '#universal + blockquote' : '#requirements + blockquote')
+    await expect(tip).toBeInViewport()
+    await expect(tip).toContainText('The same Codex prompt installs TeleOS on Mac, Windows and Linux.')
+    await tip.getByRole('link',{name:/Back to the install prompt/}).click()
+    await expect(page).toHaveURL(/\/install\/#codex$/)
+    await expect(page.locator('#codex')).toBeInViewport()
+    const prompt = page.locator('#codex + p + .prompt')
+    await expect(prompt.locator('code')).toHaveText(installPrompt)
+    await prompt.getByRole('button').click()
+    expect(await page.evaluate(()=>window.copied)).toBe(installPrompt)
   })
 }
 

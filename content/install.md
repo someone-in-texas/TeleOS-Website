@@ -16,6 +16,9 @@ New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read
 
 ## Windows and Linux {#universal}
 
+> The same Codex prompt installs TeleOS on Mac, Windows and Linux.\
+> [↑ Back to the install prompt](#codex)
+
 **TeleOS Universal** is the source edition for Windows and Linux desktops on x64 and ARM64. Check the [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) for your computer. Use the native Windows desktop for a Windows installation, including when you usually work in WSL.
 
 You’ll need **Git**, **Node.js** with npm (24 recommended, 22.12 minimum) and **Python 3.9 or later**. Use `py -3 --version` on Windows or `python3 --version` on Linux. An internet connection is needed for the initial dependencies and Electron download.
@@ -39,6 +42,9 @@ npm run console:smoke
 After a successful check, run `npm run console` from that folder. Try **Signal Bench** and press Enter twice. Look for **Pulse 2**. Press **Ctrl+Enter** to suspend, then select the cover and press Enter to resume. You can [add Comet Run and the Home theme](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/resources.md#try-comet-run-and-the-home-theme) separately.
 
 ## Mac requirements {#requirements}
+
+> The same Codex prompt installs TeleOS on Mac, Windows and Linux.\
+> [↑ Back to the install prompt](#codex)
 
 - A Mac running **macOS 14 Sonoma or later**.
 - **Swift 6** from Xcode or Apple’s Command Line Tools, plus Git.
