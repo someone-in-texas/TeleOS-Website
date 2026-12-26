@@ -35,7 +35,7 @@ console="$HOME/Applications/TeleOS.app/Contents/MacOS/TeleOS"
 "$console" --validate-controller 'Examples/Controllers/Arcade Stick'
 ```
 
-For a profile in **MyControllers**, refresh **Controllers → Controller Types**. For an external file choose **Import Controller → Choose Local** in a window. Open **Test Buttons & Sticks** for the connected player. Check neutral positions and held-button release.
+For a profile in **MyControllers**, refresh **Settings → Controllers → Controller Types**. For an external file choose **Settings → Controllers → Import Controller → Choose Local** in a window. Open **Test Buttons & Sticks** for the connected player. Check neutral positions and held-button release.
 
 ![Controller Types showing a personal profile and the built-in controllers](/assets/screens/controller-types.webp)
 

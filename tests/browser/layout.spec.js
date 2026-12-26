@@ -51,7 +51,7 @@ test('main templates and dialogs meet automated accessibility checks', async ({ 
       }
     }
   }
-  for (const route of ['/', '/play-games/', '/game-gallery/', '/docs/shops/', '/for-artists/', '/preview/shops/', '/overview/', '/overview/release/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
+  for (const route of ['/', '/play-games/', '/game-gallery/', '/docs/shops/', '/docs/saves/', '/developers/saves/', '/?os=windows', '/?os=linux', '/for-artists/', '/preview/shops/', '/overview/', '/overview/release/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
     for (const width of [1366,375]) {
       await page.setViewportSize({width,height:850})
       await page.goto(route)

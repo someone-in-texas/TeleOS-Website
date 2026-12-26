@@ -1,16 +1,23 @@
 [[agent]]
 
-An installation request for **teleos.games** or **www.teleos.games** refers to [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac). Start with the [Mac project's agent installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-install-instructions.md). Work locally on the intended Mac. Check for an existing copy first.
+For **teleos.games** or **www.teleos.games**, identify the computer where the player wants to play. Check for an existing installation before cloning. Work locally on the target desktop.
+
+- **macOS** uses [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) and its [installation guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-install-instructions.md).
+- **Windows or Linux** uses [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) and its [installation guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md).
+
+Verify the target OS, CPU and intended edition. A remote shell or WSL can report a different system from the player's desktop. On Mac, choose Universal only for explicit testing. Playing or making games needs one edition. Leave [Platform](/open-source/#platform), the website, Gallery source and other editions out of the installation.
 
 ## Choose your task {#tasks}
 
-Read the [checkout’s AGENTS.md](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and any instructions in the game, profile or shop you’re working on. Check the local version and source before using commands from this guide.
+Read the selected checkout’s `AGENTS.md` and any instructions in the game, profile or shop you’re working on. Check the local version and source before using commands from this guide.
 
 | Task | Read first |
 | --- | --- |
 | Install on a Mac | [Install walkthrough](/install/index.md) and [agent installation steps](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-install-instructions.md) |
+| Install on a Windows PC or Linux | [Universal setup](/install/#universal) and [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) |
+| Save game progress | [Universal Saves for developers](/developers/saves/index.md) and the [player guide](/docs/saves/index.md) |
 | Play on a TV | [Display and controller setup](/tv/index.md) |
-| Make a game | [Game walkthrough](/make-games/index.md) and [project game instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-game-instructions.md) |
+| Make a game | [Game walkthrough](/make-games/index.md) and [Mac instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-game-instructions.md) or [Universal authoring](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/authoring.md) |
 | Wrap a web game | [Cartridge format](/cartridge-spec/index.md) and [authoritative spec](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/CARTRIDGE-SPEC.md) |
 | Add controller support | [Game input](/developers/input/index.md) and [controller profiles](/developers/controllers/index.md) |
 | Browse shops in Discover | [Play Games](/play-games/index.md) and [Shops player guide](/docs/shops/index.md) |
@@ -19,11 +26,17 @@ Read the [checkout’s AGENTS.md](https://github.com/someone-in-texas/TeleOS-for
 
 ## Install with Codex {#install}
 
-For a first installation, the user can start a local Codex session on their Mac with this prompt. Claude Code and other local agents can follow the same steps.
+For a first installation, the user can start a local Codex session on their computer with this prompt. Claude Code and other local agents can follow the same steps.
 
 ```prompt
 {{installPrompt}}
 ```
+
+### On Windows or Linux {#universal}
+
+Use native tools, a graphical desktop and the matching x64 or ARM64 architecture. Check Node.js with npm, Python and Git against the selected project’s requirements. Review the source, revision and lockfile. On a trusted fresh checkout, follow [the setup steps](/install/#universal). Reuse existing dependencies when appropriate. Verify the isolated console check before opening the player’s profile. Keep sandboxing enabled. Launch Signal Bench and verify Home and resume. Offer Comet Run and the theme separately. Confirm optional downloads with the player.
+
+### On macOS {#mac}
 
 - Check for macOS 14 or later, Swift 6, Git and a free destination. Check for an existing app, a linked library or a running game. Reuse the original checkout for updates.
 - Show the source URL and commit. Review `Package.swift` and the build and install scripts. Explain that the build runs as the Mac user. Resolve unfamiliar sources and existing files with the user before building.
@@ -38,7 +51,9 @@ Start with the player’s idea. Ask about the first action, how many players wil
 {{gamePrompt}}
 ```
 
-1. For a new game, select a fresh folder under `MyCartridges/` and a unique stable ID. For an edit, identify the exact existing game and preserve its changes.
+**Use [Universal Saves](/developers/saves/) by default for durable progress.** Choose independent files or one shared book, keep device preferences local and preserve existing data on upgrades. Test with synthetic profiles. Review the contents of personal data exports with the player.
+
+1. For a new game, select a fresh folder in the chosen edition’s game library and a unique stable ID. For an edit, identify the exact existing game and preserve its changes.
 2. Verify the resolved folder and Git root. Keep the game’s own history, assets, dependencies and test output inside its project. Leave console code, bundled examples, unrelated games and personal data intact. Game development does not need contributor mode.
 3. Provide a UTF-8 `cartridge.xml` and a browser-ready HTML entry. Keep local files relative. The default network policy is offline. The console runs no cartridge build commands.
 4. Test keyboard and pointer controls, then gamepads when available. Check a small window, TV layout, Home, resume and save recovery. Close the old game and refresh the library to test a rebuild.
@@ -52,8 +67,9 @@ Ask separately before publishing. Players can add a published shop through **Dis
 
 ## Preserve the library {#library}
 
-- A cartridge ID owns the game’s persistent WebKit store and history. Keep it stable across updates. Browser and console saves are separate.
-- Personal games, profiles and photos belong in `MyCartridges/`, `MyControllers/` and `MyPhotos/`. In a local build these are in the linked checkout. Portable builds use `~/Games/TeleOS/`.
+- A stable cartridge ID connects the game’s private storage, managed saves and history on that console. Keep it stable across updates. Browser and console saves are separate.
+- On Mac, personal games, profiles and photos belong in `MyCartridges/`, `MyControllers/` and `MyPhotos/`. In a local build these are in the linked checkout. Portable builds use `~/Games/TeleOS/`.
+- In a Universal source checkout, keep `.local/console-v1/` private. Follow its [storage notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#data-and-limits) before moving or updating anything.
 - Preserve the player’s shop subscriptions, trust choices, individual approvals and wishlist. Leave changes to shop permissions and native update approvals to the player.
 - Review origin and working tree before an update. Avoid resets, overwrites and deleting local changes. Never put credentials in prompts, logs or repository URLs.
 

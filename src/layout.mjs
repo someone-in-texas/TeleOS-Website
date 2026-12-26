@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { repo, site, version, getGuide } from './catalog.mjs'
+import { repo, universal, site, version, getGuide } from './catalog.mjs'
 import { agentFiles, structuredData } from './discovery.mjs'
 
 export const esc = value => String(value)
@@ -39,12 +39,12 @@ function header(url) {
         `<a href="${href}" ${url.startsWith(href) || (href === '/developers/' && ['/cartridge-spec/', '/for-artists/'].includes(url)) ? 'aria-current="location"' : ''}>${text}</a>`
       ).join('')}
         <a class="mobile-link" href="/agents.md">${icon('file-text', 18)} agents.md</a>
-        <a class="mobile-link" href="${repo}">${github} GitHub ${external}</a>
+        <a class="mobile-link" href="${repo}" data-pc-href="${universal}">${github} GitHub ${external}</a>
         <button class="compact-search" type="button" data-search>${icon('search',18)} Search guides</button>
       </nav>
       <div class="nav-tools">
         <button class="icon-button" data-search type="button" aria-label="Search guides" title="Search guides (/)">${icon('search', 20)}</button>
-        <a class="icon-button nav-github" href="${repo}" aria-label="TeleOS for Mac on GitHub" title="GitHub">${github}</a>
+        <a class="icon-button nav-github" href="${repo}" data-pc-href="${universal}" aria-label="TeleOS for Mac on GitHub" title="GitHub">${github}</a>
         <a href="/install/" class="button small">Install TeleOS ${icon('arrow-down-to-line', 16)}</a>
         <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">${icon('menu', 24)}${icon('x', 24)}</button>
       </div>
@@ -55,7 +55,7 @@ function footer() {
   return `<footer class="site-footer">
     <div class="wrap">
       <div class="footer-links">
-        <div>${brand}<p>A free, open-source game console for Mac.</p></div>
+        <div>${brand}<p data-pc="A free, open-source game console for Windows and Linux.">A free, open-source game console for Mac.</p></div>
         <div><h2>Play</h2>
           <a href="/install/">Install TeleOS</a><a href="/overview/">Watch overview</a><a href="/preview/">Console tour</a>
           <a href="/tv/">Play on TV</a><a href="/play-games/">Play Games</a>
@@ -69,12 +69,12 @@ function footer() {
           <a href="/agents.md">agents.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">Full text</a>
         </div>
         <div><h2>Project</h2><a href="/open-source/">Open source</a>
-          <a href="${repo}">GitHub ${external}</a><a href="${repo}/releases">Releases ${external}</a>
-          <a href="${repo}/issues">Report an issue ${external}</a>
+          <a href="${repo}" data-pc-href="${universal}">GitHub ${external}</a><a href="${repo}/releases" data-pc-href="${universal}/releases">Releases ${external}</a>
+          <a href="${repo}/issues" data-pc-href="${universal}/issues">Report an issue ${external}</a>
         </div>
       </div>
-      <div class="footer-base"><span>TeleOS for Mac · v${version}</span>
-        <a href="${repo}/blob/main/LICENSE">MIT license ${external}</a>
+      <div class="footer-base"><span data-pc="TeleOS Universal · {system}">TeleOS for Mac · v${version}</span>
+        <a href="${repo}/blob/main/LICENSE" data-pc-href="${universal}/blob/main/LICENSE">MIT license ${external}</a>
         <a href="/NOTICE.txt">Media &amp; credits</a>
         <a href="#top">Back to top ${icon('arrow-up', 15)}</a>
       </div>
@@ -100,7 +100,7 @@ function utilities() {
 }
 
 export function headMetadata(page, sections = []) {
-  const title = page.searchTitle || (page.title.includes('TeleOS') ? page.title : `${page.title} · TeleOS for Mac`)
+  const title = page.searchTitle || (page.title.includes('TeleOS') ? page.title : `${page.title} · TeleOS`)
   const error = page.url === '/404.html'
   const image = page.video?.thumbnailUrl || site+(page.shareImage || '/assets/preview.jpg')
   const alt = page.video?.name || page.shareAlt || 'TeleOS for Mac, a free and open-source game console'

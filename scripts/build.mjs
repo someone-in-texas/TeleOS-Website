@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseHTML } from 'linkedom'
 import { strToU8, zipSync } from 'fflate'
-import { guides, screens, site, repo, variants, version, worlds } from '../src/catalog.mjs'
+import { guides, screens, site, repo, universal, platform, variants, worlds } from '../src/catalog.mjs'
 import { artwork, games, cached, filename, remote } from '../src/game-gallery.mjs'
 import { galleryPage, gameGallery, galleryMarkdown } from '../src/gallery-page.mjs'
 import { playPage, playGames, playMarkdown } from '../src/play-games.mjs'
@@ -148,23 +148,26 @@ gameDoc.querySelector('title').outerHTML = headMetadata(gamePage)
 publish(gamePage,gameDoc.toString())
 
 write('assets/search.json',JSON.stringify(index))
-write('llms.txt', `# TeleOS for Mac
+write('llms.txt', `# TeleOS
 
-> Free, open-source Mac game console. These guides cover TeleOS ${version}. Use the files in the target checkout for version-specific instructions.
+> Free, open-source game console. Choose TeleOS for Mac on macOS and TeleOS Universal on Windows or Linux. Use the selected checkout for version-specific instructions.
 
 ## Start here
 
-- [Install TeleOS for Mac with Codex or another local agent](${site}/agents.md)
+- [Install TeleOS with Codex or another local agent](${site}/agents.md)
 - [Install and verify TeleOS](${site}/install/index.md)
-- [Mac project installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-install-instructions.md)
+- [TeleOS for Mac](${repo}) · [Mac installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-install-instructions.md)
+- [TeleOS Universal](${universal}) · [Windows and Linux installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-Universal/main/docs/agent-install-instructions.md)
 - [Overview and common questions](${site}/index.md)
 - [Featured games](${site}/play-games/index.md) · [TeleOS Game Gallery](${site}/game-gallery/index.md)
 - [Overview transcript](${site}/overview/index.md)
 - [TeleOS 2.0 release film transcript](${site}/overview/release/index.md)
 - [Complete guides in one text file](${site}/llms-full.txt)
-- [Public repository](${repo})
-- [Repository instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/AGENTS.md)
-- [Make games with an agent](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-game-instructions.md)
+- [Universal game authoring](${universal}/blob/main/docs/authoring.md)
+- [Universal Saves for players](${site}/docs/saves/index.md) · [Game developer guide](${site}/developers/saves/index.md)
+- [TeleOS Platform](${platform}) holds shared contracts. Only the selected console is needed to play or develop games.
+- [Mac repository instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/AGENTS.md)
+- [Make games on Mac with an agent](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-game-instructions.md)
 
 ## Guides
 

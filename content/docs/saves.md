@@ -1,18 +1,59 @@
 ## Keep your progress {#saves}
 
-Save inside the game before closing it or quitting TeleOS. **Home** suspends one game in memory. **Resume Game** restores that session. Starting another game or relaunching the console ends the suspended session.
+**Universal Saves** lets you take progress between TeleOS for Mac and TeleOS Universal on Windows or Linux. It works offline. You choose when to move a copy. Playing on one computer never updates the other automatically.
 
-Games can write progress to a separate WebKit data store for each cartridge ID. When a game offers a save export, use it in a window before moving to a different Mac. Import the file into the same game on the other Mac. Later changes to the two copies stay separate.
+In TeleOS 3, open **Settings → Save Data → All Saves**, or choose **Game Details → Save Data** on a cover. A controller can browse every detail. **Use a mouse or keyboard in a window** to select files, export, import, restore, switch or delete. Leave full screen first. The first choice in a warning is **Cancel**.
 
-## Move a game on the same Mac {#move}
+Save in the game and **close it on both computers** before a transfer. Home suspends one session in memory. Resume it first if you need to save. If you see **This game manages its own saves**, open the game’s own backup menu. Its private storage is outside TeleOS backups.
 
-Keep the cartridge ID unchanged. Move the complete folder and choose **All Games → Refresh Library**. For a folder outside the scanned locations, add the new location using **Add Game → Add Manually… → Choose Local…**. Remove a stale manual library entry if necessary.
+## Choose what to take {#files}
 
-The same ID on that Mac keeps the game’s saves and play history. Changing the ID creates a separate store. Progress in a standalone browser lives separately from progress in TeleOS.
+The edition of the game matters. Look for these entries in Save Data after opening a compatible version at least once.
+
+| Game | What travels |
+| --- | --- |
+| Comet Run | Choose any of six pilot files, including Hangar progress, ghosts and flights in progress. Quick Race data stays local. |
+| Splitstone | Choose any of six campaigns. Your party, room, route, XP and Puzzle Club travel together. Arcade scores and wardrobe presets stay local. |
+| Soccer Breaker: Rebound | All 12 seats, records, paused runs and shared unlocks travel as one club. Review all the player names before switching books. |
+| Lantern Isles | Willow, Alder and Birch each have a journey and a separate mindfulness calendar. Choose either file or both. |
+| Sustain | One cassette holds the current walk and the first completed recording, including musical timing. |
+
+**Calendar privacy.** To share only a Lantern Isles journey, use **Export Selected** and leave the calendar unchecked. A calendar can travel alone and only fits a calendar position. **Back Up All Saves includes every eligible calendar**, even if its journey is empty. Anyone with the backup can read the dates and names of activities such as Breathing or Scroll to Sleep. Device preferences stay on each computer.
+
+## Move a save between computers {#transfer}
+
+1. **Export.** Open a file and choose **Export save**, or choose **Export Selected** for several files. Review the list, choose a fresh destination and keep the original. A `.teleos-save` file is unencrypted. Share it only with someone you trust.
+2. **Copy.** Take the complete file to the other computer. Install the same trusted game, open it once and close it. Choose **Settings → Save Data → Import Saves** and open the file.
+3. **Compare.** Review the game, file name, progress and proposed destination. **Add save** uses an empty position. **Update existing save** returns a known file to its local position. If each copy has changed, keep both versions, use a separate empty file when offered or skip the change. Switching a scorebook affects every player.
+4. **Confirm and check.** Read the recovery warning. Cancel if the destination looks wrong. After confirming, open the game and check the result before removing anything from the original computer.
+
+For example, Ivy can start in Comet Run File 02 on a Mac, play in File 05 on a PC, then return to File 02 on the Mac. TeleOS recognizes the pilot’s identity even if two pilots share the same name. It never picks a winner by the clock.
+
+## Back up a library {#backup}
+
+Choose **Back Up All Saves**. Check the included games, personal data and exclusions. This covers eligible active files. Close busy games and retry anything skipped. Export older versions and [Gallery screenshots](/docs/gallery/#transfer) separately.
+
+Copy the entire `.teleos-backup` folder. Keep its numbered files and `index.json` together. In **Import Saves**, open the index and review each game. If interrupted, open the same set again. TeleOS recognizes completed imports. Keep a verified backup somewhere separate from the originals.
+
+## Check storage and recover a file {#history}
+
+**Storage Management** shows available space, installed game sizes, active saves, history and screenshots. Open a file to see its size with and without metadata. Pinned copies are already included in history. Removing a game keeps managed progress under **Saves for Uninstalled Games**.
+
+**Save History** keeps outgoing versions when you replace or remove a file. Ordinary autosaves update the active file. Pin a version you need to keep. TeleOS retains up to ten unpinned versions per identity in addition to pins. Review any expiring copies before you confirm.
+
+**Delete save** moves the active version into history. Restore from there or export a copy. Deleting a history version or screenshot is permanent. Export it first. After a failed save or an interruption, check the last confirmed version before trying again.
+
+## Move a game on the same computer {#move}
+
+Keep the cartridge ID unchanged. Move the complete folder and choose **All Games → Refresh Library**. For a manually added game, choose **Add Game → Add Manually → Choose Local** and check the new location. Your standalone browser and TeleOS use separate stores.
+
+On an upgrade, TeleOS may offer to copy existing progress. Review the files first. Accepting leaves the originals in place and uses Save Data for future play. Canceling the first transfer keeps the original game storage active. An older build may still show the old progress. Back up before rolling back. Preserve a damaged or newer file for a compatible version.
+
+Making a game? See [Universal Saves for developers](/developers/saves/).
 
 ## Read the play calendar {#calendar}
 
-Choose **Play Stats**, press **S** on Home or use **⌘Y**. Select a day to see what you played. The game filter includes games with time recorded in the selected period. The screenshot below uses example activity.
+Choose **Play Stats**, press **S** on Home or use **⌘Y** on Mac or **Ctrl+Y** on Windows and Linux. Select a day to see what you played. The game filter includes games with time recorded in the selected period. The screenshot below uses example activity.
 
 ![Play Stats showing a calendar and a selected game’s monthly play time](/assets/screens/play-stats.webp)
 

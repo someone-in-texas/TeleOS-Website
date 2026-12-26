@@ -16,11 +16,11 @@ If the screen is missing from the list, check [Apple’s AirPlay guide](https://
 
 ### Connect by cable {#cable}
 
-Connect the Mac to a compatible TV input using the right display cable or adapter for your Mac. Select that input on the TV. If you use an extended desktop, move the TeleOS window onto the TV before entering full screen. Check the Mac’s audio output if sound still plays through the laptop.
+Connect your computer to a compatible TV input using a display cable or adapter. Select that input on the TV. If you use an extended desktop, move the TeleOS window onto the TV before entering full screen. Check your computer’s audio output if sound still plays through the laptop.
 
 ## Go full screen {#full-screen}
 
-Use **⌃⌘F**, the green window button or the display icon on Home. You can turn on automatic full-screen startup in Settings. **TV scaling** makes menus larger in games that declare a reference width. Games can also handle their own scaling.
+Use the display icon on Home, **⌃⌘F** on Mac or **F11** on Windows and Linux. You can turn on automatic full-screen startup in **Settings → Display**. **TV scaling** makes menus larger in games that declare a reference width. Games can also handle their own scaling.
 
 In full screen, you can play, save normally, capture photos, test gamepads and change their order. Use a mouse or keyboard to switch back to a window for pairing a new pad, adding a shop, importing files or installing updates from Settings. A gamepad cannot toggle the display mode.
 
@@ -48,6 +48,6 @@ Press **Home** on the controller. If it has no usable Home button, press **Menu 
 
 ## End game night {#power-off}
 
-Save in the game first. Return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. The app tries to put supported controllers to sleep before quitting. Your Mac stays on. Ordinary **⌘Q** leaves controller power alone.
+Save in the game first. Return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. The app tries to put supported controllers to sleep before quitting. Your computer stays on. On Mac, ordinary **⌘Q** leaves controller power alone.
 
 [Pairing and player order](/docs/controllers/) · [Keyboard shortcuts](/docs/controls/)

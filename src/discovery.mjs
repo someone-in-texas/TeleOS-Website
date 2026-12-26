@@ -1,7 +1,7 @@
-import { repo, site, version, installPrompt } from './catalog.mjs'
+import { repo, universal, site, version, installPrompt } from './catalog.mjs'
 
 export const agentFiles = [
-  ['/agents.md', 'text/markdown', 'Install TeleOS for Mac with Codex or other coding agents'],
+  ['/agents.md', 'text/markdown', 'Install TeleOS for Mac, Windows or Linux with a coding agent'],
   ['/install/index.md', 'text/markdown', 'TeleOS installation and verification'],
   ['/llms.txt', 'text/plain', 'TeleOS documentation index for agents'],
 ]
@@ -31,16 +31,29 @@ export const questions = [
     '/developers/first-cartridge/#existing', 'Package a web game'],
 ]
 
+// Keep the static Mac answers for the original landing page. The Windows
+// and Linux view uses the same questions and anchors with matching advice.
+export const pcAnswers = {
+  requirements: 'TeleOS Universal runs from source on Windows and Linux desktops. Check the x64 or ARM64 target, Git, Node.js, npm and Python. You can start with a keyboard and mouse.',
+  'codex-setup': 'Yes. Start Codex locally on your {computer} and give it the TeleOS agent guide. It can check your tools, review the TeleOS Universal source with you and verify the console.',
+  free: 'Yes. TeleOS Universal is free and open source. The artwork, music and other media have separate terms. You can also run it without a coding agent.',
+  multiplayer: 'Connect your {computer} to the TV and pair your controllers. With the optional Comet Run game installed, start a local race for up to four players.',
+  'web-games': 'Yes. Package your HTML, JavaScript and other built files with a cartridge.xml manifest. TeleOS Universal opens the game in Chromium. After a change, close the old session, refresh the library and play again.',
+}
+
 export function homeMarkdown() {
-  return `# TeleOS for Mac
+  return `# TeleOS
 
 [Installation guide for Codex and other coding agents](${site}/agents.md) · [Install steps](${site}/install/index.md)
 
-TeleOS is a free, open-source game console for macOS. Installation requests for teleos.games or www.teleos.games refer to the [TeleOS for Mac app](${repo}). This website hosts the documentation.
+TeleOS is a free, open-source game console. For teleos.games or www.teleos.games, use the operating system of the computer where the player wants to play. Check for an existing installation first.
 
-## Install on a Mac
+- On macOS, use [TeleOS for Mac](${repo}) and the [Mac installation instructions](${repo}/blob/main/docs/agent-install-instructions.md).
+- On a Windows PC or Linux desktop, use [TeleOS Universal](${universal}) and the [Universal installation instructions](${universal}/blob/main/docs/agent-install-instructions.md). Check the native CPU and desktop before setup.
 
-The console requires macOS 14 or later, Swift 6 and Git. Use a local session on the target Mac. Check for an existing installation before cloning. Follow the [Mac project's installation instructions](https://raw.githubusercontent.com/someone-in-texas/TeleOS-for-Mac/main/docs/agent-install-instructions.md) in the selected checkout.
+Only the selected console is needed for playing or making games.
+
+## Install with a coding agent
 
 For a new installation, give your local coding agent this prompt.
 
@@ -60,8 +73,12 @@ For a new installation, give your local coding agent this prompt.
 
 ## Common questions
 
-${questions.map(([,question,answer,url,label]) =>
-  `### ${question}\n\n${answer} [${label}](${site}${url})`).join('\n\n')}
+${questions.map(([id,question,answer,url,label]) => {
+  const pc = pcAnswers[id]?.replaceAll('{computer}', 'Windows PC or Linux desktop')
+  const editions = pc ? '**Mac** · ' + answer + '\n\n**Windows or Linux** · ' + pc : answer
+  const setup = id === 'requirements' ? ' · [Check Windows or Linux](' + site + '/install/#universal)' : ''
+  return `### ${question}\n\n${editions}\n\n[${label}](${site}${url})${setup}`
+}).join('\n\n')}
 `
 }
 
@@ -76,11 +93,20 @@ const project = {
   codeRepository:repo, license:repo+'/blob/main/LICENSE', programmingLanguage:'Swift',
   runtimePlatform:'macOS 14 or later', version, isAccessibleForFree:true,
   subjectOf:[
-    { '@type':'TechArticle', name:'Install TeleOS on your Mac', url:site+'/install/' },
+    { '@type':'TechArticle', name:'Install TeleOS', url:site+'/install/' },
     { '@type':'TechArticle', name:'TeleOS for coding agents', url:site+'/agents/', encodingFormat:'text/html',
       encoding:{ '@type':'MediaObject', contentUrl:site+'/agents.md', encodingFormat:'text/markdown' } },
   ],
 }
+
+const universalProject = {
+  '@type':'SoftwareSourceCode', ...reference('universal'), name:'TeleOS Universal',
+  description:'A desktop game console for Windows and Linux that plays TeleOS cartridges.',
+  codeRepository:universal, programmingLanguage:'JavaScript',
+  runtimePlatform:['Windows','Linux'], isAccessibleForFree:true,
+  subjectOf:{ '@type':'TechArticle', name:'Windows and Linux setup', url:site+'/install/#universal' },
+}
+const editions = [reference('project'), reference('universal')]
 
 function crumbList(page) {
   const path = [['TeleOS','/']]
@@ -107,23 +133,23 @@ export function structuredData(page, sections = []) {
   const web = {
     '@type': ['/docs/','/developers/','/play-games/','/game-gallery/'].includes(page.url) ? 'CollectionPage' : 'WebPage',
     '@id':url+'#page', url, name:page.title, description:page.description, inLanguage:'en',
-    isAccessibleForFree:true, isPartOf:reference('website'), about:reference('project'),
+    isAccessibleForFree:true, isPartOf:reference('website'), about:editions,
     relatedLink:agentFiles.map(([path])=>site+path),
   }
   if (home) {
-    graph.push(website, project)
-    web.mainEntity = reference('project')
+    graph.push(website, project, universalProject)
+    web.mainEntity = editions
   } else {
     web.breadcrumb = crumbList(page)
     if (page.video) web.mainEntity = page.video
     if (['/play-games/','/game-gallery/'].includes(page.url)) {
-      web.hasPart = sections.map(({title,id})=>({'@type':'VideoGame',name:title,url:url+'#'+id,gamePlatform:'TeleOS for Mac'}))
+      web.hasPart = sections.map(({title,id})=>({'@type':'VideoGame',name:title,url:url+'#'+id,gamePlatform:['TeleOS for Mac','TeleOS Universal']}))
     }
     if (page.group) {
       web.mainEntity = {
         ...(page.shareImage && { image:site+page.shareImage }),
         '@type':'TechArticle', headline:page.title, description:page.description, url,
-        inLanguage:'en', about:reference('project'), isAccessibleForFree:true,
+        inLanguage:'en', about:editions, isAccessibleForFree:true,
         encoding:{'@type':'MediaObject',contentUrl:site+page.markdown,encodingFormat:'text/markdown'},
         hasPart:sections.map(({title,id})=>({'@type':'WebPageElement',name:title,url:url+'#'+id})),
       }

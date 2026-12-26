@@ -21,7 +21,9 @@ Start a timed action, hold a direction and press **⌘H**. Release the control o
 
 Save in a disposable slot. Close the game and open it again. Verify the save, then repeat with the new build under the same ID. Check missing and older save formats with test data. Keep the player’s real progress intact.
 
-[Runtime and save examples](/developers/lifecycle/#saves)
+For [Universal Saves](/developers/saves/#test), make a round trip with a second disposable profile. Add progress on both sides, replay a transfer, cancel a replacement, deny a write and recover an archived copy. Check that controllers can browse data and that a held button never approves a transfer or deletion.
+
+[Runtime and suspension](/developers/lifecycle/#saves)
 
 ## Try a TV and a small window {#display}
 

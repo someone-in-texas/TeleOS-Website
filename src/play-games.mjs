@@ -4,8 +4,8 @@ import { layout, esc, icon, permalink, textLink, arrow } from './layout.mjs'
 
 export const playPage = {
   id:'play-games', url:'/play-games/', label:'Play Games', markdown:'/play-games/index.md',
-  title:'Play Games · TeleOS Game Gallery for Mac',
-  description:'Explore featured games for TeleOS on Mac. Race in Comet Run, team up in Splitstone, solve puzzles in Lantern Isles or start a tape in Sustain.',
+  title:'Play Games · TeleOS Game Gallery',
+  description:'Explore featured games on Mac, Windows and Linux. Race in Comet Run, team up in Splitstone, solve puzzles in Lantern Isles or start a tape in Sustain.',
 }
 
 export function gameDialog(game, images, players) {

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { installPrompt, repo } from '../../src/catalog.mjs'
+import { installPrompt, repo, universal } from '../../src/catalog.mjs'
 
 test.beforeEach(async ({page}) => {
   // Do not depend on clipboard permissions or change the developer's clipboard.
@@ -18,7 +18,9 @@ test('external destinations open another tab and leave the source intact', async
     const start = page.url()
     const link = page.locator(selector).first()
     const href = await link.getAttribute('href')
-    expect(href).toContain(repo)
+    const system = await page.locator('html').getAttribute('data-system')
+    // The walkthrough lists the native Mac source first for every visitor.
+    expect(href).toContain(url === '/install/' || system === 'mac' ? repo : universal)
     const popup = context.waitForEvent('page')
     await link.click()
     const target = await popup

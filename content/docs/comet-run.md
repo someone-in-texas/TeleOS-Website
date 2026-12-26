@@ -56,6 +56,8 @@ Select a world for a full-size preview and a flying tip.
 
 In Campaign, choose **Pause → Save & leave**. Select the same pilot and **Continue flight** to restore your position and approaching obstacles. The campaign also autosaves every ten seconds during flight and at transitions. Other modes leave the checkpoint alone.
 
+To move one pilot to another computer, close Comet Run and open **Settings → Save Data**. Choose that pilot, review its stars, credits and flight, then follow the [transfer steps](/docs/saves/#transfer). You can bring the pilot back even if you chose a different file number on the other computer.
+
 ## Try a different challenge {#modes}
 
 **Endless** changes worlds every 40 seconds as your speed increases. **Daily Run** gives everyone a stock ship on the same 150-second route for the Mac’s local date. **Radio** lets you follow the world soundtrack or choose a favorite track.

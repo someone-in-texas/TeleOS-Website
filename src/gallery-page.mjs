@@ -6,7 +6,7 @@ import { layout, icon, arrow, textLink } from './layout.mjs'
 export const galleryPage = {
   id:'game-gallery', url:'/game-gallery/', label:'Game Gallery', markdown:'/game-gallery/index.md',
   title:'TeleOS Game Gallery',
-  description:'Browse free games from the TeleOS team. See screenshots, find first moves and choose a solo adventure or a local multiplayer game for Mac.',
+  description:'Browse free games from the TeleOS team. See screenshots, find first moves and choose a solo adventure or a local multiplayer game for Mac, Windows or Linux.',
 }
 
 export function gameGallery(images) {
@@ -14,7 +14,7 @@ export function gameGallery(images) {
     <div class="wrap">
       <a class="eyebrow" href="/play-games/">${icon('arrow-left',16)} Play Games</a>
       <h1>TeleOS <span>Game Gallery</span></h1>
-      <p>Every game here is free. On your Mac, open <a href="/docs/shops/">Discover</a>, choose <strong>TeleOS Game Gallery</strong> and select <strong>Install</strong> with your controller.</p>
+      <p>Every game here is free. Open <a href="/docs/shops/">Discover</a>, choose <strong>TeleOS Game Gallery</strong> and select <strong>Install</strong> with your controller. <a href="/docs/saves/#files">See what you can save and transfer in each game.</a></p>
     </div>
   </div>`
   const filters = `<div class="catalog-tools">
@@ -50,7 +50,7 @@ export function gameGallery(images) {
 export function galleryMarkdown() {
   return `# TeleOS Game Gallery
 
-Every game is free. On your Mac, open [Discover](${site}/docs/shops/index.md), choose TeleOS Game Gallery and select Install with your controller.
+Every game is free. Open [Discover](${site}/docs/shops/index.md), choose TeleOS Game Gallery and select Install with your controller. [See what you can save and transfer in each game.](${site}/docs/saves/#files)
 
 [Featured games](${site}/play-games/index.md) · [Install TeleOS](${site}/install/index.md) · [Shop repository](${gallery})
 

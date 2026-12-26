@@ -1,6 +1,8 @@
 ## Find the shelf {#home}
 
-Open **TeleOS** in your home folder’s Applications directory. If it isn’t there yet, [install TeleOS](/install/). Home shows game covers above the console tools. Use the arrow keys or move the pointer over a cover. Press **Return** to choose it. On a controller, navigate with the stick or D-pad and press **A**.
+On a Mac, open **TeleOS** in your home folder’s Applications directory. On Windows or Linux, follow [Universal setup](/install/#universal) and launch with `npm run console`. Open **Signal Bench** to try the included game. The race below uses [Comet Run and the optional theme](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/resources.md#try-comet-run-and-the-home-theme).
+
+Home shows game covers above the console tools. Use the arrow keys or move the pointer over a cover. Press **Return** to choose it. On a controller, navigate with the stick or D-pad and press **A**.
 
 ![Home with Comet Run and the Add Game tile](/assets/screens/home.webp)
 
@@ -14,7 +16,7 @@ Open **TeleOS** in your home folder’s Applications directory. If it isn’t th
 
 ## Leave and come back {#suspend}
 
-Press **⌘H** while playing. The game stays in memory while you check controllers or browse the gallery. Press **⌘H** again on Home or select **Resume Game**. On a pad use **Home** or **Menu + View** together.
+Press **⌘H** on Mac or **Ctrl+Enter** on Windows and Linux while playing. The game stays in memory while you check controllers or browse the gallery. Select **Resume Game** to return. On a pad use **Home** or **Menu + View** together.
 
 Moving the pointer near the top of the game reveals a Home button. Switching to another app also suspends play. TeleOS keeps one live session, so starting another game asks before closing the first.
 
@@ -22,7 +24,7 @@ Moving the pointer near the top of the game reveals a Home button. Switching to 
 
 Use the game’s own save option before quitting. In Comet Run’s campaign, choose **Pause → Save & leave**. Suspend the game, select its cover and press **I** or **X** for Game Details. Choose **Close Game** and confirm. The prompt starts on Cancel.
 
-Suspension lasts for the current session. [Saved progress](/docs/saves/) can survive a relaunch when the game saves it.
+Suspension lasts for the current session. Save in the game before closing. Use [Settings → Save Data](/docs/saves/) to review files or take progress to another computer.
 
 ## What to try next {#next}
 

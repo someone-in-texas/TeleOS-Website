@@ -1,6 +1,6 @@
 ## Capture the screen {#capture}
 
-Press **⇧⌘S**, choose **Game → Take Screenshot** or press **Capture** on a supported controller. This works in a window and in full screen. Look for the save confirmation. You can turn the shutter chime off in **Settings → Menu sounds**.
+Press **⇧⌘S** on Mac or **Ctrl+Shift+S** on Windows and Linux, choose **Game → Take Screenshot** or press **Capture** on a supported controller. This works in a window and in full screen. Look for the save confirmation. You can turn the shutter chime off in **Settings → Sound → Menu sounds**.
 
 TeleOS pauses screenshot capture in Discover and during software reviews. The **Gallery** tool holds your photos. The **TeleOS Game Gallery** is a [shop in Discover](/docs/shops/).
 
@@ -26,6 +26,14 @@ Open a shot and select **Filters**. Choose Sepia, B&W, Wireframe, Neon Glow, Pix
 
 ![A Neon Glow preview with Save a Copy selected](/assets/screens/photo-filters.webp)
 
+## Move your Gallery {#transfer}
+
+Open **Settings → Save Data → Gallery** to browse the total space and each screenshot’s size. With a keyboard or mouse in a window, choose **Export gallery**. Check the count and skipped items. Screenshots and their descriptions can reveal names or messages. Keep this copy private.
+
+Move the entire `.teleos-gallery` folder. Choose **Import gallery** and select its `index.json`. Review the count and size before confirming. Only new photos are added. Duplicates are skipped and conflicting pictures keep the current copy. Verify the result before deleting any originals. Deletion is permanent.
+
+Gallery exports are separate from [Back Up All Saves](/docs/saves/#backup).
+
 ## Find and back up captures {#files}
 
-Use the folder button in windowed Gallery. Local builds store pictures in **MyPhotos** in the linked checkout. Portable builds use `~/Games/TeleOS/MyPhotos/`. Copy the original PNG files to keep their capture information. After moving them in Finder, press **⌘R** in Gallery. TeleOS skips files without valid capture metadata.
+On Mac, use the folder button in windowed Gallery. Local builds store pictures in **MyPhotos** in the linked checkout. Portable builds use `~/Games/TeleOS/MyPhotos/`. Copy the original PNG files to keep their capture information. After moving them in Finder, press **⌘R** in Gallery. TeleOS skips files without valid capture metadata.

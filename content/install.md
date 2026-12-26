@@ -1,22 +1,44 @@
 ## Install with Codex {#codex}
 
-Open **Codex on the Mac where you want to play**. Start a local chat in a folder where you can create a new project. Copy this prompt, paste it into the chat and send it.
+Open Codex **on the computer where you want to play**. Start a local chat and paste this prompt. It works on Mac, Windows and Linux.
 
 ```prompt
 {{installPrompt}}
 ```
 
-1. **Choose a new folder.** A good starting point is `~/Games/TeleOS` if it’s available. Already have TeleOS? [Update the existing copy](/docs/updates/).
-2. **Review the source.** Codex should show you the [Mac repository](https://github.com/someone-in-texas/TeleOS-for-Mac), the revision and the scripts it will run. A source build runs with your Mac account’s permissions.
-3. **Build and open.** After you approve the source, Codex can build the app, check the local signature and open TeleOS. Look for Comet Run on Home.
+1. **Check this computer.** On macOS, choose [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac). On a Windows PC or Linux desktop, choose [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal). If you already have a copy, keep the project and library together and follow its update instructions.
+2. **Review the source.** Check the project address, revision, tools and destination with Codex. A source build runs with your account’s permissions.
+3. **Verify the console.** On Mac, look for Comet Run on Home. Universal starts with Signal Bench and offers Comet Run as an optional download.
 
-Keep the project folder. Your installed app uses it for updates, personal games, controller profiles and photos.
+Keep the project folder for future launches and updates. You only need the edition you chose. [Platform, the website and the Game Gallery](/open-source/#platform) are separate projects for contributors.
 
-New to Terminal? [Set up Codex from scratch on your Mac](/docs/terminal/).
+New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read the agent guide](/agents/) or use the [Codex quickstart](https://developers.openai.com/codex/quickstart/).
 
-[Codex quickstart](https://developers.openai.com/codex/quickstart/) · [Read the install guide for agents](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-install-instructions.md)
+## Windows and Linux {#universal}
 
-## What you need {#requirements}
+**TeleOS Universal** is the source edition for Windows and Linux desktops on x64 and ARM64. Check the [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) for your computer. Use the native Windows desktop for a Windows installation, including when you usually work in WSL.
+
+You’ll need **Git**, **Node.js** with npm (24 recommended, 22.12 minimum) and **Python 3.9 or later**. Use `py -3 --version` on Windows or `python3 --version` on Linux. An internet connection is needed for the initial dependencies and Electron download.
+
+For a manual install, choose a new folder and review the [Universal setup instructions](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md). In PowerShell or a Linux terminal, get the source and check the revision.
+
+```sh
+git clone https://github.com/someone-in-texas/TeleOS-Universal.git
+cd TeleOS-Universal
+git remote -v
+git rev-parse HEAD
+```
+
+Review the project and lockfile before installing. On a fresh checkout, run the two commands below. The first replaces any existing `node_modules`. The second opens a temporary console, checks the starter game and exits.
+
+```sh
+npm ci --ignore-scripts
+npm run console:smoke
+```
+
+After a successful check, run `npm run console` from that folder. Try **Signal Bench** and press Enter twice. Look for **Pulse 2**. Press **Ctrl+Enter** to suspend, then select the cover and press Enter to resume. You can [add Comet Run and the Home theme](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/resources.md#try-comet-run-and-the-home-theme) separately.
+
+## Mac requirements {#requirements}
 
 - A Mac running **macOS 14 Sonoma or later**.
 - **Swift 6** from Xcode or Apple’s Command Line Tools, plus Git.
@@ -39,11 +61,11 @@ If the tools are missing, run `xcode-select --install` and finish Apple’s inst
 
 ## Other coding agents {#other-agents}
 
-Claude Code and other coding agents with local file and terminal access can use the [same prompt](#codex). Ask the agent to work on your Mac and follow the instructions in the checkout. A remote cloud session cannot open an app on your desktop.
+Claude Code and other coding agents with local file and terminal access can use the [same prompt](#codex). Ask the agent to work on the target computer and follow the instructions in the checkout. A remote cloud session cannot open an app on your desktop.
 
 [[agent]]
 
-## Install with Git and Terminal {#terminal}
+## Mac setup with Git and Terminal {#terminal}
 
 Use a new destination. Start by cloning the source and checking the address and commit.
 
@@ -64,7 +86,7 @@ make install &&
 
 The installer normally makes a Desktop shortcut when possible. Use `DESKTOP_SHORTCUT=0 make install` in place of `make install` to skip it. The build uses local ad hoc signing by default and does not notarize the app.
 
-## Install with curl {#curl}
+## Mac setup with curl {#curl}
 
 This option downloads the [installer script](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/scripts/install-from-github.sh) into a temporary file and opens it in `less`. Review it before proceeding. Press **q** to leave the viewer and start the installer. It creates a new checkout at `~/Games/TeleOS`.
 
@@ -84,7 +106,7 @@ This option downloads the [installer script](https://github.com/someone-in-texas
 
 Review the commit link. Type **INSTALL** only if you’re ready to run that build. Press Return without typing anything to keep just the checkout.
 
-## Verify and launch {#verify}
+## Verify and launch on Mac {#verify}
 
 In Finder, choose **Go → Home → Applications** and open **TeleOS**. You can also check the signature, print the installed version and open it from Terminal.
 

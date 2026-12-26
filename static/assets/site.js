@@ -5,6 +5,40 @@ const menuButton = one('.menu-button')
 const notice = one('#notice')
 let noticeTimeout
 
+// Pick the copy locally. An install agent still checks the intended computer.
+// Mobile, ChromeOS and unknown browsers keep the original landing page and
+// its link to both editions. No preference is stored.
+function desktopSystem() {
+  if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+    const preview = new URLSearchParams(location.search).get('os')
+    if (['mac','windows','linux'].includes(preview)) return preview
+  }
+  const hints = navigator.userAgentData
+  const ua = navigator.userAgent || ''
+  if (hints?.mobile || /Android|CrOS|iPhone|iPad|iPod|Mobile/i.test(ua)) return 'mac'
+  const os = hints?.platform || navigator.platform || ''
+  if (/^Win/i.test(os) || /Windows NT/i.test(ua)) return 'windows'
+  if (/^Linux/i.test(os) || /X11;.*Linux/i.test(ua)) return 'linux'
+  return 'mac'
+}
+const system = desktopSystem()
+document.documentElement.dataset.system = system
+if (system !== 'mac') {
+  const name = system === 'windows' ? 'Windows' : 'Linux'
+  const computer = name + ' PC'
+  for (const el of all('[data-pc]')) {
+    el.textContent = el.dataset.pc.replaceAll('{computer}', computer).replaceAll('{system}', name)
+  }
+  for (const link of all('a[data-pc-href]')) link.setAttribute('href', link.dataset.pcHref)
+  const github = one('.nav-github')
+  if (github) github.setAttribute('aria-label', github.getAttribute('aria-label').replace('TeleOS for Mac', 'TeleOS Universal'))
+  const copy = one('.copy-install')
+  if (copy) {
+    copy.dataset.message = 'Prompt copied. Paste it into Codex on your ' + computer + '.'
+    document.title = 'TeleOS Universal for ' + name + ' · Free, open-source game console'
+  }
+}
+
 function setMenu(open) {
   menu.classList.toggle('open', open)
   menuButton.setAttribute('aria-expanded', String(open))

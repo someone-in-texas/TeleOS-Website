@@ -31,7 +31,7 @@ export const games = [
   {
     id:'comet-run', name:'Comet Run', maxPlayers:4, genre:'Arcade racing', source:repo + '/tree/main/Cartridges/CometRun',
     about:'Thread the gold rings at sunset, then weave between the gates on a frozen fjord. Race a ghost or share the screen with up to three friends across 14 courses.',
-    hint:'Comet Run comes with TeleOS. Pick First Light for a solo flight or Quick Race to line up with friends.',
+    hint:'Comet Run comes with TeleOS for Mac and is optional on Universal. Pick First Light for a solo flight or Quick Race to line up with friends.',
     guide:'/docs/comet-run/', link:'Race guide',
     slug:'TeleOS-for-Mac', commit:'5f253fad8247e1e7976df034aa6bd5f7a7b97493',
     frames:[

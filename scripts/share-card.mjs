@@ -9,7 +9,8 @@ let browser
 try {
   browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' })
-  await page.goto(artists ? url+'for-artists/' : url)
+  // Capture the same default page on all build machines.
+  await page.goto(artists ? url+'for-artists/' : url+'?os=mac')
   if (artists) {
     await page.evaluate(() => {
       const label = document.createElement('p')

@@ -54,15 +54,15 @@ If the game requires a newer TeleOS, update the console in [Settings → Updates
 
 ## Choose which shops to trust {#controller}
 
-Open **Settings → Manage Shops** with a mouse or keyboard in a normal window. Select the shop and choose **Untrust** to restore source review. This works offline, including for the official Gallery. To turn trust on, choose **Trust shop**, read the warning and confirm **Trust Shop**.
+Open **Settings → Shops → Manage Shops** with a mouse or keyboard in a normal window. Select the shop and choose **Untrust** to restore source review. This works offline, including for the official Gallery. To turn trust on, choose **Trust shop**, read the warning and confirm **Trust Shop**.
 
 ![Manage Shops shows the TeleOS Game Gallery, its source and the Untrust control. Orbit Arcade is an example shop.](/assets/screens/shop-trust.webp)
 
-**Trust includes future games and updates.** Anyone with a connected controller can install them without reviewing each repository. Games run code on your Mac and may use the internet. Only trust a shop if you’re comfortable with its curator choosing those sources. For a local shop, consider who can edit its files.
+**Trust includes future games and updates.** Anyone with a connected controller can install them without reviewing each repository. Games run code on your computer and may use the internet. Only trust a shop if you’re comfortable with its curator choosing those sources. For a local shop, consider who can edit its files.
 
 ### Approve just one version {#individual}
 
-To allow one controller install from a verified GitHub shop, leave shop trust off. Enable **Pad installs** in **Manage Shops** and use **Approve for Pad** on an eligible listing. Review the exact version on your Mac. This option covers pinned games and controller profiles without an access step. Shop trust only covers games.
+To allow one controller install from a verified GitHub shop, leave shop trust off. Enable **Pad installs** in **Manage Shops** and use **Approve for Pad** on an eligible listing. Review the exact version on your computer. This option covers pinned games and controller profiles without an access step. Shop trust only covers games.
 
 Press **X** on the individual confirmation to inspect the sources. **Revoke approval** removes one permission. **Revoke pad** clears the shop’s individual approvals. These are separate from shop trust and don’t carry over to new versions.
 

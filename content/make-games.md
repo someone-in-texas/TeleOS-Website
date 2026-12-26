@@ -10,7 +10,7 @@ Select **Start**. Click the orbit, tap the button or press **Space** when the li
 
 [[play]]
 
-Try **Wide** at the same speed as **Classic**. Both the picture and the hit detection use the new angle. **Copy setup link** shares your target size. The download includes that version of `index.html` and its `cartridge.xml`. Each variation has a separate ID so you can compare them on your Mac.
+Try **Wide** at the same speed as **Classic**. Both the picture and the hit detection use the new angle. **Copy setup link** shares your target size. The download includes that version of `index.html` and its `cartridge.xml`. Each variation has a separate ID so you can compare them on your computer.
 
 Unzip the download, then choose **Add Game → Add Manually… → Choose Local…** in windowed TeleOS and select the extracted folder.
 
@@ -50,6 +50,8 @@ In this OrbitTap folder, widen the gold arc from 64 to 90 degrees. Keep its visi
 4. Try the same round twice. Tell your agent which moment felt better and which part to change next.
 
 ## Take it to the couch {#test}
+
+**Keeping progress?** Ask for [Universal Saves](/developers/saves/) from the start. Let players move a campaign without copying sound, controller or display settings. One console edition and your own game project are enough.
 
 Play from across the room. Check that the score is readable, a controller can restart the game and **Home → Resume** never skips a turn. [Test saves and controls](/developers/testing/) before you share.
 

@@ -4,7 +4,7 @@ Open **Settings → Updates → Check Now**. A gold Home badge means there’s a
 
 ![An example game with an update available in TeleOS Settings](/assets/screens/updates.webp)
 
-Automatic checks and GitHub CLI access start off. Daily checks are optional. GitHub receives requests for repository information. TeleOS keeps game saves, photos, play history and controller data on your Mac.
+Automatic checks and GitHub CLI access start off. Daily checks are optional. GitHub receives requests for repository information. TeleOS keeps game saves, photos, play history and controller data on your computer.
 
 ## Review and install {#install}
 
@@ -37,6 +37,10 @@ Removing a shop leaves installed copies and saves on disk. Restore the original 
 **Hide This Version on Home** skips a particular release. **Mute All Updates for This Item** keeps future reminders off Home. The item remains available in Settings, where you can reverse either choice. For a private project, GitHub CLI access is optional and requires an account with permission.
 
 ## Update a checkout manually {#manual}
+
+Before switching versions, [back up active saves](/docs/saves/#backup) and [export your Gallery](/docs/gallery/#transfer). Keep the original installation and library. An older version may show only the progress it recorded before Universal Saves.
+
+For Windows and Linux, follow the [Universal project instructions](https://github.com/someone-in-texas/TeleOS-Universal). Check which source and revision you’re running. The commands below apply to the Mac checkout.
 
 Quit TeleOS after saving. From your original checkout, inspect the source and local edits first.
 

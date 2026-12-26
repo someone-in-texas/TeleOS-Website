@@ -1,6 +1,6 @@
 ## What makes a cartridge? {#files}
 
-A cartridge is a folder containing a UTF-8 file named **cartridge.xml** and a browser-ready game. TeleOS reads files directly from disk through WebKit. You can add the folder to your library without changing the console.
+A cartridge is a folder containing a UTF-8 file named **cartridge.xml** and a browser-ready game. TeleOS reads local files in WebKit on Mac or Chromium in Universal. You can add the folder to your library without changing the console.
 
 The smallest working layout has two files. The [first cartridge tutorial](/developers/first-cartridge/) includes a complete HTML entry.
 
@@ -75,6 +75,7 @@ Use schema **1**. The manifest limit is **8 MiB** including embedded art. Use ea
 | `repository` | Optional HTTPS GitHub repository for updates to a shared folder. A Git checkout uses its own origin. |
 | `updatePolicy` | Optional alert rule for an independent game. Use `version`, `release` or `commit` in lowercase. [Choose a policy](/developers/publishing/#policies). |
 | `minimumTeleOSVersion` | Optional [minimum console version](/developers/shops/#compatibility) for this build. Use a numeric version such as `2.0.0`. |
+| `portableSaves` | Recommended for durable progress. Choose independent files or one shared book and include a local JSON validator. [Declare Universal Saves](/developers/saves/#manifest). |
 | `shopListing` | Optional details for a [shop catalog](/developers/shops/#listing), including an icon, screenshots and requirements. |
 
 The ID connects saved data, history and recency. Keep it fixed through renames, moves and updates. Each library can have only one game with that ID.
@@ -86,7 +87,7 @@ The ID connects saved data, history and recency. Keep it fixed through renames, 
 | `root` | `.` | A relative folder under the manifest directory. |
 | `entry` | `index.html` | An existing .html or .htm file inside the runtime root. |
 | `viewportWidth` | Omitted | 640–3840 CSS pixels. Sets the reference width for TV scaling. |
-| `network` | `offline` | Local, blob and data resources. Choose `https` to also allow HTTPS and secure WebSockets under WebKit’s rules. |
+| `network` | `offline` | Local, blob and data resources. Choose `https` to also allow HTTPS and secure WebSockets under the host’s networking rules. |
 | `suspension` | `managed` | Use `cooperative` only when the game handles scheduling and pause itself. |
 
 Use plain relative names and forward slashes. No traversal, absolute paths, empty components, URL escaping or links outside the folder. Keep credentials, private notes and repository internals outside the runtime root.

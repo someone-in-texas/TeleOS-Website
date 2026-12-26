@@ -1,6 +1,6 @@
 # TeleOS website
 
-Static website for [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) at [teleos.games](https://teleos.games/).
+Static website for [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) and [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) at [teleos.games](https://teleos.games/).
 
 ![TeleOS for Mac. Your Mac. Your console.](static/assets/preview.jpg)
 
@@ -17,6 +17,8 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). The server listens on this comput
 
 The [standalone coming-soon page](public/index.html) stays in `public/`. Open it directly to preview it. It has its own share image. The full build reuses the original logo, sky and GitHub mark from `public/assets/`.
 
+The landing page chooses its wording locally. Review each desktop on the loopback preview with `/?os=mac`, `/?os=windows` and `/?os=linux`. The override is ignored on public hosts. The install prompt stays identical. Agents check the intended computer before selecting an edition.
+
 ## Explore the site
 
 | Try | Page |
@@ -29,6 +31,7 @@ The [standalone coming-soon page](public/index.html) stays in `public/`. Open it
 | Connect the TV and gather four players | [Play on TV](https://teleos.games/tv/#multiplayer) |
 | Play Orbit Tap and download the variation you chose | [Make a game](https://teleos.games/make-games/#play) |
 | Make a game with your own artwork or music | [For Artists](https://teleos.games/for-artists/) |
+| Transfer progress or implement the save spec | [Player instructions](https://teleos.games/docs/saves/) · [Developer example](https://teleos.games/developers/saves/) |
 | Find a control, game or save | [Player guides](https://teleos.games/docs/) |
 | Build a cartridge, controller profile or catalog | [Developer guides](https://teleos.games/developers/) |
 | Generate and download a schema 1 manifest | [Cartridge specification](https://teleos.games/cartridge-spec/#builder) |
@@ -50,7 +53,7 @@ Source HTML contains the page text, useful questions, descriptive titles, canoni
 
 ## Edit pages
 
-- `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 2.1.0, build 20. Check the [Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac) for the matching release before publishing the site. Check the project’s README, specs and agent guides when updating these details.
+- `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 3.0. The screenshot tour and published Mac reference remain at 2.1.0, build 20. Keep this update local until both [Universal](https://github.com/someone-in-texas/TeleOS-Universal) and [Platform](https://github.com/someone-in-texas/TeleOS-Platform) are public and the console and cartridge versions have been checked. Verify all three repositories and review the published Mac version separately before deploying. Check the project’s README, specs and agent guides when updating these details.
 - `content/` contains the source Markdown. Register a guide in the catalog and create `content/<id>.md`. Give every level-two and level-three heading an explicit fragment, such as `## Connect a controller {#pair}`. Keep published IDs stable when rewording headings. Link with paths such as `/docs/controllers/#pair`.
 - `src/guides.mjs` renders the guide body, table of contents, syntax-highlighted snippets, embedded examples and plain Markdown. Use `prompt` as the language for a copyable Codex prompt. The `[[agent]]`, `[[tv]]`, `[[play]]`, `[[terminal]]`, `[[studio]]`, `[[localfiles]]` and `[[manifest]]` blocks have HTML and text versions.
 - `src/layout.mjs` holds the shared navigation, social metadata, footer and dialogs. `src/showcase.mjs` renders Home and the tour. [Home controls](src/tour.mjs) align with a real 16∶9 screen capture. After changing that capture, check the tips, links, keyboard focus and charging indicator at phone and desktop sizes. The tour uses no device controls. Site styles and small browser modules are in `static/assets/`.
