@@ -1,75 +1,123 @@
-# TeleOS 2.0 · Follow the compass
+# TeleOS · Follow the compass
 
 ## Transcript
 
 **00:00**
 
-A white controller turns in the light. TeleOS 2.0 for Mac.
+*On screen.* The compass needle turns beside the TeleOS 3.0 title. Light moves across a white controller. Welcome to TeleOS 3.
 
 **00:02**
 
-In Comet Run, a ship races along a luminous track.
+*On screen.* Four ships race through glowing rings in Comet Run. One screen. Four ships. Think you can take the lead?
 
 **00:05**
 
-On Home, a compass marks Discover.
+*On screen.* A glowing compass on Home opens Discover. The TeleOS Game Gallery lists five games beneath a ringed planet.
 
-**00:08**
+**00:07**
 
-Discover opens the list of shops. The first is the TeleOS Game Gallery.
+Follow the compass to the TeleOS Game Gallery.
 
 **00:10**
 
-The official shop features four free games.
+*On screen.* Five covers rise into view. Lantern Isles, Comet Run, Soccer Breaker: Rebound, Splitstone and Sustain are free to play. Five games. All free.
 
 **00:13**
 
-A boat glides through Lantern Isles.
+*On screen.* A boat slips through the dark, carrying light across the water. Drift between islands.
 
 **00:16**
 
-A Comet Run pilot dives into another course.
+*On screen.* A ship races toward a gold ring on a moonlit track. Race through the moonlight.
 
 **00:18**
 
-A game of Moonball in Splitstone.
+Team up with a friend. *On screen.* Four friends keep a ball in the air on the Moonball court.
 
-**00:21**
+**00:20**
 
-Sustain takes us to a train station.
+*On screen.* Two Gallery stills show the ball beneath a floating door in Sky, then four players on Roof Garden. Or take the winning shot.
+
+**00:22**
+
+*On screen.* A pianist waits at a station framed by mountains.
 
 **00:24**
 
-A player flips through Sustain’s screenshots in the Gallery.
+*On screen.* A Comet Run card floats above the words “Take a pilot to another computer.” And when you switch computers? Take your pilot with you.
 
 **00:27**
 
-The player moves right with the controller and selects Install Game.
+*On screen.* With the game closed on both computers, open Save Data in Settings. A controller can browse these menus. Save and close the game on both computers. Open Save Data in Settings.
 
-**00:31**
+**00:32**
 
-The button changes to Play. A new tile for Sustain appears on Home.
+*On screen.* In a window, choose Ivy in Comet Run File 06 with a mouse or keyboard. Review the selection and export a copy. Pick your pilot, and use the mouse or keyboard to export.
 
-**00:34**
+**00:36**
 
-A player sits at the station piano. Eight keys light up in time with the music.
+*On screen.* A .teleos-save file moves between two computers. Anyone with the file can read it. The computers do not sync automatically. Keep the file private.
 
-**00:40**
+**00:38**
 
-The piano fills the television. Two white controllers rest on the table.
+Move it to your other computer, and import the save into an empty slot.
 
-**00:41**
+**00:39**
 
-The TeleOS 2.0 logo appears above teleos.games.
+*On screen.* With the compatible game installed and closed on the other computer, open Save Data, choose Import Saves and select the file. File 02 is empty.
 
-There is no spoken dialogue. The music is Starlane from the TeleOS Game Gallery and an eight-note phrase played in Sustain.
+**00:42**
 
-## On screen
+Check the details before you confirm. *On screen.* Cancel is selected at first. Back up your progress before replacing an existing save.
 
-Discover opens a list of shops. The TeleOS Game Gallery features four free games by the TeleOS team. Other developers can run their own shops. Comet Run comes with TeleOS.
+**00:45**
 
-A player checks the version of Sustain and chooses Install Game with the controller. The new tile appears on Home. Download and setup time have been shortened.
+There’s Ivy, right beside your other pilot. *On screen.* Ivy appears in File 02. The first pilot remains in File 01.
 
-These recordings use a temporary library, sample activity and simulated controller and battery indicators. The games run locally. The controller and television shots are 3D renders.
+**00:49**
 
-The film shows TeleOS **2.0.0**, with game installation recorded in **2.1.0**. Visit [teleos.games](https://teleos.games/) or [TeleOS for Mac on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac).
+*On screen.* Under Save Data, Gallery lists seven screenshots, grouped by game. Want your screenshots too? See how much space they use.
+
+**00:52**
+
+*On screen.* Export gallery makes a separate folder. The copy includes game titles and capture times. Then export your gallery separately.
+
+**00:56**
+
+*On screen.* The confirmation shows the folder with all seven screenshots. Keep this copy private.
+
+**00:59**
+
+*On screen.* TeleOS for Mac and the Universal preview for Windows and Linux appear beside the five-game Discover shop. Play on Mac. Or try the TeleOS Universal preview on Windows and Linux.
+
+**01:05**
+
+*On screen.* In the Mac example, a player chooses Install Game with a controller.
+
+**01:06**
+
+How about a few notes before the train comes?
+
+**01:07**
+
+*On screen.* A new tile for Sustain appears on Home.
+
+**01:10**
+
+*On screen.* Eight piano keys light up with the music. The view pulls back to show the living room and two controllers.
+
+**01:16**
+
+*On screen.* The TeleOS 3.0 mark appears above teleos.games. The final card lists Mac, Windows and Linux and invites players to try the Universal preview.
+
+**01:17**
+
+Start at teleos.games.
+
+## About the trailer
+
+The example shows how to move one pilot with [Universal Saves](/docs/saves/) and export a separate copy of the Gallery. Ivy and the screenshots are examples. File dialogs are simulated. Use a mouse or keyboard in a window to transfer data and keep each backup private.
+
+A player chooses Install Game with a controller on Mac. The soundtrack includes Starlane from the Game Gallery and eight notes from Sustain. Music and narration were created with voice-agent and ElevenLabs.
+
+The film introduces TeleOS **3.0**. It combines recordings of TeleOS for Mac 2.0 and 2.1 with the TeleOS Universal development preview for Windows and Linux, recorded on a Mac. The rooms and controllers are 3D renders. The recordings use example data.

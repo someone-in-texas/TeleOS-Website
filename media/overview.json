@@ -1,93 +1,101 @@
 {
   "title": "Pass the controller",
-  "edition": "2.0.0",
-  "source": "https://github.com/someone-in-texas/TeleOS-for-Mac/releases/download/v2.1.0/TeleOS-2.1.0-Overview.mp4",
-  "checksum": "sha256:9bbf099b6934bacce69702a94657d7d92560ab02bc7710ced8d0cbe9add0fc33",
-  "ref": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
-  "uploadDate": "2026-12-22T22:00:14Z",
+  "edition": "3.0",
+  "name": "TeleOS 3.0 overview · Pass the controller",
+  "description": "Meet TeleOS for Mac and the Universal preview for Windows and Linux. Race in Comet Run, find Sustain in the Game Gallery and make a game with Codex.",
+  "source": "TeleOS-3.0-Overview.mp4",
+  "checksum": "sha256:f2c1847d031a8ec76a888ad69025e6a88a3aa849118c91cfe21277c1748b6f05",
   "width": 1920,
   "height": 1080,
-  "duration": 172,
+  "duration": 174.5,
   "chapters": [
     {
-      "title": "Pass the controller",
-      "start": 0.0
+      "start": 0,
+      "title": "Pass the controller"
     },
     {
-      "title": "Home",
-      "start": 9.74
+      "start": 9.74,
+      "title": "Home"
     },
     {
-      "title": "Start a race",
-      "start": 16.07
+      "start": 10.9,
+      "title": "Meet TeleOS Universal"
     },
     {
-      "title": "Suspend and resume",
-      "start": 24.7
+      "start": 18.57,
+      "title": "Start a race"
     },
     {
-      "title": "Capture and Gallery",
-      "start": 31.9
+      "start": 27.2,
+      "title": "Suspend and resume"
     },
     {
-      "title": "All Games and Play Stats",
-      "start": 48.86
+      "start": 34.4,
+      "title": "Capture and Gallery"
     },
     {
-      "title": "The big screen",
-      "start": 58.17
+      "start": 51.36,
+      "title": "All Games and Play Stats"
     },
     {
-      "title": "Discover",
-      "start": 65.87
+      "start": 60.67,
+      "title": "The big screen"
     },
     {
-      "title": "TeleOS Game Gallery",
-      "start": 68.56
+      "start": 68.37,
+      "title": "Discover"
     },
     {
-      "title": "Find Sustain",
-      "start": 75.18
+      "start": 71.06,
+      "title": "TeleOS Game Gallery"
     },
     {
-      "title": "Install Sustain",
-      "start": 80.1
+      "start": 77.68,
+      "title": "Find Sustain"
     },
     {
-      "title": "Sustain on Home",
-      "start": 85.61
+      "start": 82.6,
+      "title": "Install Sustain"
     },
     {
-      "title": "At the station piano",
-      "start": 87.92
+      "start": 88.11,
+      "title": "Sustain on Home"
     },
     {
-      "title": "Two custom cartridges",
-      "start": 98.15
+      "start": 90.42,
+      "title": "At the station piano"
     },
     {
-      "title": "Install with a coding agent",
-      "start": 111.3
+      "start": 100.65,
+      "title": "Two custom cartridges"
     },
     {
-      "title": "Design a game",
-      "start": 120.41
+      "start": 113.8,
+      "title": "Install with a coding agent"
     },
     {
-      "title": "Cartridge XML",
-      "start": 131.52
+      "start": 122.91,
+      "title": "Design a game"
     },
     {
-      "title": "Custom controllers",
-      "start": 142.62
+      "start": 134.02,
+      "title": "Cartridge XML"
     },
     {
-      "title": "Review GitHub updates",
-      "start": 149.28
+      "start": 145.12,
+      "title": "Custom controllers"
     },
     {
-      "title": "Pass it on",
-      "start": 158.1
+      "start": 151.78,
+      "title": "Review GitHub updates"
+    },
+    {
+      "start": 160.6,
+      "title": "Pass it on"
+    },
+    {
+      "start": 167.5,
+      "title": "TeleOS 3.0"
     }
   ]
 }

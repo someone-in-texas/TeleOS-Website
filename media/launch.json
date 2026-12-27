@@ -1,41 +1,109 @@
 {
   "title": "Follow the compass",
-  "edition": "2.0.0",
-  "source": "TeleOS-2.1.0-Follow-the-Compass.mp4",
-  "checksum": "sha256:79ffc38142762749234adddb0651480876dd438d66454d454683a21a603a33ec",
-  "ref": "05d8d0f45b45d6f8980dc19074c981c7de655acf",
-  "uploadDate": "2026-12-22",
+  "edition": "3.0",
+  "name": "TeleOS 3.0 trailer · Follow the compass",
+  "description": "Watch the TeleOS 3.0 trailer. Explore five games, move a Comet Run pilot between computers with Universal Saves and export screenshots from the Gallery.",
+  "source": "TeleOS-3.0-Follow-the-Compass.mp4",
+  "checksum": "sha256:734db5684df67be332ad3f2b157c80a1967e44e4e6b2a8cd44cd760e1f899ada",
   "width": 1920,
   "height": 1080,
-  "duration": 46,
+  "duration": 81,
   "chapters": [
     {
-      "title": "Follow the compass",
-      "start": 0.0
+      "start": 0,
+      "title": "Follow the compass"
     },
     {
-      "title": "Discover",
-      "start": 5.65
+      "start": 2.86,
+      "title": "A race at sunset"
     },
     {
-      "title": "Four free games",
-      "start": 11.58
+      "start": 5.65,
+      "title": "Discover"
     },
     {
-      "title": "Install Sustain",
-      "start": 24.33
+      "start": 10.65,
+      "title": "Five free games"
     },
     {
-      "title": "Back on Home",
-      "start": 32.53
+      "start": 13.67,
+      "title": "Lantern Isles"
     },
     {
-      "title": "Eight notes",
-      "start": 35.04
+      "start": 16.03,
+      "title": "Comet Run"
     },
     {
-      "title": "Play on Mac",
-      "start": 42.97
+      "start": 18.71,
+      "title": "Splitstone"
+    },
+    {
+      "start": 20.43,
+      "title": "Soccer Breaker: Rebound"
+    },
+    {
+      "start": 22.48,
+      "title": "Sustain"
+    },
+    {
+      "start": 24,
+      "title": "Universal Saves"
+    },
+    {
+      "start": 27.667,
+      "title": "Settings and Save Data"
+    },
+    {
+      "start": 32.4,
+      "title": "Export one pilot"
+    },
+    {
+      "start": 36.467,
+      "title": "Move a private copy"
+    },
+    {
+      "start": 39.533,
+      "title": "Import Saves"
+    },
+    {
+      "start": 42.833,
+      "title": "Review changes"
+    },
+    {
+      "start": 45.733,
+      "title": "Ivy in File 02"
+    },
+    {
+      "start": 49.267,
+      "title": "Screenshots by game"
+    },
+    {
+      "start": 52.55,
+      "title": "Export the Gallery"
+    },
+    {
+      "start": 56.667,
+      "title": "Seven screenshots"
+    },
+    {
+      "start": 59,
+      "title": "Play on your computer"
+    },
+    {
+      "start": 65.133,
+      "title": "Install Sustain"
+    },
+    {
+      "start": 67.53,
+      "title": "Back on Home"
+    },
+    {
+      "start": 70.04,
+      "title": "Eight notes"
+    },
+    {
+      "start": 76.833,
+      "title": "TeleOS 3.0"
     }
   ]
 }

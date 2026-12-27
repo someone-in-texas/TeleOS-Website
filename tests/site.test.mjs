@@ -590,17 +590,15 @@ test('the films preserve the short overview and the controller installation sequ
   for (const [id,route] of [['overview','/overview/'],['launch','/overview/release/']]) {
     const film = JSON.parse(readFileSync('media/'+id+'.json','utf8'))
     const transcript = read(route+'index.md')
-    const revised = film.edition.startsWith('3.')
-    assert.equal(film.duration,id==='overview' ? 172 : revised ? 81 : 46)
-    if (revised) {
-      assert.match(transcript,/Universal preview/)
-      assert.doesNotMatch(transcript,/source preview/i)
-      if (id==='launch') {
-        for (const title of ['Universal Saves','Import Saves','Export the Gallery']) assert.ok(film.chapters.some(c=>c.title===title))
-      } else {
-        assert.match(transcript,/Windows and Linux/)
-        assert.ok(film.chapters.some(c=>c.title==='Meet TeleOS Universal' && c.start<15))
-      }
+    assert.equal(film.edition,'3.0')
+    assert.equal(film.duration,id==='overview' ? 174.5 : 81)
+    assert.match(transcript,/Universal preview/)
+    assert.doesNotMatch(transcript,/source preview|private draft|local review/i)
+    if (id==='launch') {
+      for (const title of ['Universal Saves','Import Saves','Export the Gallery']) assert.ok(film.chapters.some(c=>c.title===title))
+    } else {
+      assert.match(transcript,/Windows and Linux/)
+      assert.ok(film.chapters.some(c=>c.title==='Meet TeleOS Universal' && c.start<15))
     }
     assert.match(transcript,/Install Game/)
     assert.match(transcript,/controller/)

@@ -82,7 +82,7 @@ export function playGames(images) {
       <p>Try these featured games from the TeleOS team. Find more free games in the <a href="/game-gallery/">TeleOS Game Gallery</a>.</p>
       <div class="actions">${shelves.map(({id,icon:symbol,name}) =>
         `<a class="button secondary" href="#${id}">${icon(symbol,19)} ${name} ${icon('arrow-down',16)}</a>`).join('')}
-        <a class="text-link" href="/overview/release/">${icon('circle-play',20)} Watch the featured games · ${release.duration}</a>
+        <a class="text-link" href="/overview/release/">${icon('circle-play',20)} Watch the ${release.film.edition} trailer · ${release.duration}</a>
       </div>
     </div>
   </div>`
@@ -114,7 +114,7 @@ export function playMarkdown() {
 
 These are featured games from the TeleOS team. Find more free games in the [TeleOS Game Gallery](${site}/game-gallery/index.md). Open [Discover](${site}/docs/shops/index.md) and choose a game to install. For Universal, [check your setup first](${site}/docs/shops/index.md#install).
 
-[Watch the featured games](${site}/overview/release/) · [Read the film transcript](${site}/overview/release/index.md)
+[Watch the ${release.film.edition} trailer](${site}/overview/release/) · [Read the film transcript](${site}/overview/release/index.md)
 
 ${shelves.map(({name,players,games:group})=>`## ${name} · ${players}
 

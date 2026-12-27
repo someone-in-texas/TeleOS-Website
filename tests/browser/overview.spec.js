@@ -99,7 +99,9 @@ test('the watch link works without JavaScript and playback failure offers an acc
 test('the release film opens from Play Games, plays with descriptive captions and links back to the overview', async ({page})=>{
   const release = JSON.parse(readFileSync('media/launch.json','utf8'))
   await page.goto('/play-games/')
-  await page.locator('.play-hero a[href="/overview/release/"]').click()
+  const trailer = page.locator('.play-hero a[href="/overview/release/"]')
+  await expect(trailer).toContainText('Watch the 3.0 trailer · 1:21')
+  await trailer.click()
   await expect(page).toHaveURL(/\/overview\/release\/$/)
   const video = page.locator('#watch video')
   await expect.poll(()=>video.evaluate(el=>el.duration)).toBeCloseTo(release.duration,1)
@@ -134,9 +136,9 @@ test('the shop guide opens the new Discover chapter, then the player can seek to
 test('older transcript links follow the same words through the new Discover segment',async ({page})=>{
   await page.goto('/overview/#at-117')
   const video = page.locator('#watch video')
-  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(149,1)
+  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(151,1)
   await expect(video).toHaveJSProperty('paused', true)
-  await expect(page.locator('#at-149').locator('..')).toContainText('For updates to the console')
+  await expect(page.locator('#line-151').locator('..')).toContainText('For updates to the console')
   const closing = film.chapters.find(c=>c.title==='Pass it on')
   await video.evaluate((v,t)=>{v.currentTime=t+1},closing.start)
   await expect(page.locator('#chapter-pass-it-on')).toHaveAttribute('aria-current','time')
@@ -151,8 +153,43 @@ test('older transcript links follow the same words through the new Discover segm
 test('the previous installation links still seek to the controller sequence',async ({page})=>{
   await page.goto('/overview/#chapter-review-and-install')
   const video = page.locator('#watch video')
-  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(80.1,1)
+  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(82.6,1)
   await expect(page.locator('#chapter-install-sustain')).toHaveAttribute('aria-current','time')
   await page.goto('/overview/#at-78')
-  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(81,1)
+  await expect.poll(()=>video.evaluate(el=>el.currentTime)).toBeCloseTo(84,1)
+})
+
+test('links from earlier cuts stay with their scenes through the Universal and save sequences', async ({page})=>{
+  for (const [route,bookmarks] of [
+    ['/overview/', [['at-16',18], ['at-31',34], ['at-48',51], ['at-65',68], ['at-73',76],
+      ['at-81',84], ['at-85',88], ['at-88',90], ['at-92',94], ['at-98',100], ['at-111',113],
+      ['at-131',134], ['at-149',151], ['line-88',88], ['chapter-start-a-race',18.57]]],
+    ['/overview/release/', [['chapter-four-free-games',10.65], ['chapter-play-on-mac',59],
+      ['at-24',59], ['at-27',65], ['at-31',67], ['at-34',70], ['at-41',76], ['line-24',24]]],
+  ]) {
+    await page.goto(route)
+    const player = page.locator('#watch video')
+    for (const [hash,time] of bookmarks) {
+      await page.evaluate(fragment=>location.hash=fragment, hash)
+      await expect.poll(()=>player.evaluate(v=>v.currentTime),{message:route+'#'+hash}).toBeCloseTo(time,1)
+      await expect(player).toHaveJSProperty('paused',true)
+    }
+  }
+})
+
+test('the overview player uses the new pause, race line and corresponding chapter', async ({page})=>{
+  await page.goto('/overview/')
+  const timing = await page.locator('video').evaluate(async video=>{
+    video.textTracks[0].mode = 'hidden'
+    const track = video.querySelector('track')
+    if (track.readyState!==2) await new Promise((resolve,reject)=>{
+      track.addEventListener('load',resolve,{once:true})
+      track.addEventListener('error',reject,{once:true})
+    })
+    const cues = Array.from(video.textTracks[0].cues)
+    const index = cues.findIndex(c=>c.text.startsWith('Comet Run comes with it.'))
+    return [cues[index-1].text,cues[index-1].endTime,cues[index].startTime]
+  })
+  expect(timing).toEqual(['with the Universal preview.',15.16,18.69])
+  await expect(page.locator('#chapter-start-a-race')).toHaveAttribute('data-cue','18.57')
 })

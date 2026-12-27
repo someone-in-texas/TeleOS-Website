@@ -463,14 +463,25 @@ if (film) {
     film.scrollIntoView({block:'nearest'})
     markChapter()
   }
+  // Published timestamps refer to the old edits. Keep them distinct from
+  // current transcript links, even when a timestamp is reused for a new scene.
+  const overview = location.pathname === '/overview/'
+  const previousLines = overview
+    ? {1:1, 16:18, 31:34, 48:51, 65:68, 66:100, 73:76, 78:84, 79:113,
+       81:84, 85:88, 88:90, 92:94, 98:100, 99:134, 111:113, 117:151, 131:134, 149:151}
+    : {0:0, 2:2, 5:5, 8:7, 10:10, 13:13, 16:16, 18:18, 21:22,
+       24:59, 27:65, 31:67, 34:70, 40:70, 41:76}
+  const previous = new Map(Object.entries(previousLines).map(([old,now])=>['at-'+old,'line-'+now]))
+  if (overview) previous.set('chapter-review-and-install','chapter-install-sustain')
+  else {
+    previous.set('chapter-four-free-games','chapter-five-free-games')
+    previous.set('chapter-play-on-mac','chapter-play-on-your-computer')
+  }
   // WebKit can perform its native fragment scroll after load, leaving the
   // player above the selected transcript line. Reveal it on the next frame.
   const followLink = () => requestAnimationFrame(()=>{
     const id = location.hash.slice(1)
-    // The 2.0 walkthrough added 32 seconds before the last four spoken sections.
-    const old = location.pathname==='/overview/' ? new Map([['at-66','at-98'],['at-79','at-111'],['at-99','at-131'],['at-117','at-149'],
-      ['at-78','at-81'],['chapter-review-and-install','chapter-install-sustain']]) : null
-    jump(document.getElementById(id) || document.getElementById(old?.get(id) || ''),false)
+    jump(document.getElementById(previous.get(id) ?? id),false)
   })
   film.addEventListener('timeupdate', markChapter)
   film.addEventListener('seeked', markChapter)

@@ -44,13 +44,13 @@ function movie(id, url, kind, description) {
     },
   }
   const fallback = `<p class="movie-fallback" hidden role="status">Playback unavailable. <a href="${src}" download>Download the video</a> or <a href="${url}#transcript">read the transcript</a>.</p>`
-  return {id,film,src,poster,captions,transcript,label,name,chapters,page,fallback,duration:time(film.duration).replace(/^0/,'')}
+  return {id,film,src,poster,captions,transcript,label,name,chapters,page,fallback,duration:time(Math.round(film.duration)).replace(/^0/,'')}
 }
 
 const overview = movie('overview','/overview/','overview',
-  'Watch TeleOS turn a Mac into a game console. Race with friends, find Sustain in Discover, play on a TV and make a first game with Codex.')
-export const release = movie('launch','/overview/release/','release film',
-  'Meet four free games in the TeleOS Game Gallery. Follow Sustain from Discover to the station piano in this short film about TeleOS 2.0 for Mac.')
+  'Play TeleOS on Mac, Windows and Linux. Race with friends, find Sustain in Discover and make your first game with Codex.')
+export const release = movie('launch','/overview/release/','trailer',
+  'Meet five free games in the TeleOS Game Gallery, take a pilot to another computer with Universal Saves and export your screenshots.')
 export const movies = [overview,release]
 
 // On Home there is no media element or preload. A normal link still works
@@ -75,14 +75,14 @@ function renderTranscript(transcript) {
     return `<h2 id="${id}">${title}${permalink(id,title)}</h2>`
   }).replace(/<p><strong>(\d+):(\d+)<\/strong><\/p>\s*<p>(.*?)<\/p>/gs,(_,m,s,text)=>{
     const start = Number(m)*60+Number(s)
-    return `<div class="spoken-line"><a href="#at-${start}" id="at-${start}" data-cue="${start}" aria-label="Play from ${m}:${s}">${m}:${s}</a><p>${text}</p></div>`
+    return `<div class="spoken-line"><a href="#line-${start}" id="line-${start}" data-cue="${start}" aria-label="Play from ${m}:${s}">${m}:${s}</a><p>${text}</p></div>`
   })
 }
 
 export function watch(current) {
   const {film,src,poster,captions,label,name,chapters,page,transcript,fallback,duration} = current
   const other = current === overview ? release : overview
-  const more = current === overview ? 'Watch the release film' : 'Watch the full overview'
+  const more = current === overview ? `Watch the ${release.film.edition} trailer` : 'Watch the full overview'
   const content = `<div class="wrap film">
     <div class="film-intro">
       <div><p class="eyebrow">${esc(label)} · ${duration}</p><h1>${esc(film.title)}</h1></div>

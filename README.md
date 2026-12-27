@@ -79,7 +79,9 @@ By default an offline build writes lazy image links to pinned revisions in the g
 
 ## Review and refresh the films
 
-The full overview, **Pass the controller**, runs 2:52. Its Discover chapter follows Sustain from the official Gallery through controller confirmation and onto Home. **Follow the compass**, a separate 46-second film with music and game sound, appears on Play Games and at `/overview/release/`. Each page has its own chapters, transcript, caption file, poster and download. The original 2.0 footage is preserved outside the Sustain installation, recorded in TeleOS 2.1. The two MP4s in `media/` contain picture and stereo sound. Each player loads its captions separately.
+The homepage’s **Watch overview** button and `/overview/` play **Pass the controller** (2:55). It introduces the Universal preview on Windows and Linux, then follows a Mac player through a game night, installation and game creation. **Follow the compass** (1:21) is the narrated TeleOS 3.0 trailer on Play Games and at `/overview/release/`. It features all five Gallery games, a pilot transfer with Universal Saves and a separate Gallery export. Both cuts combine earlier Mac footage and new development recordings.
+
+Each film has chapters, a transcript, English captions, a poster and a stereo MP4 download. Keep the transcript and chapter links working when timings change. Older `#at-` links are mapped in `static/assets/site.js`. Current transcript links use `#line-`. Check the website, both console READMEs and each film’s captions and downloads against the same approved cut.
 
 Review both pages in the local preview before publishing. When the source field in the media metadata is a filename, it identifies a local master. The checksum covers that master. Keep the public upload date unset until the corresponding media is actually published. A console release and a website deployment require separate approval. Avoid refreshing a pending review cut from an earlier GitHub release.
 
