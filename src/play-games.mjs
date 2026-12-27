@@ -1,4 +1,5 @@
 import { site } from './catalog.mjs'
+import { release } from './movie.mjs'
 import { shelves, featuredGames, origin } from './game-gallery.mjs'
 import { layout, esc, icon, permalink, textLink, arrow } from './layout.mjs'
 
@@ -81,7 +82,7 @@ export function playGames(images) {
       <p>Try these featured games from the TeleOS team. Find more free games in the <a href="/game-gallery/">TeleOS Game Gallery</a>.</p>
       <div class="actions">${shelves.map(({id,icon:symbol,name}) =>
         `<a class="button secondary" href="#${id}">${icon(symbol,19)} ${name} ${icon('arrow-down',16)}</a>`).join('')}
-        <a class="text-link" href="/overview/release/">${icon('circle-play',20)} Watch the featured games · 0:46</a>
+        <a class="text-link" href="/overview/release/">${icon('circle-play',20)} Watch the featured games · ${release.duration}</a>
       </div>
     </div>
   </div>`

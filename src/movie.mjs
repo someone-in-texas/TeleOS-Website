@@ -21,7 +21,8 @@ function movie(id, url, kind, description) {
   const poster = asset(id==='overview'?'poster.jpg':'launch-poster.jpg')
   const captions = asset(id+'.en.vtt')
   const label = `TeleOS ${film.edition} ${kind}`
-  const name = `TeleOS for Mac ${kind} · ${film.title}`
+  const name = film.name ?? `TeleOS for Mac ${kind} · ${film.title}`
+  description = film.description ?? description
   const used = new Set()
   const chapters = film.chapters.map(({title,start},i)=>{
     const base = 'chapter-'+(slug(title) || (i+1))
@@ -48,7 +49,7 @@ function movie(id, url, kind, description) {
 
 const overview = movie('overview','/overview/','overview',
   'Watch TeleOS turn a Mac into a game console. Race with friends, find Sustain in Discover, play on a TV and make a first game with Codex.')
-const release = movie('launch','/overview/release/','release film',
+export const release = movie('launch','/overview/release/','release film',
   'Meet four free games in the TeleOS Game Gallery. Follow Sustain from Discover to the station piano in this short film about TeleOS 2.0 for Mac.')
 export const movies = [overview,release]
 

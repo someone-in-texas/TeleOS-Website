@@ -1,6 +1,6 @@
 ## Play for free {#play}
 
-Both editions are free. TeleOS for Mac comes with Comet Run and two controller profiles. The TeleOS Universal **source preview** for Windows and Linux starts with Signal Bench. [Comet Run and the Game Gallery](/install/#comet-run) are optional. Once installed, you can play either starter offline.
+TeleOS for Mac and the TeleOS Universal **development preview** for Windows and Linux are free. Both include Comet Run, two controller profiles and the Game Gallery catalog. [Play a race offline](/docs/getting-started/#race) after setup.
 
 [Install TeleOS](/install/) · [Mac source](https://github.com/someone-in-texas/TeleOS-for-Mac) · [Universal source](https://github.com/someone-in-texas/TeleOS-Universal)
 
@@ -27,6 +27,8 @@ All official TeleOS games are free. We encourage independent developers to [open
 ## Get involved {#contribute}
 
 Build a small game, share a controller profile or [open your own shop](/developers/shops/). You can give players one GitHub address for a whole collection.
+
+To help test or build the console itself, start with the [contributor guide](/agents/#console). You can try a separate test game for controller input and resume without touching your usual games.
 
 For an ordinary bug in [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/issues) or [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal/issues), include the TeleOS version and build, operating system, exact steps, what you expected and what happened. Remove personal details. On Universal, you can [check your computer privately](/docs/compatibility/#check) first. Keep sensitive reports and save files out of public issues.
 

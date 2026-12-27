@@ -31,7 +31,7 @@ export const searchButton = `<button type="button" class="search-button" data-se
 function repositories() {
   const links = [
     ['laptop', 'TeleOS for Mac', 'Native app for macOS', repo],
-    ['monitor', 'TeleOS Universal', 'Windows and Linux · Source preview', universal],
+    ['monitor', 'TeleOS Universal', 'Windows and Linux · Development preview', universal],
     ['layers', 'TeleOS Platform', 'Shared specifications and tests', platform],
     ['library-big', 'Game Gallery', 'Official game catalog', gallery],
     ['globe', 'TeleOS Website', 'Source for teleos.games', websiteRepo],
@@ -52,7 +52,7 @@ function repositories() {
 
 function header(url) {
   const links = [
-    ['/preview/', 'Preview'], ['/tv/', 'Play on TV'], ['/make-games/', 'Make Games'], ['/play-games/', 'Play Games'],
+    ['/preview/', 'Tour'], ['/tv/', 'Play on TV'], ['/make-games/', 'Make Games'], ['/play-games/', 'Play Games'],
     ['/docs/', 'Docs'], ['/developers/', 'Developers'], ['/agents/', 'For Agents'],
   ]
   return `<a class="skip" href="#main">Skip to content</a>
@@ -97,7 +97,7 @@ function footer() {
           <a href="/open-source/#contribute" data-mac-href="${repo}/issues" data-pc-href="${universal}/issues">Report an issue ${external}</a>
         </div>
       </div>
-      <div class="footer-base"><span data-mac="TeleOS for Mac · v${version}" data-pc="TeleOS Universal · {system} source preview">TeleOS for Mac · TeleOS Universal</span>
+      <div class="footer-base"><span data-mac="TeleOS for Mac · v${version}" data-pc="TeleOS Universal · {system} development preview">TeleOS for Mac · TeleOS Universal</span>
         <a href="/open-source/#license" data-mac-href="${repo}/blob/main/LICENSE" data-pc-href="${universal}/blob/main/LICENSE">MIT license ${external}</a>
         <a href="/NOTICE.txt">Media &amp; credits</a>
         <a href="#top">Back to top ${icon('arrow-up', 15)}</a>

@@ -150,7 +150,7 @@ publish(gamePage,gameDoc.toString())
 write('assets/search.json',JSON.stringify(index))
 write('llms.txt', `# TeleOS
 
-> Free, open-source game console. Choose TeleOS for Mac on macOS or the TeleOS Universal source preview on Windows and Linux. Use the selected checkout for version-specific instructions.
+> Free, open-source game console. Choose TeleOS for Mac on macOS or the TeleOS Universal development preview on Windows and Linux. Use the selected checkout for version-specific instructions.
 
 ## Start here
 
@@ -161,7 +161,7 @@ write('llms.txt', `# TeleOS
 - [Overview and common questions](${site}/index.md)
 - [Featured games](${site}/play-games/index.md) · [TeleOS Game Gallery](${site}/game-gallery/index.md)
 - [Overview transcript](${site}/overview/index.md)
-- [TeleOS 2.0 release film transcript](${site}/overview/release/index.md)
+- [Follow the compass transcript](${site}/overview/release/index.md)
 - [Complete guides in one text file](${site}/llms-full.txt)
 - [Universal game authoring](${universal}/blob/main/docs/authoring.md)
 - [Universal Saves for players](${site}/docs/saves/index.md) · [Game developer guide](${site}/developers/saves/index.md)

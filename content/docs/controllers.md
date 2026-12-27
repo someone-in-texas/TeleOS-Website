@@ -1,6 +1,6 @@
 ## Pair a controller {#pair}
 
-**On Windows and Linux**, start with the keyboard and mouse. The Universal source preview needs [controller support](#support) before a physical gamepad can control TeleOS. You can still use the keyboard to open Settings.
+**On Windows and Linux**, start with the keyboard and mouse. The Universal development preview needs [controller support](#support) before a physical gamepad can control TeleOS. You can still use the keyboard to open Settings.
 
 Use a mouse or keyboard in **windowed mode**. Press **C** on Home to open Controllers. Use this panel for player order, connections and button tests. Open **Settings → Controllers** for lights, Bluetooth and profiles. For a paired pad, press and release a button to wake it.
 

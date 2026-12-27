@@ -2,7 +2,7 @@
 
 Open **Settings → Updates**. Choose **Review updates** if shown, then **Check Now**. The badge on Home means there’s an available version. You can keep playing installed games offline. A failed check leaves them in place.
 
-**On Windows and Linux**, the Universal source preview checks eligible games and profiles with the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#update-checks). Your own checkouts stay under **Managed Locally**. Update [the console itself](#manual) separately.
+**On Windows and Linux**, the Universal development preview checks eligible games and profiles with the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#update-checks). Your own checkouts stay under **Managed Locally**. Update [the console itself](#manual) separately.
 
 ![An example game with an update available in TeleOS Settings](/assets/screens/updates.webp)
 

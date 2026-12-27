@@ -26,7 +26,7 @@ The static homepage covers Mac, Windows PC and Linux. It keeps one title, canoni
 | Copy the installation prompt or install by hand | [Install TeleOS](https://teleos.games/install/#codex) |
 | Check a specific computer | [Mac](https://teleos.games/install/mac/) · [Windows PC](https://teleos.games/install/windows/) · [Linux](https://teleos.games/install/linux/) |
 | Open Terminal for the first time and install Codex | [Optional beginner guide](https://teleos.games/docs/terminal/#install-codex) |
-| Watch the films with captions and transcripts | [Overview](https://teleos.games/overview/) · [2.0 release film](https://teleos.games/overview/release/) |
+| Watch the films with captions and transcripts | [Overview](https://teleos.games/overview/) · [Follow the compass](https://teleos.games/overview/release/) |
 | Choose a game | [Play Games](https://teleos.games/play-games/) and [Discover](https://teleos.games/docs/shops/) |
 | Explore the console and seven Comet Run worlds | [Interactive tour](https://teleos.games/preview/) |
 | Connect the TV and gather four players | [Play on TV](https://teleos.games/tv/#multiplayer) |
@@ -57,7 +57,7 @@ Source HTML contains the page text, useful questions, descriptive titles, canoni
 
 ## Edit pages
 
-Before changing availability, check the [compatibility guide](content/docs/compatibility.md) against the selected builds. Keep `guideVersion` separate from the published Mac `version` and `macBuild` in `src/catalog.mjs`. The same Codex prompt routes by the intended desktop. Universal is labeled as a source preview. Keep the preview status link until there is a verified release for the selected platform. Verify the release history and update the agent guide and matching Markdown with each change.
+Before changing availability, check the [compatibility guide](content/docs/compatibility.md) against the selected builds. Keep `guideVersion` separate from the published Mac `version` and `macBuild` in `src/catalog.mjs`. The same Codex prompt routes by the intended desktop. Universal is labeled as a development preview. Keep the preview status link until there is a verified release for the selected platform. Verify the release history and update the agent guide and matching Markdown with each change.
 
 - `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 3.0. The screenshot tour and published Mac reference remain at 2.1.0, build 20. Keep this update local until both [Universal](https://github.com/someone-in-texas/TeleOS-Universal) and [Platform](https://github.com/someone-in-texas/TeleOS-Platform) are public and the console and cartridge versions have been checked. Verify all three repositories and review the published Mac version separately before deploying. Check the project’s README, specs and agent guides when updating these details.
 - `content/` contains the source Markdown. Register a guide in the catalog and create `content/<id>.md`. Give every level-two and level-three heading an explicit fragment, such as `## Connect a controller {#pair}`. Keep published IDs stable when rewording headings. Link with paths such as `/docs/controllers/#pair`.
@@ -83,7 +83,7 @@ The full overview, **Pass the controller**, runs 2:52. Its Discover chapter foll
 
 Review both pages in the local preview before publishing. When the source field in the media metadata is a filename, it identifies a local master. The checksum covers that master. Keep the public upload date unset until the corresponding media is actually published. A console release and a website deployment require separate approval. Avoid refreshing a pending review cut from an earlier GitHub release.
 
-The release film uses `launch.mp4`, `launch.json`, `launch.en.vtt`, `launch-poster.jpg` and `launch-transcript.md`. Replace those together from the approved production bundle. The update command below only refreshes the featured overview.
+The release film uses `launch.mp4`, `launch.json`, `launch.en.vtt`, `launch-poster.jpg` and `launch-transcript.md`. Replace those together from the approved production bundle. Set the film’s `name` and `description` in its metadata when the featured editions or content change. The play link uses the duration in the same file. Check captions, transcript timestamps and bookmarked chapters in both cuts. The update command below only refreshes the featured overview.
 
 The homepage creates a player only after **Watch overview** is activated. The standalone page at `/overview/` also works without JavaScript. Its chapters link by name, so links keep working when the times shift. A build uses the files in `media/` and requires no video tools or GitHub connection.
 

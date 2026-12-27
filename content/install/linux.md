@@ -1,6 +1,6 @@
 ## Start in a graphical session {#codex}
 
-Open Codex from the Linux desktop where you’ll play. The same prompt works on all three platforms. It chooses the **TeleOS Universal source preview** on Linux.
+Open Codex from the Linux desktop where you’ll play. The same prompt works on all three platforms. It chooses the **TeleOS Universal development preview** on Linux.
 
 ```prompt
 {{installPrompt}}
@@ -43,7 +43,7 @@ Look for a successful exit and the `TELEOS_CONSOLE` report. If a window or graph
 
 ## Launch and resume a game {#play}
 
-Run `npm run console` from the project folder. Look for the covers on Home, open **Signal Bench** and press **Enter** twice. When you see **Pulse 2**, press **Ctrl+Enter**. Select the suspended game and press **Enter** to return, then press **Enter** again for **Pulse 3**.
+Run `npm run console` from the project folder. Open **Comet Run → Quick Race** on Home. Choose **Sunset Canyon → 60 seconds → Fly now**. Press **Ctrl+Enter** to return Home. Select the suspended game and press **Enter** to resume.
 
 If your screen reader announces only the window, quit TeleOS and try the [screen reader option](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md#play-together).
 
@@ -53,4 +53,4 @@ npm run console -- --screen-reader
 
 Try [Compatibility Check](/docs/compatibility/#check) to test your display, sound or controller. Use **Power Off TeleOS** to quit. Keep your project folder, including its private `.local` directory, for your next session.
 
-[Add Comet Run](/install/#comet-run) · [Set up Windows](/install/windows/) · [Set up Mac](/install/mac/)
+[Fly Comet Run](/docs/comet-run/) · [Set up Windows](/install/windows/) · [Set up Mac](/install/mac/)

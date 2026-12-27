@@ -33,7 +33,11 @@ For example, Ivy can start in Comet Run File 02 on a Mac, play in File 05 on a P
 
 Choose **Back Up All Saves**. Check the included games, personal data and exclusions. This covers eligible active files. Close busy games and retry anything skipped. Export older versions and [Gallery screenshots](/docs/gallery/#transfer) separately.
 
-Copy the entire `.teleos-backup` folder. Keep its numbered files and `index.json` together. In **Import Saves**, open the index and review each game. If interrupted, open the same set again. TeleOS recognizes completed imports. Keep a verified backup somewhere separate from the originals.
+Copy the entire `.teleos-backup` folder. Keep its numbered files and `index.json` together. In **Import Saves**, open the index and review each game separately.
+
+If a game says **Launch once to check old files**, open it on the receiving computer so TeleOS can check for existing progress. Close the game, then reopen the index. You can leave other games for later.
+
+If interrupted, open the same set again. TeleOS recognizes completed imports. Keep a verified backup somewhere separate from the originals.
 
 ## Check storage and recover a file {#history}
 

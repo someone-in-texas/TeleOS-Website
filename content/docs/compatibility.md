@@ -5,8 +5,8 @@ On Mac, choose **TeleOS → About TeleOS** from the menu bar. In Universal, open
 | Computer | Edition | First game |
 | --- | --- | --- |
 | [Mac](/install/mac/) | TeleOS for Mac | Comet Run |
-| [Windows PC](/install/windows/) | TeleOS Universal source preview | Signal Bench |
-| [Linux desktop](/install/linux/) | TeleOS Universal source preview | Signal Bench |
+| [Windows PC](/install/windows/) | TeleOS Universal development preview | Comet Run |
+| [Linux desktop](/install/linux/) | TeleOS Universal development preview | Comet Run |
 
 These guides describe TeleOS {{guideVersion}}. The [published Mac reference](/open-source/#releases) is {{macVersion}}, build {{macBuild}}. If you’re on 2.1, your Settings menu looks different and you won’t see **Save Data**. Keep your existing library and follow the instructions for your installed version.
 
@@ -14,13 +14,13 @@ Both editions use the same cartridge folders. A game can still require a newer v
 
 ## Before trying Universal {#universal}
 
-TeleOS Universal is a **source preview** for x64 and ARM64. You run it from a project folder. Use a native desktop session, keep your current installation intact and [try a temporary library first](/install/#universal).
+TeleOS Universal is a **development preview** for x64 and ARM64. You run it from a project folder. Use a native desktop session, keep your current installation intact and [try a temporary library first](/install/#universal).
 
-- **Windows** · The x64 and ARM64 builds have run in virtual machines. Full controller and power tests are still open. Start with a keyboard and mouse.
+- **Windows** · Comet Run, storage and shutdown passed tests with virtual controllers on Windows Server 2025 x64 and Windows 11 ARM64. Windows 11 x64 and physical controllers still need testing. Start with a keyboard and mouse.
 - **Linux** · The desktop checks ran on Ubuntu 22.04 under X11. The virtual displays couldn’t verify WebGL effects. Ubuntu 24.04 can block the sandbox at launch. If that happens, stop and leave the protections enabled.
 - **On your computer** · A test in a virtual machine can’t tell you how your TV, speakers or controller will behave. Check those separately. A physical gamepad needs [additional controller support](/docs/controllers/#support) in Universal.
 
-Signal Bench, the Home artwork and the menu music are included. [Comet Run and the Game Gallery](/install/#comet-run) are an optional download. Keep the same folder for future launches.
+[Comet Run and the Game Gallery catalog](/install/#comet-run) come with Universal. Keep the same project folder for future launches. To try the preview and share feedback, start with the check below.
 
 ## Try the five-minute check {#check}
 

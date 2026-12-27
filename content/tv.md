@@ -4,7 +4,7 @@
 
 [Install TeleOS](/install/) and open it in a window. Add your games, pair controllers and check the seat order while you still have the mouse and keyboard nearby. Try a short round of Comet Run to test the setup together.
 
-On Windows and Linux, check [controller support](/docs/controllers/#support) and [add Comet Run and the Game Gallery](/install/#comet-run) before game night. Test the actual TV, sound and controllers you’ll be using.
+On Windows and Linux, check [controller support](/docs/controllers/#support) before game night. [Comet Run is included](/install/#comet-run). Test the actual TV, sound and controllers you’ll be using.
 
 ## Connect your display {#display}
 

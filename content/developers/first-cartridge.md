@@ -2,6 +2,8 @@
 
 Prefer to start with a working game? [Play Orbit Tap](/make-games/#play) or [download the two-file starter](/downloads/orbit-tap.zip). To build one from scratch, follow the small example below. You’ll make a counter that responds to a click or key press.
 
+This counter starts fresh each session. If a best score or unlock should survive quitting, follow [Universal Saves](/developers/saves/) as you add it.
+
 ## Create a folder {#folder}
 
 Make a new folder such as `MyCartridges/MoonCounter/`. If that name already exists, pick a different one. Keep the game, build steps, assets, tests and Git history together in that folder.

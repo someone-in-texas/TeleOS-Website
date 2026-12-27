@@ -2,7 +2,7 @@
 
 On a Mac, open **TeleOS** in your home folder’s Applications directory. Comet Run is included.
 
-On Windows or Linux, follow [Universal setup](/install/#universal). Run `npm run console` to try **Signal Bench**. For the race below, [add Comet Run](/install/#comet-run) and launch with `npm run console -- --bundle official`. Both selections use the same Home artwork and music.
+On Windows or Linux, follow [Universal setup](/install/#universal) and run `npm run console` from the same folder. Look for **Comet Run** on Home.
 
 Home shows game covers above the console tools. Use the arrow keys or move the pointer over a cover. Press **Return** to choose it. On a controller, navigate with the stick or D-pad and press **A**.
 

@@ -150,7 +150,7 @@ test('pages have unique titles, canonical routes and share metadata', () => {
   assert.equal(pages.get('/404.html').querySelector('meta[name=robots]').getAttribute('content'),'noindex')
 })
 
-test('guides distinguish the Mac reference, the guide series and the Universal source preview', () => {
+test('guides distinguish the Mac reference, the guide series and the Universal development preview', () => {
   const article = pages.get('/docs/compatibility/').querySelector('.prose').textContent
   assert.ok(article.includes('TeleOS '+guideVersion))
   assert.ok(article.includes(version+', build '+macBuild))
@@ -159,14 +159,34 @@ test('guides distinguish the Mac reference, the guide series and the Universal s
   assert.match(article,/Ubuntu 24\.04/)
   assert.match(read('/docs/compatibility/index.md'),/x64 and ARM64/)
   for (const path of ['/agents.md','/llms.txt','/install/index.md','/install/linux/index.md','/install/windows/index.md']) {
-    assert.match(read(path),/source preview/i,path)
+    assert.match(read(path),/development preview/i,path)
   }
   for (const {markdown} of guides) assert.doesNotMatch(read(markdown),/\{\{(?:macBuild|macVersion|guideVersion|installPrompt|gamePrompt)\}\}/)
   const releases = read('/open-source/index.md')
   for (const tag of ['2.0.0', version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
   assert.ok(!read('/index.html').includes(universal+'/releases'))
   const install = read('/install/index.md')
-  assert.match(install,/npm run console:smoke -- --bundle official/)
+  assert.match(install,/npm run console:smoke/)
+  assert.match(install,/Comet Run is included/)
+  assert.doesNotMatch(install,/--bundle|tools\/official|Signal Bench/i)
+  for (const {markdown} of guides) {
+    assert.doesNotMatch(read(markdown),/source preview|optional (?:Comet Run|game bundle)|Pulse [23]/i,markdown)
+  }
+  for (const os of ['windows','linux']) {
+    const doc = read('/install/'+os+'/index.md')
+    assert.match(doc,/Comet Run → Quick Race/)
+    assert.match(doc,/Ctrl\+Enter/)
+  }
+  for (const doc of ['/agents.md','/make-games/index.md']) {
+    assert.match(read(doc),/Use Universal Saves for progress\./)
+  }
+  assert.match(read('/agents.md'),/Updating a game\?[^\n]*adopting Universal Saves/)
+  assert.match(read('/agents.md'),/For Universal, use a separate workspace outside the console/)
+  assert.match(read('/agents.md'),/Never silently replace or delete an older save\./)
+  assert.match(read('/agents.md'),/Signal Bench[^\n]*disposable copy/)
+  assert.match(read('/cartridge-spec/index.md'),/Universal Saves[^\n]*by default for persistent progress/)
+  const header = pages.get('/').querySelector('header a[href="/preview/"]')
+  assert.equal(header.textContent.trim(),'Tour')
   assert.doesNotMatch(install,/--theme|optional theme/i)
 })
 
@@ -187,6 +207,9 @@ test('the guides protect a live session and distinguish save warnings from a che
     assert.ok(read('/docs/'+path+'/index.md').includes('/docs/troubleshooting/#pilot'))
   }
   assert.ok(article('troubleshooting').querySelector('#pilot'))
+  for (const text of [article('saves').textContent, read('/docs/saves/index.md')]) {
+    assert.match(text,/Launch once to check old files.*receiving computer.*Close the game, then reopen the index/)
+  }
 })
 
 test('the console guides explain both desktop input paths and the limits of Universal', () => {
@@ -525,6 +548,12 @@ for (const [id,route] of [['overview','/overview/'],['launch','/overview/release
   const video = doc.querySelector('video')
   assert.equal(data['@type'],'VideoObject')
   assert.equal(data.duration,'PT'+media.duration+'S')
+  if (media.name) assert.equal(data.name,media.name)
+  if (media.description) assert.equal(data.description,media.description)
+  if (id==='launch') {
+    const link = pages.get('/play-games/').querySelector('.play-hero a[href="/overview/release/"]')
+    assert.ok(link.textContent.trim().endsWith(Math.floor(media.duration/60)+':'+String(Math.floor(media.duration%60)).padStart(2,'0')))
+  }
   assert.equal(data.contentUrl,site+video.getAttribute('src'))
   assert.equal(data.thumbnailUrl,site+video.getAttribute('poster'))
   assert.equal(pages.get('/').querySelector('video'),null)
@@ -557,11 +586,22 @@ for (const [id,route] of [['overview','/overview/'],['launch','/overview/release
   assert.equal((await fetch(src,{headers:{Range:'bytes='+size+'-'}})).status,416)
 })
 
-test('the controller installation keeps both runtimes and removes the desktop approval instruction', () => {
-  for (const [id,route,duration] of [['overview','/overview/',172],['launch','/overview/release/',46]]) {
+test('the films preserve the short overview and the controller installation sequence', () => {
+  for (const [id,route] of [['overview','/overview/'],['launch','/overview/release/']]) {
     const film = JSON.parse(readFileSync('media/'+id+'.json','utf8'))
     const transcript = read(route+'index.md')
-    assert.equal(film.duration,duration)
+    const revised = film.edition.startsWith('3.')
+    assert.equal(film.duration,id==='overview' ? 172 : revised ? 81 : 46)
+    if (revised) {
+      assert.match(transcript,/Universal preview/)
+      assert.doesNotMatch(transcript,/source preview/i)
+      if (id==='launch') {
+        for (const title of ['Universal Saves','Import Saves','Export the Gallery']) assert.ok(film.chapters.some(c=>c.title===title))
+      } else {
+        assert.match(transcript,/Windows and Linux/)
+        assert.ok(film.chapters.some(c=>c.title==='Meet TeleOS Universal' && c.start<15))
+      }
+    }
     assert.match(transcript,/Install Game/)
     assert.match(transcript,/controller/)
     assert.doesNotMatch(transcript,/confirms trust|review the source|checks the source|clicks Install Game/i)

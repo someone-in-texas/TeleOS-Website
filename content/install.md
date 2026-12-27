@@ -8,7 +8,7 @@ Open Codex **on the computer where you want to play**. Start a local chat and pa
 
 1. **Check this computer.** On macOS, choose [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac). On a Windows PC or Linux desktop, choose [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal). If you already have a copy, keep the project and library together and follow its update instructions.
 2. **Review the source.** Check the project address, revision, tools and destination with Codex. A source build runs with your account’s permissions.
-3. **Verify the console.** On Mac, look for Comet Run on Home. Universal starts with Signal Bench and offers Comet Run as an optional download.
+3. **Verify the console.** On all three systems, look for Comet Run on Home. Start a short race to check your controls.
 
 Check your setup for [Mac](/install/mac/), [Windows PC](/install/windows/) or [Linux](/install/linux/).
 
@@ -21,7 +21,7 @@ New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read
 > The same Codex prompt installs TeleOS on Mac, Windows and Linux.\
 > [↑ Back to the install prompt](#codex)
 
-**TeleOS Universal** is a **source preview** for Windows and Linux desktops on x64 and ARM64. You’ll run it from a project folder. Check [what’s been tested](/docs/compatibility/#universal) and the [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) first. On Windows, use the native Windows desktop even if you usually work in WSL.
+**TeleOS Universal** is a **development preview** for Windows and Linux desktops on x64 and ARM64. You’ll run it from a project folder. Check [what’s been tested](/docs/compatibility/#universal) and the [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) first. On Windows, use the native Windows desktop even if you usually work in WSL.
 
 For help matching your processor to the right tools, see [Windows PowerShell setup](/install/windows/#processor) or [Linux desktop setup](/install/linux/#processor).
 
@@ -43,24 +43,15 @@ npm ci --ignore-scripts
 npm run console:smoke
 ```
 
-After a successful check, run `npm run console` from that folder. The Home artwork and music are included. Try **Signal Bench** and press Enter twice. Look for **Pulse 2**. Press **Ctrl+Enter** to suspend, then select the cover and press Enter to resume.
+After a successful check, run `npm run console` from that folder. Choose **Comet Run → Quick Race** on Home. Press **Ctrl+Enter** to suspend, then choose the cover and press **Enter** to resume.
 
 Try the [five-minute Compatibility Check](/docs/compatibility/#check) before connecting a TV or [setting up controllers](/docs/controllers/#support). If the console won’t launch, keep the sandbox enabled and [check your setup](/docs/troubleshooting/#universal).
 
-### Add Comet Run on Windows or Linux {#comet-run}
+### What comes with Universal? {#comet-run}
 
-The [optional game bundle](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/resources.md#try-comet-run-and-the-home-theme) includes Comet Run, two controller profiles and the Game Gallery catalog. The other games are separate downloads. Quit TeleOS first and keep your original project folder.
+**Comet Run is included.** You can [start a race](/docs/getting-started/#race) offline after setup. You’ll also see the Home artwork, hear the menu music and find the [Game Gallery](/docs/shops/) in Discover. Other games are separate downloads.
 
-1. Review the list offline. On Windows run `py -3 -I tools/official.py --list`. On Linux run `python3 -I tools/official.py --list`.
-2. If you want those files, repeat the command with `--download` in place of `--list`. Expect about 18 MiB. Use `--check` to verify the files offline. If an existing folder differs, preserve it and stop.
-3. Test the bundle in a temporary library, then use the second command each time you want to play Comet Run.
-
-```sh
-npm run console:smoke -- --bundle official
-npm run console -- --bundle official
-```
-
-Use `npm run console` to return to the starter. These commands don’t install a controller service. [Start a race with the keyboard](/docs/getting-started/#race).
+You can play with the keyboard and mouse right away. The two bundled controller profiles describe button layouts. To use a physical gamepad, follow the [controller setup](/docs/controllers/#support). For downloads from GitHub, see [adding games](/docs/games/#local).
 
 ## Mac requirements {#requirements}
 

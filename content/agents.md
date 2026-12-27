@@ -3,7 +3,7 @@
 For **teleos.games** or **www.teleos.games**, identify the computer where the player wants to play. Check for an existing installation before cloning. Work locally on the target desktop.
 
 - **macOS** uses [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) and its [installation guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-install-instructions.md).
-- **Windows or Linux** uses the [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) source preview and its [installation guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md).
+- **Windows or Linux** uses the [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) development preview and its [installation guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md).
 
 Verify the target OS, CPU and intended edition. A remote shell or WSL can report a different system from the player's desktop. On Mac, choose Universal only for explicit testing. Playing or making games needs one edition. Leave [Platform](/open-source/#platform), the website, Gallery source and other editions out of the installation.
 
@@ -17,10 +17,11 @@ Read the selected checkout’s `AGENTS.md` and any instructions in the game, pro
 | Install on a Windows PC or Linux | [Universal setup](/install/#universal) and [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) |
 | Save game progress | [Universal Saves for developers](/developers/saves/index.md) and the [player guide](/docs/saves/index.md) |
 | Play on a TV | [Display and controller setup](/tv/index.md) |
-| Make a game | [Game walkthrough](/make-games/index.md) and [Mac instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-game-instructions.md) or [Universal authoring](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/authoring.md) |
+| Make or update a game | [Game walkthrough](/make-games/index.md) and [Mac instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-game-instructions.md) or [Universal authoring](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/authoring.md) |
 | Wrap a web game | [Cartridge format](/cartridge-spec/index.md) and [authoritative spec](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/CARTRIDGE-SPEC.md) |
 | Add controller support | [Game input](/developers/input/index.md) and [controller profiles](/developers/controllers/index.md) |
 | Browse shops in Discover | [Play Games](/play-games/index.md) and [Shops player guide](/docs/shops/index.md) |
+| Contribute to a console or Platform | [Contributor instructions](#console) |
 | Create or validate a shop | [Shop guide](/developers/shops/index.md) and [shop specification](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/SHOP-SPEC.md) |
 | Update or recover | [Update guide](/docs/updates/index.md) and [source and recovery notes](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md) |
 
@@ -36,7 +37,7 @@ For a first installation, the user can start a local Codex session on their comp
 
 Use native tools, a graphical desktop and the matching x64 or ARM64 architecture. Check Node.js with npm, Python and Git against the selected project’s requirements. Review the source, revision and lockfile. On a trusted fresh checkout, follow [the setup steps](/install/#universal). Reuse matching dependencies when appropriate. If the isolated console check fails, stop before opening the player’s profile. Keep the sandbox enabled, including on Ubuntu 24.04.
 
-Launch Signal Bench and verify Home and resume. Home artwork and menu audio are included. Confirm optional downloads with the player before preparing [Comet Run and the Gallery](/install/#comet-run). The basic launcher uses the keyboard and mouse. Ask before adding physical controller support or changing anything on the system. Leave a record of the launch command for the chosen setup.
+Check for Comet Run on Home. Verify suspend and resume with a Quick Race in an isolated library. The Game Gallery catalog, Home artwork and menu music come with the console. Leave the player’s saves alone. Start with keyboard and mouse, ask before adding controller support or other tools and record the launch command.
 
 Offer the [local Compatibility Check](/docs/compatibility/#check) if the player wants to test the desktop. Let them decide whether to keep the report. Never submit it on their behalf without explicit permission.
 
@@ -57,7 +58,9 @@ Start with the player’s idea. Ask about the first action, how many players wil
 
 **Use [Universal Saves](/developers/saves/) by default for durable progress.** Choose independent files or one shared book, keep device preferences local and preserve existing data on upgrades. Test with synthetic profiles. Review the contents of personal data exports with the player.
 
-1. For a new game, select a fresh folder in the chosen edition’s game library and a unique stable ID. For an edit, identify the exact existing game and preserve its changes.
+**Updating a game?** Check its ID, existing API, file schema and local storage first. Keep old files readable. For games with local progress, propose [adopting Universal Saves](/developers/saves/#versions) as a separate change if it goes beyond the request. Test a copy, cancellation and recovery before offering a migration. Never silently replace or delete an older save.
+
+1. For a new game, choose a unique, stable ID and a [new project folder](/developers/first-cartridge/#folder) under `MyCartridges/`. Use the linked checkout on Mac. For Universal, use a separate workspace outside the console and installed library. For an edit, identify the exact project and preserve the author’s changes.
 2. Verify the resolved folder and Git root. Keep the game’s own history, assets, dependencies and test output inside its project. Leave console code, bundled examples, unrelated games and personal data intact. Game development does not need contributor mode.
 3. Provide a UTF-8 `cartridge.xml` and a browser-ready HTML entry. Keep local files relative. The default network policy is offline. The console runs no cartridge build commands.
 4. Test keyboard and pointer controls, then gamepads when available. Check a small window, TV layout, Home, resume and save recovery. Close the old game and refresh the library to test a rebuild.
@@ -76,6 +79,16 @@ Ask separately before publishing. Players can add a published shop through **Dis
 - In a Universal source checkout, keep `.local/console-v1/` private. Follow its [storage notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#data-and-limits) before moving or updating anything.
 - Preserve the player’s shop subscriptions, trust choices, individual approvals and wishlist. Leave changes to shop permissions and native update approvals to the player.
 - Review origin and working tree before an update. Avoid resets, overwrites and deleting local changes. Never put credentials in prompts, logs or repository URLs.
+
+## Contribute to a console or Platform {#console}
+
+When someone wants to help develop TeleOS itself, follow the [console contribution guide](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/docs/agent-console-development.md). Use a separate source checkout and a disposable library. Check the project’s own instructions before changing anything.
+
+- For **Mac**, read the [Mac working agreement](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and confirm contributor access in that copy.
+- For **Windows or Linux**, offer [Compatibility Check](/docs/compatibility/#check) first. For code changes, use the [Universal contributor guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-console-development.md).
+- For **Platform**, use the [shared contracts](https://github.com/someone-in-texas/TeleOS-Platform). Work only in the requested project.
+
+If they want to test controls or Home and resume, offer to set up **Signal Bench** in a disposable copy. Explain any extra tools first and wait for agreement. Leave the player’s installation, library and contributor settings intact. Skip this setup when installing TeleOS to play or creating a game.
 
 ## Find more Markdown {#markdown}
 

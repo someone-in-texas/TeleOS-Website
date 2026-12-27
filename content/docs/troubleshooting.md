@@ -18,7 +18,7 @@ If Home opens but a feature fails, try [Compatibility Check](/docs/compatibility
 
 Check that `cartridge.xml` uses that exact lowercase name. Look for a unique ID and an existing built HTML entry inside the runtime root. A source-only project may need a separate build by its author. Close the old game and choose **All Games → Refresh Library**.
 
-On Mac, if the checkout moved, follow the [Mac update steps](/docs/updates/) to restore the app’s library link. On Universal, check the launch folder. If you see Signal Bench instead of Comet Run, try the [official bundle command](/install/#comet-run) from the same folder. [Check the cartridge format](/cartridge-spec/#files).
+On Mac, if the checkout moved, follow the [Mac update steps](/docs/updates/) to restore the app’s library link. On Universal, check the launch folder. If the usual Comet Run cover is missing, check the version and restart from that folder with `npm run console` and no extra game options. Keep the existing library intact. [Check the cartridge format](/cartridge-spec/#files).
 
 ## Changes are invisible {#stale}
 

@@ -80,6 +80,12 @@ Use schema **1**. The manifest limit is **8 MiB** including embedded art. Use ea
 
 The ID connects saved data, history and recency. Keep it fixed through renames, moves and updates. Each library can have only one game with that ID.
 
+## Save progress across editions {#saves}
+
+**Use [Universal Saves](/developers/saves/) by default for persistent progress.** A round that starts fresh every time can omit it. For a campaign, high score or unlock, declare [`portableSaves` and a local validator](/developers/saves/#manifest), then read and write through [API 1](/developers/saves/#code). Keep device preferences on the computer.
+
+When updating a game, preserve the cartridge ID and every supported save version. [Plan an upgrade](/developers/saves/#versions) that leaves the original data recoverable. Test a [round trip](/developers/saves/#test) with disposable files, including an older file and a cancelled import.
+
 ## Runtime and paths {#runtime}
 
 | Runtime attribute | Default | Accepted values |

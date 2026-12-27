@@ -61,7 +61,7 @@ function hero() {
 
 const tour = [
   'Choose a cover to play. Return Home to pause and pick up where you left off.',
-  'Chase 42 stars in Comet Run or race a friend. The Mac edition includes it, and you can add it on Windows and Linux.',
+  'Comet Run comes with the console. Chase 42 stars or race a friend.',
   'Connect up to four players, test buttons and swap seats between rounds.',
   'Save a screenshot and try a filter on a copy.',
   'Browse your time by game, day or month. Your history stays on your computer.',
@@ -75,7 +75,7 @@ const macTour = [
 ]
 const pcTour = [
   'Choose a cover to play. Press Ctrl+Enter to suspend and Enter to resume.',
-  'Add the optional Comet Run game. Chase 42 stars or race a friend.',
+  'Comet Run comes with Universal. Chase 42 stars or race a friend.',
   null,
   'Save a screenshot with Ctrl+Shift+S and try a filter on a copy.',
   'Browse your time by game, day or month. Your history stays on your {computer}.',
@@ -140,7 +140,7 @@ export function home() {
         <p class="eyebrow">Get started</p>
         <h2 id="start-title">Install with Codex.</h2>
         <p data-mac="Copy the prompt into Codex on your Mac. Review the source together, build TeleOS and open your first game." data-pc="Copy the prompt into Codex on your {computer}. Review the source together, start TeleOS Universal and open your first game.">Copy the same prompt into Codex on Mac, Windows or Linux. Review the source together and open your first game.</p>
-        <p class="muted" data-mac="Requires macOS 14 or later and Swift 6. Claude Code and other local coding agents work too." data-pc="Source preview for {system} desktops on x64 or ARM64. You’ll need Git, Node.js with npm and Python.">Use TeleOS for Mac on macOS or the TeleOS Universal source preview on Windows and Linux.</p>
+        <p class="muted" data-mac="Requires macOS 14 or later and Swift 6. Claude Code and other local coding agents work too." data-pc="Development preview for {system} desktops on x64 or ARM64. You’ll need Git, Node.js with npm and Python.">Use TeleOS for Mac on macOS or the TeleOS Universal development preview on Windows and Linux.</p>
         ${textLink('/install/','See every install method')}
       </div>
       <div class="prompt-card">

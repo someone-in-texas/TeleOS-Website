@@ -2,7 +2,7 @@
 
 Choose **Discover → TeleOS Game Gallery** on Home to [browse free games](/game-gallery/). Use **⌘B** on Mac or **Ctrl+B** on Windows and Linux to [open Discover](/docs/shops/). Installed games stay on the shelves. Choose **Play**, **Resume** or, when offered, **Update**.
 
-If Universal starts with Signal Bench, follow the [optional Game Gallery setup](/install/#comet-run) or add a local game below.
+Both editions include [Comet Run](/docs/comet-run/) and the Game Gallery catalog. Other games download separately. You can also [add a local game](#local).
 
 Press **A** on **Add Game** with a controller to go straight to Discover. With a keyboard or mouse, choose **Discover** to browse or **Add Manually…** to use a local folder or GitHub link.
 
@@ -18,7 +18,7 @@ Want a small example? [Download Orbit Tap](/downloads/orbit-tap.zip) or [play it
 
 ## Install from GitHub {#github}
 
-In the Universal source preview, direct GitHub downloads and remote shop installs require the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#add-from-github). You can still [add a local game](#local) without it.
+In the Universal development preview, direct GitHub downloads and remote shop installs require the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#add-from-github). You can still [add a local game](#local) without it.
 
 In a normal window, select **Add Game → Add Manually… → From GitHub…** and enter the repository’s HTTPS address in the form `https://github.com/OWNER/REPO`. Use the repository itself, without branch links, credentials or a ZIP suffix. It needs a root manifest and built game files.
 

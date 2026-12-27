@@ -71,7 +71,7 @@ export const setupGuides = [
   ['mac','Mac setup','Install TeleOS on Mac',
     'Check macOS and Swift, find an existing copy and start a Comet Run race in the Mac app.'],
   ['windows','Windows setup','Install TeleOS on a Windows PC',
-    'Check your Windows processor and PowerShell tools, try TeleOS Universal in a temporary library and play Signal Bench.'],
+    'Check your Windows processor and PowerShell tools, try TeleOS Universal in a temporary library and play Comet Run.'],
   ['linux','Linux setup','Install TeleOS on Linux',
     'Check your Linux desktop, CPU and Node.js installation. Try TeleOS Universal, verify graphics and resume a game.'],
 ].map(([setup,label,title,description]) => ({
@@ -99,7 +99,7 @@ export function screenshotHeight(name) {
 
 export const screens = [
   ['home', 'Home', 'home', 'gamepad-2', 'Pick up where you left off.', 'Try any control on Home to see what it does. Follow a link in the tip when you’re ready to explore.', 'TeleOS Home with Comet Run selected, six circular tools and a Mac charging at 68%.', 'docs/getting-started'],
-  ['comet-run', 'Comet Run', 'comet-run', 'rocket', 'Seven worlds to race through.', 'Comet Run comes with TeleOS for Mac and is optional on Universal. Take on 14 courses or race with up to four players. Pick a world below for a closer look.', 'The Comet Run title screen with Campaign, Endless, Daily Run and Quick Race.', 'docs/comet-run'],
+  ['comet-run', 'Comet Run', 'comet-run', 'rocket', 'Seven worlds to race through.', 'Comet Run comes with both editions of TeleOS. Take on 14 courses or race with up to four players. Pick a world below for a closer look.', 'The Comet Run title screen with Campaign, Endless, Daily Run and Quick Race.', 'docs/comet-run'],
   ['controllers', 'Controllers', 'controller-batteries', 'users', 'Pass Player 1 to a friend.', 'Test buttons and sticks, check battery levels and reorder up to four players. Your game stays suspended while you switch.', 'Four gamepads with player numbers, battery levels and connection status.', 'docs/controllers'],
   ['gallery', 'Gallery', 'gallery', 'images', 'Keep the good moments.', 'Press ⇧⌘S on Mac or Ctrl+Shift+S on Windows and Linux. Find your shot by game or date and try a filter on a copy.', 'TeleOS Gallery with captures of Comet Run and the console.', 'docs/gallery'],
   ['stats', 'Play Stats', 'play-stats', 'chart-no-axes-column', 'Look back at game night.', 'Explore your play time by day, month or game. This example calendar shows sample activity. Your history stays on your computer.', 'An example play calendar with time spent in Comet Run.', 'docs/saves'],

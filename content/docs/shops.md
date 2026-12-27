@@ -4,7 +4,7 @@ Choose the **Discover** compass on Home, press **⌘B** on Mac or use **Ctrl+B**
 
 With a controller, press **A** on **Add Game** to go straight to Discover. With a mouse or keyboard, **Add Game** offers **Discover** and [**Add Manually…**](/docs/games/#local).
 
-TeleOS for Mac includes the **[TeleOS Game Gallery](/game-gallery/)**. On Windows and Linux, [add it to Universal with Comet Run](/install/#comet-run). Look for the **Official** seal. All the games are free. The Gallery never asks you to pay, sign in or verify your age.
+Both editions include the **[TeleOS Game Gallery](/game-gallery/)** catalog. Look for the **Official** seal. All the games are free. The Gallery never asks you to pay, sign in or verify your age.
 
 **The included Gallery is trusted by default.** You can [install and update eligible games](#install) with a supported controller, even in full screen. To review each download yourself, [turn off trust](#controller).
 

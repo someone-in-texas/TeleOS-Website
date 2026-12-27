@@ -1,6 +1,6 @@
 ## Start flying {#start}
 
-Comet Run comes with TeleOS for Mac. If you see Signal Bench on Windows or Linux, follow the [optional Comet Run setup](/install/#comet-run) for Universal.
+Comet Run comes with both editions of TeleOS. Once you’ve [set up your console](/install/), you can play offline on Mac, Windows or Linux.
 
 Open Comet Run on Home. Choose **Quick Race → Sunset Canyon → 60 seconds → Fly now** for a short run without a pilot file. For a longer adventure, choose **Campaign → New pilot**.
 
