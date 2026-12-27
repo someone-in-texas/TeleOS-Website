@@ -38,8 +38,7 @@ test('every page fits mobile, tablet and desktop screens with working local imag
   expect([...failures]).toEqual([])
 })
 
-test('main templates and dialogs meet automated accessibility checks', async ({ page }) => {
-  test.setTimeout(150_000)
+function accessibilityAudit(page) {
   const issues = {}
   async function audit(label) {
     const {violations} = await new AxeBuilder({page})
@@ -51,17 +50,50 @@ test('main templates and dialogs meet automated accessibility checks', async ({ 
       }
     }
   }
-  for (const route of ['/', '/play-games/', '/game-gallery/', '/docs/shops/', '/docs/saves/', '/developers/saves/', '/install/mac/', '/install/windows/', '/install/linux/', '/?os=all', '/?os=windows', '/?os=linux', '/for-artists/', '/preview/shops/', '/overview/', '/overview/release/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
-    for (const width of [1366,375]) {
-      await page.setViewportSize({width,height:850})
-      await page.goto(route)
-      await page.evaluate(() => document.fonts.ready)
-      if (route==='/docs/terminal/') await page.locator('.terminal-example summary').click()
-      if (route==='/') await page.locator('#codex-setup summary').click()
-      if (route.endsWith('#play')) await expect(page.frameLocator('iframe').locator('#play')).toBeVisible()
-      await audit(route + ' ' + width)
+  return {audit, issues}
+}
+
+const templates = {
+  'desktop choices and setup': [
+    '/', '/?os=all', '/?os=windows', '/?os=linux', '/install/', '/install/mac/',
+    '/install/windows/', '/install/linux/', '/docs/terminal/', '/agents/',
+  ],
+  'guides and game projects': [
+    '/docs/', '/docs/controls/', '/docs/controllers/', '/docs/compatibility/', '/docs/saves/',
+    '/docs/gallery/', '/docs/shops/', '/developers/first-cartridge/', '/developers/saves/',
+    '/cartridge-spec/', '/for-artists/',
+  ],
+  'games and media': [
+    '/play-games/', '/game-gallery/', '/overview/', '/overview/release/', '/preview/',
+    '/preview/shops/', '/preview/comet-run/sunset-canyon/', '/tv/', '/docs/comet-run/',
+    '/make-games/#play', '/examples/orbit-tap/',
+  ],
+}
+
+for (const [label, pages] of Object.entries(templates)) {
+  test(label+' meet automated accessibility checks', async ({page}) => {
+    test.setTimeout(150_000)
+    const {audit,issues} = accessibilityAudit(page)
+    for (const route of pages) {
+      for (const width of [1366,375]) {
+        await test.step(route+' at '+width, async () => {
+          await page.setViewportSize({width,height:850})
+          await page.goto(route)
+          await page.evaluate(() => document.fonts.ready)
+          if (route==='/docs/terminal/') await page.locator('.terminal-example summary').click()
+          if (route==='/') await page.locator('#codex-setup summary').click()
+          if (route.endsWith('#play')) await expect(page.frameLocator('iframe').locator('#play')).toBeVisible()
+          await audit(route + ' ' + width)
+        })
+      }
     }
-  }
+    expect(issues).toEqual({})
+  })
+}
+
+test('menus and dialogs meet automated accessibility checks', async ({page}) => {
+  test.setTimeout(150_000)
+  const {audit,issues} = accessibilityAudit(page)
   await page.goto('/?os=all')
   for (const width of [1366,375]) {
     await page.setViewportSize({width,height:850})

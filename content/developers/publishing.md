@@ -7,7 +7,7 @@ Give your game a unique ID before its first release. Preserve that ID for every 
 <updated>2026-12-20</updated>
 ```
 
-These elements go inside `<cartridge>`. [See a complete example](/cartridge-spec/#example). Make a backup of important saves before testing a new format.
+These elements go inside `<cartridge>`. [See a complete example](/cartridge-spec/#example). [Back up saves](/docs/saves/#backup) before testing a new format. For a game with progress, ship the [Universal Saves declaration and validator](/developers/saves/#manifest) together. Test an older file and a round trip with disposable progress. Change the game’s save schema only when the stored data needs a new format.
 
 ## Add a developer log {#log}
 
@@ -35,7 +35,7 @@ Here is a small `updates.html` for a game with `index.html` beside it.
 </html>
 ```
 
-Select the cover on Home and press **L** to read it. Use **⌘R** to reload the log after edits. A link to the entry launches or resumes the game. The reader runs in its own temporary store with no game bridge or save access. Keep navigation local.
+Select the cover on Home and press **L** to read it. Use **⌘R** on Mac or **Ctrl+R** on Windows and Linux to reload the log after edits. A link to the entry launches or resumes the game. The reader runs in its own temporary store with no game bridge or save access. Keep navigation local.
 
 ![Comet Run release notes in the TeleOS developer log reader](/assets/screens/developer-log.webp)
 

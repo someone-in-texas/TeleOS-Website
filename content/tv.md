@@ -2,11 +2,13 @@
 
 ## Set up before you sit down {#setup}
 
-[Install TeleOS](/install/) and open it in a window. Add your games, pair controllers and check the seat order while you still have the mouse and keyboard nearby. Start with Comet Run if you want to test the setup together.
+[Install TeleOS](/install/) and open it in a window. Add your games, pair controllers and check the seat order while you still have the mouse and keyboard nearby. Try a short round of Comet Run to test the setup together.
+
+On Windows and Linux, check [controller support](/docs/controllers/#support) and [add Comet Run and the Game Gallery](/install/#comet-run) before game night. Test the actual TV, sound and controllers you’ll be using.
 
 ## Connect your display {#display}
 
-### Mirror with AirPlay {#airplay}
+### Mirror a Mac with AirPlay {#airplay}
 
 1. Connect your Mac and an AirPlay-compatible TV or Apple TV to the same Wi-Fi network.
 2. On the Mac, choose **Control Center → Screen Mirroring** and select the TV.
@@ -22,7 +24,7 @@ Connect your computer to a compatible TV input using a display cable or adapter.
 
 Use the display icon on Home, **⌃⌘F** on Mac or **F11** on Windows and Linux. You can turn on automatic full-screen startup in **Settings → Display**. **TV scaling** makes menus larger in games that declare a reference width. Games can also handle their own scaling.
 
-In full screen, you can play, save normally, capture photos, test gamepads and change their order. Use a mouse or keyboard to switch back to a window for pairing a new pad, adding a shop, importing files or installing updates from Settings. A gamepad cannot toggle the display mode.
+In full screen, you can play, save normally, capture photos, test gamepads and change their order. Browse **Settings → Save Data** with a controller. Switch back to a window with a mouse or keyboard to [transfer or delete saves](/docs/saves/), pair a new pad, add a shop or install updates from Settings.
 
 ## Choose your next game {#shops}
 
@@ -48,6 +50,8 @@ Press **Home** on the controller. If it has no usable Home button, press **Menu 
 
 ## End game night {#power-off}
 
-Save in the game first. Return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. The app tries to put supported controllers to sleep before quitting. Your computer stays on. On Mac, ordinary **⌘Q** leaves controller power alone.
+Save in the game first. Return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. Your computer stays on.
+
+On Mac, Power Off tries to put supported controllers to sleep before quitting. Ordinary **⌘Q** leaves them on. In the Universal preview, turn off your controllers manually.
 
 [Pairing and player order](/docs/controllers/) · [Keyboard shortcuts](/docs/controls/)

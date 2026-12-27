@@ -1,6 +1,6 @@
 ## Give your games a home {#format}
 
-Your shop appears in **Discover** on your players’ Macs once they add it. You choose the games and controller profiles, name the shelves and set their order. TeleOS draws the menus, handles installation reviews and gives players a wishlist.
+Players see your shop in **Discover** once they add it. You choose the games and controller profiles, name the shelves and set their order. TeleOS draws the menus, handles installation reviews and gives players a wishlist.
 
 [Try it locally](#example) or [link a game you already publish on GitHub](#repository). You can also look for an independent shop that welcomes submissions. The official [TeleOS Game Gallery](/play-games/) currently features only the TeleOS team’s own games. **Every official TeleOS game is free.**
 
@@ -8,7 +8,7 @@ Independent developers are welcome to [sell their games](#selling) through their
 
 ## Try it with Orbit Tap {#example}
 
-In your TeleOS checkout, create a new folder under `MyShops/Projects/`. We’ll call it `NightSky`. [Download Orbit Tap Classic](/downloads/orbit-tap.zip), unzip it and move the extracted `OrbitTap` folder inside.
+Make a new folder under `MyShops/Projects/` in your Mac checkout or your [separate Universal workspace](/developers/first-cartridge/#folder). We’ll call it `NightSky`. [Download Orbit Tap Classic](/downloads/orbit-tap.zip), unzip it and move the extracted `OrbitTap` folder inside.
 
 ```text
 NightSky/
@@ -40,7 +40,7 @@ Save this as plain text in `NightSky/TeleOS-Shop.xml`. The collection name becom
 
 ## Check your shop offline {#validate}
 
-With TeleOS installed, open [Terminal](/docs/terminal/) in your TeleOS checkout and run this command. You can leave the app closed.
+In Universal, [check the shop project](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/authoring.md#check-one-project) and each included game separately. On Mac, open [Terminal](/docs/terminal/) in your TeleOS checkout and run this command. You can leave the app closed.
 
 ```sh
 "$HOME/Applications/TeleOS.app/Contents/MacOS/TeleOS" --validate-shop "MyShops/Projects/NightSky"
@@ -48,7 +48,7 @@ With TeleOS installed, open [Terminal](/docs/terminal/) in your TeleOS checkout 
 
 Look for **1 collection · 1 distinct source** and **Orbit Tap**. If the game is missing, check for an extra folder from unzipping. The validator reads local files without running the game, contacting GitHub or changing your library.
 
-Open TeleOS in a window. Choose **Discover → Manage Shops → Local folder**, select `NightSky` and confirm **Add Shop**. Open **Night Sky** to see Orbit Tap on the **One button** shelf. Try renaming the shelf, changing the shop version to `1.0.1` and pressing **⌘R** to refresh.
+Open TeleOS in a window. Choose **Discover → Manage Shops → Local folder**, select `NightSky` and confirm **Add Shop**. Open **Night Sky** to see Orbit Tap on the **One button** shelf. Try renaming the shelf, changing the shop version to `1.0.1` and refreshing the catalog. On Mac, press **⌘R**. In Universal, choose **Review Local Files** under the shop’s refresh icon.
 
 ## Link a game on GitHub {#repository}
 
@@ -92,7 +92,7 @@ Players can [trust a shop for game installs and updates](/docs/shops/#controller
 
 Trust includes future listings. Keep your sources stable and review each game and update before publishing it. Players still confirm each download. A controller profile needs its own review.
 
-Under the default update policy, raise the shop version when you change shelves, artwork or pins. Push the update to the same repository. Players can press **⌘R** to check for changes.
+Under the default update policy, raise the shop version when you change shelves, artwork or pins. Push the update to the same repository. Players can [refresh the catalog](/docs/shops/#manage) to check for changes.
 
 ## Choose how a listing looks {#presentation}
 

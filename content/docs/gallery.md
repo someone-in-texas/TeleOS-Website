@@ -8,7 +8,7 @@ A capture during play records the game ID, title and supplied version. A capture
 
 ## Browse photos {#browse}
 
-Open **Gallery** on Home, press **V** on Home or use **⇧⌘G**. Choose a photo with Return, **A** or a click.
+Open **Gallery** on Home or press **V** there. You can also use **⇧⌘G** on Mac or **Ctrl+Shift+G** on Windows and Linux. Choose a photo with Enter, **A** or a click.
 
 ![TeleOS Gallery with a selection of game and console screenshots](/assets/screens/gallery.webp)
 
@@ -40,4 +40,9 @@ Move the entire `.teleos-gallery` folder. Choose **Import gallery** and select i
 
 ## Find and back up captures {#files}
 
-On Mac, use the folder button in windowed Gallery. Local builds store pictures in **MyPhotos** in the linked checkout. Portable builds use `~/Games/TeleOS/MyPhotos/`. Copy the original PNG files to keep their capture information. After moving them in Finder, press **⌘R** in Gallery. TeleOS skips files without valid capture metadata.
+Use the folder button in windowed Gallery to see the original PNG files. Copy the files intact to keep their capture information. TeleOS skips files without valid capture metadata.
+
+- **Mac** stores pictures in **MyPhotos** in the linked checkout. Portable builds use `~/Games/TeleOS/MyPhotos/`. Press **⌘R** in Gallery to refresh.
+- **Universal** stores pictures in `.local/console-v1/MyPhotos/` when you run from a checkout. Press **Ctrl+R** on Windows and Linux to refresh.
+
+Before moving a library or changing computers, use [Export gallery](#transfer) and [Back Up All Saves](/docs/saves/#backup). Check both copies before retiring the old library.

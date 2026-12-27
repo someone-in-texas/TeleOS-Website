@@ -1,5 +1,7 @@
 ## Open Terminal {#open-terminal}
 
+This walkthrough uses a Mac. For another computer, use the same [Codex prompt](/install/#codex) with the [Windows PC](/install/windows/) or [Linux](/install/linux/) instructions.
+
 Terminal is a Mac app where you can type instructions called **commands**. Codex CLI is the version of Codex you can run inside that app. If you already use Codex in a desktop app, you can [go straight to the TeleOS prompt](/install/#codex).
 
 1. Hold the **Command** key (⌘) and tap the **Space bar** to open Spotlight.

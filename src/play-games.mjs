@@ -97,7 +97,7 @@ export function playGames(images) {
     <div>
       <p class="eyebrow">${icon('compass',18)} Discover in TeleOS</p>
       <h2 id="play-help-title">From here to the couch.</h2>
-      <p>Choose the compass on Home or press <kbd>⌘B</kbd> to open Discover. Choose TeleOS Game Gallery, pick a game and select <strong>Install</strong> with your controller. Already installed? Choose <strong>Play</strong>.</p>
+      <p>Open Discover with the compass on Home, <kbd>⌘B</kbd> on Mac or <kbd>Ctrl+B</kbd> on Windows and Linux. Choose TeleOS Game Gallery, pick a game and select <strong>Install</strong>. Already installed? Choose <strong>Play</strong>.</p>
       <div class="actions"><a href="/docs/shops/" class="button">How shops work ${arrow}</a>${textLink('/install/','Install TeleOS')}</div>
       ${textLink('/game-gallery/','Browse all games')}
       <p class="shop-invite">All official TeleOS games are free. Making your own? <a href="/developers/shops/">Create a shop</a> to share games for free or <a href="/developers/shops/#selling">sell them on your terms</a>.</p>
@@ -111,7 +111,7 @@ export function playGames(images) {
 export function playMarkdown() {
   return `# Play Games
 
-These are featured games from the TeleOS team. Find more free games in the [TeleOS Game Gallery](${site}/game-gallery/index.md). Open [Discover](${site}/docs/shops/index.md) and choose a game to install with your controller.
+These are featured games from the TeleOS team. Find more free games in the [TeleOS Game Gallery](${site}/game-gallery/index.md). Open [Discover](${site}/docs/shops/index.md) and choose a game to install. For Universal, [check your setup first](${site}/docs/shops/index.md#install).
 
 [Watch the featured games](${site}/overview/release/) · [Read the film transcript](${site}/overview/release/index.md)
 

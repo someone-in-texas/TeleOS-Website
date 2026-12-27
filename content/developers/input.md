@@ -51,7 +51,7 @@ The host accepts integers from one through `maxPlayers`. Hidden seats return `nu
 
 ## Add a short vibration {#rumble}
 
-Read the current pad at the moment of impact. A supported Bluetooth Switch Pro Controller or a gamepad with macOS haptics can expose a vibration actuator. The wireless HORIPAD has no rumble.
+Read the current pad at the moment of impact. A supported Bluetooth Switch Pro Controller or a gamepad with macOS haptics can expose a vibration actuator. In Universal, [controller support](/docs/controllers/#support) can expose dual rumble on compatible hardware. The wireless HORIPAD has no rumble. Keep the hit visible even when vibration is unavailable.
 
 ```js
 async function onLanding(pad) {

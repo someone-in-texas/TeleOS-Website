@@ -12,11 +12,11 @@ Select **Start**. Click the orbit, tap the button or press **Space** when the li
 
 Try **Wide** at the same speed as **Classic**. Both the picture and the hit detection use the new angle. **Copy setup link** shares your target size. The download includes that version of `index.html` and its `cartridge.xml`. Each variation has a separate ID so you can compare them on your computer.
 
-Unzip the download, then choose **Add Game → Add Manually… → Choose Local…** in windowed TeleOS and select the extracted folder.
+Unzip the download, then choose **Add Game → Add Manually… → Choose Local…** in windowed TeleOS and select the extracted `cartridge.xml` file.
 
 ## Start a new game with Codex {#codex}
 
-Open your TeleOS checkout in **Codex** and paste the project’s game-making prompt. Claude Code and other local coding agents can use it too. [How to open a project from Terminal](/docs/terminal/#existing-project).
+Open your TeleOS checkout in **Codex** and paste the project’s game-making prompt. Claude Code and other local coding agents can use it too. [Open a project in Terminal on Mac](/docs/terminal/#existing-project).
 
 ```prompt
 {{gamePrompt}}
@@ -26,7 +26,7 @@ Decide how many people will play, what button they’ll press and how they’ll 
 
 > Try an idea like “Two friends share a keyboard and steer fireflies into matching lanterns. A round lasts 30 seconds. Start with three lanterns and let us retry right away.”
 
-Keep the new project in its own folder under `MyCartridges/`. Give it its own Git history and a stable, unique ID. Leave the console and your other games alone.
+Keep the new game in its own `MyCartridges/` project with a stable, unique ID and its own Git history. Use your Mac checkout or a [separate workspace for Universal](/developers/first-cartridge/#folder). Leave the console and your other games alone. You only need the edition you use to play.
 
 ## Make one change and play again {#iterate}
 

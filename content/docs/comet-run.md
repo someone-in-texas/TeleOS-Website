@@ -1,6 +1,8 @@
 ## Start flying {#start}
 
-Comet Run ships with TeleOS. Open its cover on Home. Choose **Quick Race → Sunset Canyon → 60 seconds → Fly now** for a short run without a pilot file. For a longer adventure, choose **Campaign → New pilot**.
+Comet Run comes with TeleOS for Mac. If you see Signal Bench on Windows or Linux, follow the [optional Comet Run setup](/install/#comet-run) for Universal.
+
+Open Comet Run on Home. Choose **Quick Race → Sunset Canyon → 60 seconds → Fly now** for a short run without a pilot file. For a longer adventure, choose **Campaign → New pilot**.
 
 ![Comet Run title screen and game modes](/assets/screens/comet-run.webp)
 
@@ -10,7 +12,7 @@ Comet Run ships with TeleOS. Open its cover on Home. Choose **Quick Race → Sun
 | Steer | Left and Right, A and D, or pointer | Left stick or D-pad |
 | Boost | Space or click | A |
 | Pause | Esc or the pause button | + or Menu |
-| Back to TeleOS | ⌘H | Home |
+| Back to TeleOS | ⌘H on Mac or Ctrl+H on Windows and Linux | Home |
 
 Steer through gold rings, collect crystals and time a boost just before impact. The shield lasts a little under a second.
 

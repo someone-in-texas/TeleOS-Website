@@ -4,7 +4,12 @@ Prefer to start with a working game? [Play Orbit Tap](/make-games/#play) or [dow
 
 ## Create a folder {#folder}
 
-Inside the TeleOS checkout, make a new folder such as `MyCartridges/MoonCounter/`. Keep each project in its own folder and Git repository. If that name already exists, pick a different one. Keep all build steps, assets and tests inside the game’s folder.
+Make a new folder such as `MyCartridges/MoonCounter/`. If that name already exists, pick a different one. Keep the game, build steps, assets, tests and Git history together in that folder.
+
+- **TeleOS for Mac** looks for `MyCartridges/` in the linked checkout.
+- **Universal** uses a [separate workspace](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/authoring.md#choose-a-workspace) you own, outside the console and installed library. Create `MyCartridges/` there, then add the game from disk.
+
+You need just one edition. The same files can travel to the other one.
 
 ```text
 MoonCounter/
@@ -51,8 +56,8 @@ Place this `index.html` beside the manifest. A native button handles keyboard an
 ## Play and change it {#test}
 
 1. Open the HTML file in your browser. Click the button and press Space. Both should add one moon.
-2. In TeleOS, choose **All Games → Refresh Library**. For a project outside your library, use **Add Game → Add Manually… → Choose Local…** in a normal window and select the folder.
-3. Launch the game, add a few moons, then suspend and resume with **⌘H** on Mac or **Ctrl+Enter** and the game cover on Universal. Your count should still be there.
+2. In TeleOS, choose **All Games → Refresh Library**. For a project outside your library, use **Add Game → Add Manually… → Choose Local…** in a normal window and select `cartridge.xml`.
+3. Launch the game, add a few moons, then suspend and resume with **⌘H** on Mac or **Ctrl+Enter** on Windows and Linux. Your count should still be there.
 4. Close the game. Change the label, refresh and launch again. Try a [portable score](/developers/saves/#manifest) or [gamepad input](/developers/input/#poll) next.
 
 ## Bring an existing game {#existing}

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { installPrompt, repo, universal } from '../../src/catalog.mjs'
+import { guideVersion, installPrompt, repo, site, universal } from '../../src/catalog.mjs'
 
 test.beforeEach(async ({page}) => {
   // Do not depend on clipboard permissions or change the developer's clipboard.
@@ -255,9 +255,10 @@ test('a shared question opens to the correct answer and links to the raw guide',
   await target.locator('a').click()
   await expect(page).toHaveURL(/\/agents\.md$/)
   expect(await page.evaluate(()=>document.characterSet)).toBe('UTF-8')
-  await expect(page.locator('body')).toContainText('· TeleOS')
+  await expect(page.locator('body')).toContainText('· [TeleOS '+guideVersion+' guide]('+site+'/docs/compatibility/index.md)')
   await expect(page.locator('body')).toContainText('www.teleos.games')
   await expect(page.locator('body')).toContainText(repo)
+  await expect(page.locator('body')).toContainText(universal)
   await page.goto('/llms.txt')
   expect(await page.evaluate(()=>document.characterSet)).toBe('UTF-8')
   await expect(page.locator('body')).toContainText('—')

@@ -2,7 +2,7 @@
 
 TeleOS loads controller profiles from **Controller.xml** with an uppercase C. Use **gamecontroller** for a macOS extended gamepad and **hid** for a fixed raw input report. A profile describes data. It cannot install a driver or run companion code.
 
-Use an installed TeleOS build to check the device names and identities macOS reports.
+On Windows or Linux, use [Universal’s controller list](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/controllers.md#list-controller-identities) to check SDL names before writing a match. The same controller can have a different name on Mac. Keep device details private. On Mac, run the following command to check the names macOS reports.
 
 ```sh
 console="$HOME/Applications/TeleOS.app/Contents/MacOS/TeleOS"
@@ -28,7 +28,7 @@ Make a fresh folder in **MyControllers**. Place one UTF-8 `Controller.xml` in it
 
 ## Validate and import {#validate}
 
-From the TeleOS checkout, replace the example path with your own folder after testing the bundled sample.
+In Universal, use the [project checker](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/authoring.md#check-one-project) on your separate `MyControllers` project. On Mac, run this command in the TeleOS checkout. Replace the example path with your own folder after testing the sample.
 
 ```sh
 console="$HOME/Applications/TeleOS.app/Contents/MacOS/TeleOS"
@@ -41,7 +41,7 @@ For a profile in **MyControllers**, refresh **Settings → Controllers → Contr
 
 ## Fixed HID input {#hid}
 
-Use the [Cloud Pad example](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/Examples/Controllers/Cloud%20Pad/Controller.xml) for fixed-size reports. This sample describes neutral sticks and a pressed Capture button.
+Use the [Cloud Pad example](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/Examples/Controllers/Cloud%20Pad/Controller.xml) for fixed-size reports. This Mac command checks neutral sticks and a pressed Capture button. In Universal, use the [input report checks](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/controllers.md#input-report-checks).
 
 ```sh
 console="$HOME/Applications/TeleOS.app/Contents/MacOS/TeleOS"

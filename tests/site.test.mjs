@@ -170,6 +170,33 @@ test('guides distinguish the Mac reference, the guide series and the Universal s
   assert.doesNotMatch(install,/--theme|optional theme/i)
 })
 
+test('the console guides explain both desktop input paths and the limits of Universal', () => {
+  const keys = pages.get('/docs/controls/').querySelector('.prose')
+  const rows = [...keys.querySelectorAll('tbody tr')].map(row=>[...row.querySelectorAll('td')].map(cell=>cell.textContent))
+  for (const pair of [['⌘H','Ctrl+H'],['⌘ Return','Ctrl+Enter'],['⇧⌘W','Ctrl+Shift+W'],
+    ['⇧⌘H','Ctrl+Shift+H'],['⇧⌘S','Ctrl+Shift+S'],['⌃⌘F','F11']]) {
+    assert.ok(rows.some(([,mac,other])=>mac.includes(pair[0]) && other.includes(pair[1])),pair.join(' / '))
+  }
+  for (const [path,facts] of [
+    ['docs/controls',['import, export or delete','keyboard or mouse']],
+    ['docs/controllers',['controller input off','SDL helper']],
+    ['docs/games',['channel helper','Play Offline','Ctrl+O']],
+    ['docs/gallery',['Ctrl+Shift+G','MyPhotos','Export gallery','Back Up All Saves']],
+    ['docs/shops',['Ctrl+B','Check Preview','channel helper']],
+    ['docs/updates',['Managed Locally','Show Previous Copy','Mac checkout only']],
+    ['tv',['turn off your controllers manually']],
+    ['developers/first-cartridge',['separate workspace','Ctrl+Enter']],
+    ['developers/testing',['Ctrl+H','F11','Star Trail']],
+    ['developers/saves',['indefinitely','Exchange version 2','calendar']],
+  ]) {
+    const page = pages.get('/'+path+'/').querySelector('main').textContent
+    const markdown = read('/'+path+'/index.md')
+    for (const fact of facts) {
+      assert.ok(page.includes(fact) && markdown.includes(fact),path+' · '+fact)
+    }
+  }
+})
+
 test('the initial response covers every desktop and links to one searchable guide per system',()=>{
   const home = pages.get('/')
   const title = 'TeleOS · Free Game Console for Mac, Windows PC and Linux'

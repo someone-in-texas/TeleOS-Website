@@ -1,6 +1,8 @@
 ## Check for updates {#check}
 
-Open **Settings → Updates → Check Now**. A gold Home badge means there’s an available version. You can keep playing installed games offline. A failed check leaves them in place.
+Open **Settings → Updates**. Choose **Review updates** if shown, then **Check Now**. The badge on Home means there’s an available version. You can keep playing installed games offline. A failed check leaves them in place.
+
+**On Windows and Linux**, the Universal source preview checks eligible games and profiles with the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#update-checks). Your own checkouts stay under **Managed Locally**. Update [the console itself](#manual) separately.
 
 ![An example game with an update available in TeleOS Settings](/assets/screens/updates.webp)
 
@@ -12,7 +14,7 @@ For games from [trusted shops](#shops), you can use your controller in Discover.
 
 1. Save and close any suspended game. Wait for screenshots to finish saving and return to windowed mode.
 2. With your keyboard or mouse, select the item and choose **Review & Install**. Verify the repository, owner, branch, commit, package ID, version and requested access.
-3. Confirm only a source you trust. TeleOS itself asks again before **Build & Restart**, which runs native build scripts with your Mac account’s permissions.
+3. Confirm only a source you trust. On Mac, a console update asks again before **Build & Restart**, which runs native build scripts with your Mac account’s permissions.
 
 The bundled game and profiles update with TeleOS. Independent games and profiles follow their own Git origins or a declared GitHub source. Automatic checks never install an update for you.
 
@@ -26,7 +28,7 @@ Console maintainers can mark an individual commit with a blank line followed by 
 
 ## Shop updates {#shops}
 
-A game installed from a pinned shop listing follows the version its curator reviewed. A direct GitHub copy keeps its own update policy. To check a shop, open [Discover](/docs/shops/), select the shop and press **⌘R**. New arrivals and software updates have separate indicators.
+A game installed from a pinned shop listing follows the version its curator reviewed. A direct GitHub copy keeps its own update policy. To [refresh the catalog](/docs/shops/#manage), open Discover and select the shop. New arrivals and software updates have separate indicators.
 
 If an update requires a newer TeleOS, keep using your current copy and update the console first. If the game comes from a [trusted shop](/docs/shops/#controller), choose **Update** on its listing in Discover. Check the version and access, then press **Right** and **A** with the same controller. You can stay in full screen. For other sources, review updates in a window with the keyboard or mouse.
 
@@ -40,9 +42,9 @@ Removing a shop leaves installed copies and saves on disk. Restore the original 
 
 Before switching versions, [back up active saves](/docs/saves/#backup) and [export your Gallery](/docs/gallery/#transfer). Keep the original installation and library. An older version may show only the progress it recorded before Universal Saves.
 
-For Windows and Linux, follow the [Universal project instructions](https://github.com/someone-in-texas/TeleOS-Universal). Check which source and revision you’re running. The commands below apply to the Mac checkout.
+For Windows and Linux, follow the [Universal project instructions](https://github.com/someone-in-texas/TeleOS-Universal). Check which source and revision you’re running. A different checkout can open a different library. Keep both locations intact until you can open the game, load your progress and see your photos.
 
-Quit TeleOS after saving. From your original checkout, inspect the source and local edits first.
+**Mac checkout only.** Quit TeleOS after saving. From your original checkout, inspect the source and local edits first.
 
 ```sh
 git remote get-url origin
@@ -59,6 +61,6 @@ git pull --ff-only &&
 
 ## If an update fails {#recovery}
 
-A divergent Git branch needs manual review. Leave local edits intact. The in-app workflow keeps recovery copies when replacing a shared game or the app. Use **Show Previous Copy in Finder** where available. Restoring older code does not roll back saved progress.
+A divergent Git branch needs manual review. Leave local edits intact. Look for **Show Previous Copy in Finder** on Mac or **Show Previous Copy** in Universal. This reveals a recovery folder when there is one. Restoring older code does not roll back saved progress.
 
-[Read the project’s recovery instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md#recovery)
+[Mac recovery instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md#recovery) · [Universal recovery copies](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#updating-a-gallery-package)

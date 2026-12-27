@@ -14,7 +14,7 @@ export function gameGallery(images) {
     <div class="wrap">
       <a class="eyebrow" href="/play-games/">${icon('arrow-left',16)} Play Games</a>
       <h1>TeleOS <span>Game Gallery</span></h1>
-      <p>Every game here is free. Open <a href="/docs/shops/">Discover</a>, choose <strong>TeleOS Game Gallery</strong> and select <strong>Install</strong> with your controller. <a href="/docs/saves/#files">See what you can save and transfer in each game.</a></p>
+      <p>Every game here is free. Open <a href="/docs/shops/">Discover</a>, choose <strong>TeleOS Game Gallery</strong> and select <strong>Install</strong>. On Windows and Linux, <a href="/docs/shops/#install">check your Universal setup</a> first. <a href="/docs/saves/#files">See what you can save and transfer in each game.</a></p>
     </div>
   </div>`
   const filters = `<div class="catalog-tools">
@@ -50,7 +50,7 @@ export function gameGallery(images) {
 export function galleryMarkdown() {
   return `# TeleOS Game Gallery
 
-Every game is free. Open [Discover](${site}/docs/shops/index.md), choose TeleOS Game Gallery and select Install with your controller. [See what you can save and transfer in each game.](${site}/docs/saves/#files)
+Every game is free. Open [Discover](${site}/docs/shops/index.md), choose TeleOS Game Gallery and select Install. On Windows and Linux, [check your Universal setup](${site}/docs/shops/index.md#install) first. [See what you can save and transfer in each game.](${site}/docs/saves/#files)
 
 [Featured games](${site}/play-games/index.md) · [Install TeleOS](${site}/install/index.md) · [Shop repository](${gallery})
 

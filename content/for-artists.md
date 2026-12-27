@@ -42,7 +42,7 @@ Those sizes are examples. Cropping, alignment, timing and the space around a dra
 [Install TeleOS](/install/) and open its project folder in Codex. Change the example to fit your idea, then copy it into a new conversation.
 
 ```prompt
-Read AGENTS.md and docs/agent-game-instructions.md. Start a new offline TeleOS game in a fresh MyCartridges folder with a unique ID. Show me the folder before adding anything else.
+Read AGENTS.md and the game authoring guide for my edition of TeleOS. Start a new offline TeleOS game in a fresh MyCartridges project with a unique ID. Show me the folder before adding anything else. If we keep progress between sessions, use Universal Saves.
 
 I’m directing the art and sound. Use simple colored shapes and silence for now. Write the code so I can drop in assets/lake.webp (1600 × 900), assets/boat.png (240 × 160, transparent) and assets/theme.mp3 (12 seconds) later. Leave my source files alone. Don’t seek out or generate replacement art or music.
 
@@ -97,7 +97,7 @@ No. Use the [stand-in workflow](#privacy) to keep finished work outside the codi
 
 ### Do I need Codex to play the finished game? {#offline}
 
-No. TeleOS runs the cartridge on your Mac. A game built with local files and offline networking can play without an internet connection or a coding account.
+No. TeleOS runs the cartridge on your computer. A game built with local files and offline networking can play without an internet connection or a coding account.
 
 ### Can I sell the game? {#selling}
 
