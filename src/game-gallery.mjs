@@ -12,7 +12,7 @@ export const games = [
     id:'soccer-breaker', name:'Soccer Breaker: Rebound', maxPlayers:4, genre:'Arcade',
     about:'One tap sends your ball rolling. Break a tile, bounce off the wall and turn through the gap. Take on 100 rooms solo or challenge friends on six courts.',
     hint:'In Sky, tap Up to crack the tile beneath the door. Tap Up again as the ball rebounds to slip through the opening.',
-    slug:'Soccer-Breaker-for-TeleOS', commit:'69fb944cef72de0a3ba236fa483a2bed5a672a3f',
+    slug:'Soccer-Breaker-for-TeleOS', commit:'a452280381d06c966d22cab56289119d7749ce2e',
     frames:[
       { file:'site/journal/roof-garden.png', hash:'8828fa5093de5261e330338049da55c22baf4c9536732402e10614627295c61a', width:1280, height:720,
         caption:'Cross the lit ring, then score in either net on Roof Garden.', alt:'Four soccer balls race between planters on a rooftop court at sunset.' },
@@ -33,7 +33,7 @@ export const games = [
     about:'Thread the gold rings at sunset, then weave between the gates on a frozen fjord. Race a ghost or share the screen with up to three friends across 14 courses.',
     hint:'Comet Run comes with both editions of TeleOS. Pick First Light for a solo flight or Quick Race to line up with friends.',
     guide:'/docs/comet-run/', link:'Race guide',
-    slug:'TeleOS-for-Mac', commit:'5f253fad8247e1e7976df034aa6bd5f7a7b97493',
+    slug:'TeleOS-for-Mac', commit:'c812098de2dd514f787e40d3b1f918a772725e88',
     frames:[
       { file:'docs/images/comet-canyon.jpg', hash:'ce6aff3058804b53a15caa576ed9202a537880dafbe000a1d88615d3b49f5415', width:1440, height:782,
         caption:'Line up a golden ring in the canyon sunset.', alt:'A blue ship approaches a gold ring over a sunlit canyon.' },
@@ -49,7 +49,7 @@ export const games = [
     id:'splitstone', name:'Splitstone', maxPlayers:4, genre:'Puzzle platformer',
     about:'Four little rocks are missing a friend. Hold down a piston to raise a bridge for someone else, then swap roles. Play all four rocks yourself or hand a controller to a friend.',
     hint:'Start with Story for a rescue mission. For a quick round, try Moonball in Arcade and keep the ball in the air.',
-    slug:'Splitstone-for-TeleOS', commit:'d0ab8e782e9a96fc5376fcd05ee5158d8426ebb0',
+    slug:'Splitstone-for-TeleOS', commit:'10acb3381a3f67473cc10a5c651765eace8773bf',
     frames:[
       { file:'site/scenes/spring.png', hash:'20f15852d5432b989a9df3dce8e53429f27ede6f57c1ed16b533ccb94530bcec', width:1280, height:720,
         caption:'Spring past the festival flags.', alt:'Four colorful rocks jump among festival flags and stone platforms.' },
@@ -65,7 +65,7 @@ export const games = [
     id:'lantern-isles', name:'Lantern Isles', maxPlayers:1, genre:'Puzzle adventure',
     about:'Carry a lantern across six shores. Wake a flower, visit a neighbor or set sail after dark. There are 113 puzzles to discover, and you can leave a tricky one for another evening.',
     hint:'Try Hint for a single move. If you’d like to keep exploring, Help me offers to finish the puzzle with you.',
-    slug:'Lantern-Isles-For-TeleOS', commit:'978d8ee5e78913ce8372900269e7615b41671436',
+    slug:'Lantern-Isles-For-TeleOS', commit:'d4ac3f723242cdecbdf9a82c9199d0fcd1f2afa0',
     frames:[
       { file:'screenshots/blue-bank.jpg', hash:'38fd83cce7c67dae7c1e3a25981e77df2ece6d2f69d3d55852bbaf8e7a0313b4', width:1280, height:720,
         caption:'Offer light to a blue bud beside the bridge.', alt:'A small traveler offers light to a blue bud beside a wooden bridge.' },
@@ -81,7 +81,7 @@ export const games = [
     id:'sustain', name:'Sustain', maxPlayers:1, genre:'Musical adventure',
     about:'Bellweather, Colorado, 1997. Your train is running late. A cassette recorder sits on the station piano. Start a tape and listen for what the town plays back.',
     hint:'Knock five times on the wood and leave a long gap between two taps. For a longer walk, follow the road past the motel.',
-    slug:'Sustain', imageRepo:'TeleOS-Game-Gallery', commit:'68b0440d763733f66d3e31f004d6ea4168243fb9',
+    slug:'Sustain', imageRepo:'TeleOS-Game-Gallery', commit:'4be6c5bd381f4e9cb8ebd6fca56d5306b7027330',
     frames:[
       { file:'assets/sustain-piano.webp', hash:'5c6d8de15319a9a66ec8c0171dfc4c1ae40314e351ad05f9d1dcbe33d6962c1a', width:1280, height:720,
         caption:'Record eight notes on the piano at Bellweather station.', alt:'A girl plays an upright piano on a mountain train platform at sunset.' },

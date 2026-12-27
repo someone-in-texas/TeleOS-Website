@@ -36,7 +36,9 @@ For Universal, read its [contributor instructions](https://github.com/someone-in
 
 ## Release notes {#releases}
 
-**TeleOS 3.0 guides** cover the new [Settings menu](/docs/controls/#settings) and [Universal Saves](/docs/saves/). Check [which edition and build you have](/docs/compatibility/) before following a guide. TeleOS Universal runs from source during the preview.
+[TeleOS for Mac 3.0.0, build 21](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) adds a new [Settings menu](/docs/controls/#settings), [Universal Saves](/docs/saves/) and storage details for games and screenshots. Comet Run 4.1.0 comes with six portable pilots. [Watch the 3.0 trailer](/overview/release/).
+
+The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
 
 [TeleOS for Mac 2.1.0, build 20](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.1.0) added [controller installs and updates](/docs/shops/#install) in Discover. Supported controllers also give a subtle tap when browsing. [Learn about menu haptics](/docs/controllers/#battery).
 
@@ -44,6 +46,6 @@ All games in the official [TeleOS Game Gallery](/game-gallery/) are free to play
 
 [TeleOS 1.9.1](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/releases/v1.9.1.md) includes Comet Run 4.0.1 with a new view of the ship and clearer gate passes. Existing pilot files, checkpoints and ghosts carry over. The 1.9 series also introduces [offline shop validation](/developers/shops/).
 
-Check **Settings → Help & About → TeleOS Developer Log** on your Mac for notes matching the installed build. See the [2.0.0 release on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.0.0), watch the [short film](/overview/release/) or jump to [Discover in the walkthrough](/overview/#chapter-discover).
+Check **Settings → Help & About → TeleOS Developer Log** on your Mac for notes matching the installed build. See the [2.0.0 release on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.0.0), or jump to [Discover in the walkthrough](/overview/#chapter-discover).
 
 [View all releases](https://github.com/someone-in-texas/TeleOS-for-Mac/releases) · [Website media and credits](/NOTICE.txt)

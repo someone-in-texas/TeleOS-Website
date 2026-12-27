@@ -1,4 +1,4 @@
-import { repo, universal, version, installPrompt, screens, getGuide, screenshotHeight, worlds } from './catalog.mjs'
+import { repo, universal, tourVersion, installPrompt, screens, getGuide, screenshotHeight, worlds } from './catalog.mjs'
 import { icon, github, esc, textLink, arrow, external, layout } from './layout.mjs'
 import { macAnswers, pcAnswers, questions } from './discovery.mjs'
 import { homePanels, homeTargets } from './tour.mjs'
@@ -213,7 +213,7 @@ export function preview(screen) {
     </div>
     ${screen.id === 'home' ? homePanels() : ''}
     ${screen.id === 'comet-run' ? worldList(screen) : ''}
-    <p class="tour-help">Interactive screenshot tour · TeleOS ${version} <span>Use ← and → to explore</span></p>
+    <p class="tour-help">Interactive screenshot tour · TeleOS for Mac ${tourVersion} <span>Use ← and → to explore</span></p>
     <div class="tour-bottom"><h2>Ready to play?</h2><div class="actions"><a class="button" href="/install/">Install TeleOS ${arrow}</a>${textLink('/make-games/#play','Try a playable cartridge')}</div></div>
   </section>`
   const resources = screen.id === 'home'

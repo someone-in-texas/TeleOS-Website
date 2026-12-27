@@ -8,15 +8,15 @@ Save in the game and **close it on both computers** before a transfer. Home susp
 
 ## Choose what to take {#files}
 
-The edition of the game matters. Look for these entries in Save Data after opening a compatible version at least once.
+These are the first [Game Gallery](/game-gallery/) versions with Universal Saves. Update the game on both computers, then open it to see its files in Save Data. Keep older backups until you have loaded your progress.
 
-| Game | What travels |
+| Game and version | What travels |
 | --- | --- |
-| Comet Run | Choose any of six pilot files, including Hangar progress, ghosts and flights in progress. Quick Race data stays local. |
-| Splitstone | Choose any of six campaigns. Your party, room, route, XP and Puzzle Club travel together. Arcade scores and wardrobe presets stay local. |
-| Soccer Breaker: Rebound | All 12 seats, records, paused runs and shared unlocks travel as one club. Review all the player names before switching books. |
-| Lantern Isles | Willow, Alder and Birch each have a journey and a separate mindfulness calendar. Choose either file or both. |
-| Sustain | One cassette holds the current walk and the first completed recording, including musical timing. |
+| Comet Run 4.1.0 | Choose any of six pilot files, including Hangar progress, ghosts and flights in progress. Quick Race data stays local. |
+| Splitstone 1.3.0 | Choose any of six campaigns. Your party, room, route, XP and Puzzle Club travel together. Arcade scores and wardrobe presets stay local. |
+| Soccer Breaker: Rebound 1.1.0 | All 12 seats, records, paused runs and shared unlocks travel as one club. Review all the player names before switching books. |
+| Lantern Isles 1.4.0 | Willow, Alder and Birch each have a journey and a separate mindfulness calendar. Choose either file or both. |
+| Sustain 1.3.0 | One cassette holds the current walk and the first completed recording, including musical timing. |
 
 **Calendar privacy.** To share only a Lantern Isles journey, use **Export Selected** and leave the calendar unchecked. A calendar can travel alone and only fits a calendar position. **Back Up All Saves includes every eligible calendar**, even if its journey is empty. Anyone with the backup can read the dates and names of activities such as Breathing or Scroll to Sleep. Device preferences stay on each computer.
 

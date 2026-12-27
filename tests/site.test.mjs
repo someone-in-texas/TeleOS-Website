@@ -163,7 +163,12 @@ test('guides distinguish the Mac reference, the guide series and the Universal d
   }
   for (const {markdown} of guides) assert.doesNotMatch(read(markdown),/\{\{(?:macBuild|macVersion|guideVersion|installPrompt|gamePrompt)\}\}/)
   const releases = read('/open-source/index.md')
-  for (const tag of ['2.0.0', version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
+  for (const tag of ['2.0.0','2.1.0', version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
+  assert.match(read('/preview/index.html'), /Interactive screenshot tour · TeleOS for Mac 2\.1\.0/)
+  const files = read('/docs/saves/index.md')
+  for (const title of ['Comet Run 4.1.0','Lantern Isles 1.4.0','Soccer Breaker: Rebound 1.1.0','Splitstone 1.3.0','Sustain 1.3.0']) {
+    assert.ok(files.includes(title))
+  }
   assert.ok(!read('/index.html').includes(universal+'/releases'))
   const install = read('/install/index.md')
   assert.match(install,/npm run console:smoke/)

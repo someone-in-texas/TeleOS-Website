@@ -1,6 +1,6 @@
 ## Which version do I have? {#version}
 
-On Mac, choose **TeleOS → About TeleOS** from the menu bar. In Universal, open **Settings → Help & About → About TeleOS Universal**. Check the version and build before following a guide or moving a save.
+On Mac, choose **TeleOS → About TeleOS** from the menu bar or **Settings → System → About TeleOS for Mac**. In Universal, open **Settings → Help & About → About TeleOS Universal**. Check the version and build before following a guide or moving a save.
 
 | Computer | Edition | First game |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ On Mac, choose **TeleOS → About TeleOS** from the menu bar. In Universal, open
 | [Windows PC](/install/windows/) | TeleOS Universal development preview | Comet Run |
 | [Linux desktop](/install/linux/) | TeleOS Universal development preview | Comet Run |
 
-These guides describe TeleOS {{guideVersion}}. The [published Mac reference](/open-source/#releases) is {{macVersion}}, build {{macBuild}}. If you’re on 2.1, your Settings menu looks different and you won’t see **Save Data**. Keep your existing library and follow the instructions for your installed version.
+These guides describe TeleOS {{guideVersion}}. The [current Mac release](/open-source/#releases) is {{macVersion}}, build {{macBuild}}. If you’re on 2.1, your Settings menu looks different and you won’t see **Save Data**. Keep your existing library and follow the instructions for your installed version.
 
 Both editions use the same cartridge folders. A game can still require a newer version or a feature your computer lacks. Check the game’s requirements before installing. [Moving progress between computers](/docs/saves/#transfer) takes a separate step.
 
@@ -36,5 +36,7 @@ In Universal, open **Settings → Help & About → About TeleOS Universal → Co
 Nothing is sent automatically. To keep a copy, use the mouse or keyboard in a window. Open **Preview local report**, review the JSON, choose **Save report…** and confirm. Select a folder without an existing `TeleOS-Compatibility.json`.
 
 The report includes your OS family, CPU type, display and controller categories, build and test results. It leaves out saves, screenshots, paths and accounts. Read the [reporting guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/testing.md) before sharing.
+
+For a bug, [search existing reports](https://github.com/someone-in-texas/TeleOS-Universal/issues) first. If you find a match, add the steps you tried. Otherwise, [open the compatibility form](https://github.com/someone-in-texas/TeleOS-Universal/issues/new?template=compatibility.yml) and describe what you expected and what happened. You can skip the attachment.
 
 For a possible security or data loss problem, stop the test. Preserve your files and use the [private reporting instructions](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/SECURITY.md). Keep sensitive details out of public issues.
