@@ -4,7 +4,7 @@
 
 In TeleOS 3, open **Settings → Save Data → All Saves**, or choose **Game Details → Save Data** on a cover. A controller can browse every detail. **Use a mouse or keyboard in a window** to select files, export, import, restore, switch or delete. Leave full screen first. The first choice in a warning is **Cancel**.
 
-Save in the game and **close it on both computers** before a transfer. Home suspends one session in memory. Resume it first if you need to save. If you see **This game manages its own saves**, open the game’s own backup menu. Its private storage is outside TeleOS backups.
+Save in the game and **close it on both computers** before a transfer. Home suspends one session in memory. Resume it first if you need to save. A game may try one last write as it closes. That write can time out. If Comet Run shows a [pilot warning](/docs/troubleshooting/#pilot), check it before quitting. If you see **This game manages its own saves**, open the game’s own backup menu. Its private storage is outside TeleOS backups.
 
 ## Choose what to take {#files}
 

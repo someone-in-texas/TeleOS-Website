@@ -24,9 +24,11 @@ Moving the pointer near the top of the game reveals a Home button. Switching to 
 
 ## Save and close {#close}
 
-Use the game’s own save option before quitting. In Comet Run’s campaign, choose **Pause → Save & leave**. Suspend the game, select its cover and press **I** or **X** for Game Details. Choose **Close Game** and confirm. The prompt starts on Cancel.
+Use the game’s own save option before quitting. In Comet Run’s campaign, choose **Pause → Save & leave**. Suspend the game, select its cover and press **I** or **X** for Game Details. Choose **Close Game**. The prompt starts on **Cancel**. If you still need to save, press **Esc** to keep the session open, then resume the game.
 
-Suspension lasts for the current session. Save in the game before closing. Use [Settings → Save Data](/docs/saves/) to review files or take progress to another computer.
+In Universal, press **Tab** to move from Cancel to **Close Game**. Check which button has focus before pressing **Enter**. If you use Orca, the arrow keys can move the reading cursor while Cancel stays selected.
+
+A suspended game lasts only for this session. Closing it can lose anything since your last successful save. Use [Settings → Save Data](/docs/saves/) to review files or take progress to another computer.
 
 ## What to try next {#next}
 

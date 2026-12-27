@@ -53,4 +53,6 @@ Use **Game Details → Mark as Unread** to put the blue dot back without changin
 
 Select a game and press **L**, or choose **Developer Log** in Game Details. If a log exists, it opens from disk without starting the game or changing play time. To reload it, press **X** on a controller, **⌘R** on Mac or **Ctrl+R** on Windows and Linux. Use **B** or **Esc** to go back.
 
+In Universal, press **F6** or **Shift+F6** to move between the log and its toolbar. Use **Tab** to reach a button and **Enter** to choose it. If you’re typing in a field, press Tab to leave it first.
+
 Console release notes live separately under **Settings → Help & About → TeleOS Developer Log**.

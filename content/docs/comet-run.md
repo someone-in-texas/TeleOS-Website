@@ -58,6 +58,8 @@ Select a world for a full-size preview and a flying tip.
 
 In Campaign, choose **Pause → Save & leave**. Select the same pilot and **Continue flight** to restore your position and approaching obstacles. The campaign also autosaves every ten seconds during flight and at transitions. Other modes leave the checkpoint alone.
 
+If a warning appears, [check the save message](/docs/troubleshooting/#pilot) before closing the game. A suspended flight can resume in memory even when the last save failed.
+
 To move one pilot to another computer, close Comet Run and open **Settings → Save Data**. Choose that pilot, review its stars, credits and flight, then follow the [transfer steps](/docs/saves/#transfer). You can bring the pilot back even if you chose a different file number on the other computer.
 
 ## Try a different challenge {#modes}

@@ -170,6 +170,25 @@ test('guides distinguish the Mac reference, the guide series and the Universal s
   assert.doesNotMatch(install,/--theme|optional theme/i)
 })
 
+test('the guides protect a live session and distinguish save warnings from a checkpoint', () => {
+  const article = path => pages.get('/docs/'+path+'/').querySelector('.prose')
+  const close = article('getting-started').querySelector('#close').nextElementSibling
+  assert.match(close.textContent,/Cancel.*Esc.*keep the session open.*resume/)
+  assert.match(close.nextElementSibling.textContent,/Tab.*Close Game.*Enter/)
+  const log = article('games').textContent
+  assert.match(log,/Universal.*F6.*Tab.*Enter/)
+  const problem = article('troubleshooting').textContent
+  for (const message of ['Could not save. Free disk space', 'Pilot data unavailable', 'Pilot changed']) {
+    assert.ok(problem.includes(message),message)
+  }
+  for (const path of ['comet-run','saves']) {
+    const target = article(path).querySelector('a[href="/docs/troubleshooting/#pilot"]')
+    assert.ok(target,path)
+    assert.ok(read('/docs/'+path+'/index.md').includes('/docs/troubleshooting/#pilot'))
+  }
+  assert.ok(article('troubleshooting').querySelector('#pilot'))
+})
+
 test('the console guides explain both desktop input paths and the limits of Universal', () => {
   const keys = pages.get('/docs/controls/').querySelector('.prose')
   const rows = [...keys.querySelectorAll('tbody tr')].map(row=>[...row.querySelectorAll('td')].map(cell=>cell.textContent))

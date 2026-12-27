@@ -24,6 +24,14 @@ On Mac, if the checkout moved, follow the [Mac update steps](/docs/updates/) to 
 
 Resume brings back the document already in memory. Save and close the old session, rebuild the game if necessary, refresh the library and launch the cover again. When publishing an update, bump its version even for a script-only change.
 
+## Comet Run couldn’t save my pilot {#pilot}
+
+Keep the game open while you check the message. Going Home pauses the session. Closing it can lose progress since the last successful save.
+
+- **Could not save. Free disk space** · Check [Storage Management](/docs/saves/#history). Free space outside the game, then resume and try saving again before you leave.
+- **Pilot data unavailable** · The game protects the last good save. Open **Settings → Save Data** and check the pilot’s name, time and progress. Keep the original and any backups. If you can’t verify the file, [ask for help](#report) before changing it.
+- **Pilot changed** · Another copy may have changed the file. Check it in Save Data. When you’re ready to give up any unsaved changes in this session, close and reopen Comet Run to load the current pilot.
+
 ## A controller connects but won’t play {#controller}
 
 On Universal, first check whether your launch includes [physical controller support](/docs/controllers/#support). Then wake the controller and release all buttons. Open **Controllers → Test Buttons & Sticks** for its seat. If a single-player game ignores it, choose **Change Order** and press **X** on that controller to give it Player 1. Resume the game. [Check pairing and controls](/docs/controllers/).
