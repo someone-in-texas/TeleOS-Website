@@ -28,11 +28,15 @@ Open a shot and select **Filters**. Choose Sepia, B&W, Wireframe, Neon Glow, Pix
 
 ## Move your Gallery {#transfer}
 
-Open **Settings → Save Data → Gallery** to browse the total space and each screenshot’s size. With a keyboard or mouse in a window, choose **Export gallery**. Check the count and skipped items. Screenshots and their descriptions can reveal names or messages. Keep this copy private.
+Open **Settings → Save Data → Gallery** to see how many screenshots each game has and how much space they use together. TeleOS groups console captures separately. Use **Sort by** to compare size, screenshot count or title.
+
+Select a game to browse dated thumbnails, newest first, 12 per page. Each row shows the size of one PNG. Select it for the exact byte count. You can browse all of this with a controller.
+
+Use a mouse or keyboard in a window for transfers and deletion. Choose **Export gallery** for all readable pictures or open a game and choose **Export screenshots** for that game across all pages. If the group is too large, use **Export this page** on each page. Check the count and any skipped items. Screenshots and their descriptions can reveal names or messages. Keep this copy private.
 
 Move the entire `.teleos-gallery` folder. Choose **Import gallery** and select its `index.json`. Review the count and size before confirming. Only new photos are added. Duplicates are skipped and conflicting pictures keep the current copy. Verify the result before deleting any originals. Deletion is permanent.
 
-Gallery exports are separate from [Back Up All Saves](/docs/saves/#backup).
+**Delete all screenshots in group** permanently removes the listed pictures on every page of the selected group. Check the game, count and size before confirming. Other groups and game saves are unaffected. Gallery exports are separate from [Back Up All Saves](/docs/saves/#backup).
 
 ## Find and back up captures {#files}
 

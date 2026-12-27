@@ -22,9 +22,13 @@ Check the owner, branch, commit, game ID and requested access. Approve only a so
 
 ## Find and refresh games {#refresh}
 
+With up to 20 games, Home shows every cover. If you have more, move right past the 20th cover to the four-square **All Games** tile just before **Add Game**. Press **A** or **Return** to open the list at game 20 in the current sort order. Move down once to reach game 21. **Back** returns to the tile.
+
+To start at the top, use **All Games** at the bottom of Home or press **G**. Use Left or Right, the shoulder buttons or the sort arrows to change the order. Sorting the list leaves Home in its original order.
+
 Local builds scan the immediate subfolders of `MyCartridges/` in the checkout. TeleOS also checks `~/Games/TeleOS` and its immediate subfolders. Choose **All Games → Refresh Library** after moving or rebuilding a game. Keep each ID unique.
 
-Press **G** for All Games. Use Left or Right, the shoulder buttons or the sort arrows to change the order. Sorting the list leaves Home in its original order. Removing a manually added game preserves its files and saves.
+Removing a manually added game preserves its files and saves.
 
 ![The actions available for Comet Run in All Games](/assets/screens/library-actions.webp)
 
