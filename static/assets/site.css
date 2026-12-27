@@ -100,6 +100,30 @@ p.eyebrow { display: flex; justify-content: flex-start; margin-bottom: 15px }
 .nav-tools { gap: 4px }
 .nav-tools .button { margin-left: 12px }
 .github-mark { filter: invert(1); width: 21px; height: 21px; flex-shrink: 0 }
+.repositories { position:relative }
+.nav-github { display:flex; gap:2px; width:48px; border-radius:12px; list-style:none; cursor:pointer }
+.nav-github::-webkit-details-marker { display:none }
+.repositories[open] .nav-github { background:#b6ccff1c; color:var(--aqua) }
+.repositories[open] .nav-github svg { transform:rotate(180deg) }
+.repo-panel {
+  position:absolute; right:0; top:calc(100% + 10px); z-index:2; padding:10px;
+  width:min(21rem,100vw - 32px); max-height:calc(100dvh - var(--header) - 20px);
+  overflow-y:auto; overscroll-behavior:contain; border:1px solid #94b3ff45; border-radius:18px;
+  background:linear-gradient(140deg,#182347,#0c1126 64%); box-shadow:0 22px 68px #000a;
+}
+.repo-panel p { margin:8px 12px 5px; font-size:.73rem; font-weight:700; color:#adbef0; letter-spacing:.095em; text-transform:uppercase }
+.repo-panel a {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:13px; align-items:center;
+  color:var(--aqua); padding:11px 12px; line-height:1.4; border-radius:11px;
+}
+.repo-panel a:nth-of-type(2) { margin-bottom:8px }
+.repo-panel a:nth-of-type(3) { position:relative; margin-top:17px }
+.repo-panel a:nth-of-type(3)::before { content:""; position:absolute; top:-9px; left:12px; right:12px; border-top:1px solid var(--line) }
+.repo-panel a:hover, .repo-panel a:focus-visible { background:#acccff14 }
+.repo-panel a:focus-visible { outline-offset:0 }
+.repo-panel strong { display:block; color:white; font-size:.94rem; font-weight:660; letter-spacing:-.012em }
+.repo-panel small { display:block; color:#bac7e9; font-size:.8rem; margin-top:2px }
+.repo-panel a > svg:last-child { color:#a7b5df }
 .menu-button, .mobile-link, .fallback-install, .compact-search { display: none }
 .home-page .masthead { transition: background-color .22s; border: 0 }
 .home-page:not(.scrolled) .masthead { background: transparent; backdrop-filter: none }
@@ -128,7 +152,8 @@ p.eyebrow { display: flex; justify-content: flex-start; margin-bottom: 15px }
 .hero-copy { z-index: 1; position: relative }
 .kicker:hover { color: white }
 .hero h1 { margin: 19px 0 25px; font-size: clamp(3.5rem,6.35vw,6.15rem); font-weight: 800; line-height: 1.085; letter-spacing: -.05em; word-spacing: .045em; color: white }
-.hero h1 b { font-weight: inherit }
+.hero h1 b { font-weight: inherit; font-size:.78em }
+[data-system="mac"] .hero h1 b { font-size:1em }
 [data-system="windows"] .hero h1 b { font-size:.77em }
 [data-system="linux"] .hero h1 b { font-size:.94em }
 .hero h1 span {
@@ -191,11 +216,14 @@ p.eyebrow { display: flex; justify-content: flex-start; margin-bottom: 15px }
 .install-hint a { display: inline-flex; align-items: center; gap: 4px; color: white; margin-left: 8px; font-weight: 600 }
 .install-hint a:hover { color: var(--aqua) }
 .install-hint svg { width: 15px }
-.edition-link {
+.edition-guides, .edition-link {
   display: inline-flex; align-items: center; gap: .36em; margin-top: 12px;
   font-size: .875rem; line-height: 1.5; letter-spacing: -.01em; font-weight: 550;
   color: #a9e9ff; text-shadow: 0 2px 8px #05092c;
 }
+.edition-guides { flex-wrap: wrap; color: #e3ecff }
+.edition-guides a { color: #a9e9ff; padding-inline: .12em }
+.edition-guides a:hover { text-decoration: underline; text-underline-offset: 4px }
 .edition-link svg { width: 15px; height: 15px; flex-shrink: 0 }
 .edition-link:hover { color: white }
 .edition-link:hover span { text-decoration: underline; text-underline-offset: 4px }
@@ -424,7 +452,9 @@ dialog::backdrop { background:#020514bd; backdrop-filter:blur(10px) }
   :root {--header:68px; --gutter: max(20px,5.5vw)}
   .nav-row {gap:8px}
   .brand {font-size:1.32rem;gap:6px}
-  .nav-github {display:none}
+  .repositories {position:static}
+  .repo-panel {right:var(--gutter); top:100%; width:min(21rem,100vw - var(--gutter)*2)}
+  .nav-tools .nav-github {width:40px; gap:1px}
   .nav-tools .button {font-size:.813rem; min-height:38px;padding:.74rem .95rem}
   .nav-tools {margin-right:-8px}
   .hero-content {display:flex; flex-direction:column; align-items:center; padding:calc(var(--header) + 30px) 0 60px; text-align:center}
@@ -460,6 +490,10 @@ dialog::backdrop { background:#020514bd; backdrop-filter:blur(10px) }
   .prompt-card>div,.prompt-card>a {padding-inline:18px; gap:8px}
 }
 
+@media (max-width: 510px) {
+  .nav-tools [data-search] {display:none}
+  .compact-search {display:flex; align-items:center; gap:10px; padding:12px 18px; font-weight:535; color:#d2d9f0}
+}
 @media (max-width: 450px) {
   .nav-tools .button svg {display:none}
   .nav-tools .button {margin:0 1px; padding-inline:.9rem}
@@ -486,8 +520,7 @@ dialog::backdrop { background:#020514bd; backdrop-filter:blur(10px) }
   .feature-tabs svg {display:none}
 }
 @media (max-width: 355px) {
-  .nav-tools [data-search] {display:none}
-  .compact-search {display:flex; align-items:center; gap:10px; padding:12px 18px; font-weight:535; color:#d2d9f0}
+  .nav-tools .install-name {display:none}
   .hero::after {background:linear-gradient(0deg,var(--ink),#06081424 13%,transparent 27%,#050a27d9 41%,#060a2460 100%)}
   .hero .actions {display:grid; grid-template-columns:1fr; gap:10px}
   .hero .button {font-size:.95rem}

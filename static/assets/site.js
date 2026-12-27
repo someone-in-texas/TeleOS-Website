@@ -5,39 +5,92 @@ const menuButton = one('.menu-button')
 const notice = one('#notice')
 let noticeTimeout
 
-// Pick the copy locally. An install agent still checks the intended computer.
-// Mobile, ChromeOS and unknown browsers keep the original landing page and
-// its link to both editions. No preference is stored.
+// The page works on every desktop without a script. Only personalize when
+// the browser's desktop signals agree. Never change the URL, title or prompt.
 function desktopSystem() {
   if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
     const preview = new URLSearchParams(location.search).get('os')
-    if (['mac','windows','linux'].includes(preview)) return preview
+    if (['all','mac','windows','linux'].includes(preview)) return preview
   }
   const hints = navigator.userAgentData
   const ua = navigator.userAgent || ''
-  if (hints?.mobile || /Android|CrOS|iPhone|iPad|iPod|Mobile/i.test(ua)) return 'mac'
-  const os = hints?.platform || navigator.platform || ''
-  if (/^Win/i.test(os) || /Windows NT/i.test(ua)) return 'windows'
-  if (/^Linux/i.test(os) || /X11;.*Linux/i.test(ua)) return 'linux'
-  return 'mac'
-}
-const system = desktopSystem()
-document.documentElement.dataset.system = system
-if (system !== 'mac') {
-  const name = system === 'windows' ? 'Windows' : 'Linux'
-  const computer = name + ' PC'
-  for (const el of all('[data-pc]')) {
-    el.textContent = el.dataset.pc.replaceAll('{computer}', computer).replaceAll('{system}', name)
+  const platforms = [hints?.platform, navigator.platform].filter(Boolean)
+  if (hints?.mobile || /Android|CrOS|Chrome OS|iPhone|iPad|iPod|Mobile|Tablet|Windows Phone/i.test([ua,...platforms].join(' '))) return 'all'
+  const systems = new Set()
+  for (const value of platforms) {
+    if (/^(Mac|MacIntel|MacARM64|macOS)$/i.test(value)) systems.add('mac')
+    if (/^Win(32|64|dows)$/i.test(value)) systems.add('windows')
+    if (/^Linux( |$)/i.test(value)) systems.add('linux')
   }
-  for (const link of all('a[data-pc-href]')) link.setAttribute('href', link.dataset.pcHref)
-  const github = one('.nav-github')
-  if (github) github.setAttribute('aria-label', github.getAttribute('aria-label').replace('TeleOS for Mac', 'TeleOS Universal'))
+  if (/Macintosh/i.test(ua)) systems.add('mac')
+  if (/Windows NT/i.test(ua)) systems.add('windows')
+  if (/X11;.*Linux/i.test(ua)) systems.add('linux')
+  // iPadOS can request a desktop site with the same platform as a Mac.
+  if (systems.has('mac') && navigator.maxTouchPoints > 1) return 'all'
+  return systems.size === 1 ? [...systems][0] : 'all'
+}
+
+// A visitor reading setup instructions for a different computer should
+// still get that guide's source links.
+const system = document.body.dataset.setup || desktopSystem()
+document.documentElement.dataset.system = system
+if (system !== 'all') {
+  const edition = system === 'mac' ? 'mac' : 'pc'
+  const name = {mac:'Mac',windows:'Windows',linux:'Linux'}[system]
+  const computer = edition === 'mac' ? name : name+' PC'
+  for (const el of all('[data-'+edition+']')) {
+    el.textContent = el.dataset[edition].replaceAll('{computer}', computer).replaceAll('{system}', name)
+  }
+  for (const link of all('a[data-'+edition+'-href]')) {
+    const href = link.dataset[edition+'Href']
+    link.setAttribute('href', href)
+    if (!href.startsWith('https://')) continue
+    const label = link.textContent.trim()
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.setAttribute('aria-label', label + ' (opens in a new tab)')
+  }
   const copy = one('.copy-install')
   if (copy) {
     copy.dataset.message = 'Prompt copied. Paste it into Codex on your ' + computer + '.'
-    document.title = 'TeleOS Universal for ' + name + ' · Free, open-source game console'
+    one('.edition-guides').hidden = true
+    one('.edition-link').hidden = false
   }
 }
+
+// Native disclosure and ordinary links also work without JavaScript.
+const repositories = one('.repositories')
+const githubButton = one('.nav-github')
+const repoLinks = all('a',repositories)
+function closeOutside(event) {
+  if (!repositories.contains(event.target)) repositories.open = false
+}
+document.addEventListener('click',closeOutside)
+document.addEventListener('focusin',closeOutside)
+repositories.addEventListener('click',event => {
+  if (event.target.closest('a')) {
+    repositories.open = false
+    githubButton.focus({preventScroll:true})
+  }
+})
+repositories.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && repositories.open) {
+    event.preventDefault()
+    repositories.open = false
+    githubButton.focus()
+    return
+  }
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return
+  if (!repositories.open && ['Home','End'].includes(event.key)) return
+  event.preventDefault()
+  repositories.open = true
+  const index = repoLinks.indexOf(event.target)
+  const last = repoLinks.length - 1
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? last :
+    event.key === 'ArrowDown' ? (index === last ? 0 : index+1) : (index <= 0 ? last : index-1)
+  repoLinks[next].focus()
+})
 
 function setMenu(open) {
   menu.classList.toggle('open', open)

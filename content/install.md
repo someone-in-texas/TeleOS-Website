@@ -10,6 +10,8 @@ Open Codex **on the computer where you want to play**. Start a local chat and pa
 2. **Review the source.** Check the project address, revision, tools and destination with Codex. A source build runs with your account’s permissions.
 3. **Verify the console.** On Mac, look for Comet Run on Home. Universal starts with Signal Bench and offers Comet Run as an optional download.
 
+Check your setup for [Mac](/install/mac/), [Windows PC](/install/windows/) or [Linux](/install/linux/).
+
 Keep the project folder for future launches and updates. You only need the edition you chose. [Platform, the website and the Game Gallery](/open-source/#platform) are separate projects for contributors.
 
 New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read the agent guide](/agents/) or use the [Codex quickstart](https://developers.openai.com/codex/quickstart/).
@@ -20,6 +22,8 @@ New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read
 > [↑ Back to the install prompt](#codex)
 
 **TeleOS Universal** is the source edition for Windows and Linux desktops on x64 and ARM64. Check the [target notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/targets.md) for your computer. Use the native Windows desktop for a Windows installation, including when you usually work in WSL.
+
+For help matching your processor to the right tools, see [Windows PowerShell setup](/install/windows/#processor) or [Linux desktop setup](/install/linux/#processor).
 
 You’ll need **Git**, **Node.js** with npm (24 recommended, 22.12 minimum) and **Python 3.9 or later**. Use `py -3 --version` on Windows or `python3 --version` on Linux. An internet connection is needed for the initial dependencies and Electron download.
 
@@ -50,7 +54,7 @@ After a successful check, run `npm run console` from that folder. Try **Signal B
 - **Swift 6** from Xcode or Apple’s Command Line Tools, plus Git.
 - An internet connection for the initial download. The included game plays offline.
 
-A keyboard or mouse is enough to start. You can pair gamepads later. The console build needs no paid developer account, Node packages or API key.
+[Find an existing Mac installation](/install/mac/#existing) before setting up a new copy. A keyboard or mouse is enough to start. You can pair gamepads later. The console build needs no paid developer account, Node packages or API key.
 
 ### Check your Mac {#check-your-mac}
 

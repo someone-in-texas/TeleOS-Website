@@ -1,4 +1,4 @@
-import { repo, universal, site, version, installPrompt } from './catalog.mjs'
+import { repo, universal, site, version, installPrompt, setupGuides } from './catalog.mjs'
 
 export const agentFiles = [
   ['/agents.md', 'text/markdown', 'Install TeleOS for Mac, Windows or Linux with a coding agent'],
@@ -12,27 +12,35 @@ export const linkHeader = agentFiles.map(([path, type, title]) =>
 
 export const questions = [
   ['requirements', 'What do I need to run TeleOS?',
-    'A Mac with macOS 14 or later, Git and Swift 6 from Xcode or Apple’s Command Line Tools. You can start with a keyboard and mouse. Comet Run works offline once installed.',
-    '/install/#requirements', 'Check your Mac'],
+    'On a Mac, use macOS 14 or later and Swift 6. On a Windows PC or Linux desktop, use TeleOS Universal with Node.js, npm and Python. Both editions use Git and work with a keyboard and mouse.',
+    '/install/', 'Compare requirements'],
   ['codex-setup', 'Can I ask Codex to install teleos.games?',
-    'Yes. Run Codex locally on your Mac and give it the TeleOS agent guide. The app comes from the TeleOS for Mac repository on GitHub. Codex can help check the tools, review the source, build the app and verify the installation.',
+    'Yes. Run Codex on the computer where you’ll play and use the same prompt on Mac, Windows or Linux. It checks for an existing installation, helps you review the source and verifies the right edition.',
     '/agents.md', 'Read agents.md'],
   ['free', 'Is TeleOS free?',
-    'Yes. The console and Comet Run are free. The code uses the MIT license, and the project’s artwork and audio have separate terms. You can build TeleOS from Terminal without a coding agent.',
+    'Yes. Both editions are free and open source. You can install them without a coding agent. The games, artwork and audio have their own terms.',
     '/open-source/', 'Code and media terms'],
   ['more-games', 'Where can I find more games?',
     'Open Discover from Home and choose TeleOS Game Gallery. All games in the official Gallery are free. You can also add a local game or a GitHub repository you trust.',
     '/game-gallery/', 'Browse the Gallery'],
   ['multiplayer', 'Can we play together on a TV?',
-    'Connect your Mac to the TV with a display cable or AirPlay. Pair controllers with the Mac, then start a local race in Comet Run for up to four players.',
+    'Connect your computer to the TV and pair your controllers. Play a local race in Comet Run with up to four players. The Mac edition includes the game. It’s an optional download for Windows and Linux.',
     '/tv/#multiplayer', 'Set up a race'],
   ['web-games', 'Can I bring a web game I already made?',
-    'Yes. Package your HTML, JavaScript and other built files with a cartridge.xml manifest. TeleOS opens the game in WebKit on your Mac. After a change, close the old session, refresh the library and play again.',
+    'Yes. Package your HTML, JavaScript and other built files with a cartridge.xml manifest. TeleOS runs your game in WebKit on Mac or Chromium on Windows and Linux. You can use the same cartridge on all three.',
     '/developers/first-cartridge/#existing', 'Package a web game'],
 ]
 
-// Keep the static Mac answers for the original landing page. The Windows
-// and Linux view uses the same questions and anchors with matching advice.
+// The base copy is useful on its own, including in Markdown. Only the
+// visible answers change when a desktop is identified.
+export const macAnswers = {
+  'requirements': 'A Mac with macOS 14 or later, Git and Swift 6 from Xcode or Apple’s Command Line Tools. You can start with a keyboard and mouse. Comet Run works offline once installed.',
+  'codex-setup': 'Yes. Run Codex locally on your Mac and give it the TeleOS agent guide. The app comes from the TeleOS for Mac repository on GitHub. Codex can help check the tools, review the source, build the app and verify the installation.',
+  'free': 'Yes. The console and Comet Run are free. The code uses the MIT license, and the project’s artwork and audio have separate terms. You can build TeleOS from Terminal without a coding agent.',
+  'multiplayer': 'Connect your Mac to the TV with a display cable or AirPlay. Pair controllers with the Mac, then start a local race in Comet Run for up to four players.',
+  'web-games': 'Yes. Package your HTML, JavaScript and other built files with a cartridge.xml manifest. TeleOS opens the game in WebKit on your Mac. After a change, close the old session, refresh the library and play again.',
+}
+
 export const pcAnswers = {
   requirements: 'TeleOS Universal runs from source on Windows and Linux desktops. Check the x64 or ARM64 target, Git, Node.js, npm and Python. You can start with a keyboard and mouse.',
   'codex-setup': 'Yes. Start Codex locally on your {computer} and give it the TeleOS agent guide. It can check your tools, review the TeleOS Universal source with you and verify the console.',
@@ -52,6 +60,8 @@ TeleOS is a free, open-source game console. For teleos.games or www.teleos.games
 - On a Windows PC or Linux desktop, use [TeleOS Universal](${universal}) and the [Universal installation instructions](${universal}/blob/main/docs/agent-install-instructions.md). Check the native CPU and desktop before setup.
 
 Only the selected console is needed for playing or making games.
+
+[Mac setup](${site}/install/mac/index.md) · [Windows PC setup](${site}/install/windows/index.md) · [Linux setup](${site}/install/linux/index.md)
 
 ## Install with a coding agent
 
@@ -73,27 +83,26 @@ For a new installation, give your local coding agent this prompt.
 
 ## Common questions
 
-${questions.map(([id,question,answer,url,label]) => {
-  const pc = pcAnswers[id]?.replaceAll('{computer}', 'Windows PC or Linux desktop')
-  const editions = pc ? '**Mac** · ' + answer + '\n\n**Windows or Linux** · ' + pc : answer
-  const setup = id === 'requirements' ? ' · [Check Windows or Linux](' + site + '/install/#universal)' : ''
-  return `### ${question}\n\n${editions}\n\n[${label}](${site}${url})${setup}`
-}).join('\n\n')}
+${questions.map(([,question,answer,url,label]) =>
+  `### ${question}\n\n${answer}\n\n[${label}](${site}${url})`).join('\n\n')}
 `
 }
 
 const reference = id => ({ '@id': site + '/#' + id })
 const website = {
-  '@type':'WebSite', ...reference('website'), name:'TeleOS', alternateName:'TeleOS for Mac',
+  '@type':'WebSite', ...reference('website'), name:'TeleOS',
   url:site+'/', inLanguage:'en',
 }
+const setupArticles = systems => setupGuides.filter(guide=>systems.includes(guide.setup)).map(guide=>({
+  '@type':'TechArticle', name:guide.title, url:site+guide.url,
+}))
 const project = {
   '@type':'SoftwareSourceCode', ...reference('project'), name:'TeleOS for Mac',
   description:'A free, open-source game console for Mac that runs local web games and includes Comet Run.',
   codeRepository:repo, license:repo+'/blob/main/LICENSE', programmingLanguage:'Swift',
   runtimePlatform:'macOS 14 or later', version, isAccessibleForFree:true,
   subjectOf:[
-    { '@type':'TechArticle', name:'Install TeleOS', url:site+'/install/' },
+    ...setupArticles(['mac']),
     { '@type':'TechArticle', name:'TeleOS for coding agents', url:site+'/agents/', encodingFormat:'text/html',
       encoding:{ '@type':'MediaObject', contentUrl:site+'/agents.md', encodingFormat:'text/markdown' } },
   ],
@@ -104,13 +113,15 @@ const universalProject = {
   description:'A desktop game console for Windows and Linux that plays TeleOS cartridges.',
   codeRepository:universal, programmingLanguage:'JavaScript',
   runtimePlatform:['Windows','Linux'], isAccessibleForFree:true,
-  subjectOf:{ '@type':'TechArticle', name:'Windows and Linux setup', url:site+'/install/#universal' },
+  subjectOf:setupArticles(['windows','linux']),
 }
 const editions = [reference('project'), reference('universal')]
 
 function crumbList(page) {
   const path = [['TeleOS','/']]
-  if (page.group) {
+  if (page.setup) {
+    path.push(['Install TeleOS','/install/'])
+  } else if (page.group) {
     path.push(page.group === 'Developer guide' ? ['Developers','/developers/'] : ['Docs','/docs/'])
   } else if (page.url.startsWith('/preview/') && page.url !== '/preview/') {
     path.push(['Console tour','/preview/'])
@@ -130,10 +141,11 @@ export function structuredData(page, sections = []) {
   const home = page.url === '/'
   const url = site + page.url
   const graph = []
+  const about = page.setup ? [reference(page.setup === 'mac' ? 'project' : 'universal')] : editions
   const web = {
     '@type': ['/docs/','/developers/','/play-games/','/game-gallery/'].includes(page.url) ? 'CollectionPage' : 'WebPage',
     '@id':url+'#page', url, name:page.title, description:page.description, inLanguage:'en',
-    isAccessibleForFree:true, isPartOf:reference('website'), about:editions,
+    isAccessibleForFree:true, isPartOf:reference('website'), about,
     relatedLink:agentFiles.map(([path])=>site+path),
   }
   if (home) {
@@ -149,7 +161,7 @@ export function structuredData(page, sections = []) {
       web.mainEntity = {
         ...(page.shareImage && { image:site+page.shareImage }),
         '@type':'TechArticle', headline:page.title, description:page.description, url,
-        inLanguage:'en', about:editions, isAccessibleForFree:true,
+        inLanguage:'en', about, isAccessibleForFree:true,
         encoding:{'@type':'MediaObject',contentUrl:site+page.markdown,encodingFormat:'text/markdown'},
         hasPart:sections.map(({title,id})=>({'@type':'WebPageElement',name:title,url:url+'#'+id})),
       }

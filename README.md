@@ -2,7 +2,7 @@
 
 Static website for [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) and [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) at [teleos.games](https://teleos.games/).
 
-![TeleOS for Mac. Your Mac. Your console.](static/assets/preview.jpg)
+![TeleOS. A free game console for Mac, Windows PC and Linux.](static/assets/preview.jpg)
 
 ## Preview the full site
 
@@ -17,13 +17,14 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). The server listens on this comput
 
 The [standalone coming-soon page](public/index.html) stays in `public/`. Open it directly to preview it. It has its own share image. The full build reuses the original logo, sky and GitHub mark from `public/assets/`.
 
-The landing page chooses its wording locally. Review each desktop on the loopback preview with `/?os=mac`, `/?os=windows` and `/?os=linux`. The override is ignored on public hosts. The install prompt stays identical. Agents check the intended computer before selecting an edition.
+The static homepage covers Mac, Windows PC and Linux. It keeps one title, canonical URL and sharing image. JavaScript personalizes visible copy when desktop signals agree. Mobile, ambiguous and script-free visits keep all three choices. Try `/?os=all`, `/?os=mac`, `/?os=windows` and `/?os=linux` on the loopback preview. The override is ignored on public hosts. The install prompt stays identical. Agents check the intended computer before selecting an edition.
 
 ## Explore the site
 
 | Try | Page |
 | --- | --- |
 | Copy the installation prompt or install by hand | [Install TeleOS](https://teleos.games/install/#codex) |
+| Check a specific computer | [Mac](https://teleos.games/install/mac/) · [Windows PC](https://teleos.games/install/windows/) · [Linux](https://teleos.games/install/linux/) |
 | Open Terminal for the first time and install Codex | [Optional beginner guide](https://teleos.games/docs/terminal/#install-codex) |
 | Watch the films with captions and transcripts | [Overview](https://teleos.games/overview/) · [2.0 release film](https://teleos.games/overview/release/) |
 | Choose a game | [Play Games](https://teleos.games/play-games/) and [Discover](https://teleos.games/docs/shops/) |
@@ -48,6 +49,8 @@ curl -I http://127.0.0.1:4173/
 curl -H 'Accept: text/markdown' http://127.0.0.1:4173/
 curl http://127.0.0.1:4173/agents.md
 ```
+
+The GitHub icon lists the Mac and Universal consoles, Platform, the Game Gallery and the website. It uses a native disclosure with direct links. Check all five destinations without a GitHub login before publication. Each setup guide has a stable URL and names its intended OS, even when someone is reading it on another device.
 
 Source HTML contains the page text, useful questions, descriptive titles, canonicals and social preview tags. `src/discovery.mjs` describes the project, guide sections, breadcrumbs and video in JSON-LD. Keep it consistent with the visible site. [Google’s guidance for AI search features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) also applies to the indexable pages here. Search engines and agents decide what to retrieve and display.
 

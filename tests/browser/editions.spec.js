@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { repo, universal, installPrompt } from '../../src/catalog.mjs'
+import { repo, universal, installPrompt, setupGuides, site } from '../../src/catalog.mjs'
 
 const devices = [
   ['Mac', 'MacIntel', 'Macintosh; Intel Mac OS X', 'macOS', 'mac'],
@@ -22,9 +22,10 @@ for (const [computer, platform, ua, hint, os] of devices) {
     await expect(page.locator('#hero-title b')).toHaveText('Your '+computer+'.')
     await expect(page.locator('.hero-copy')).toContainText('turns your '+computer+' into a game console')
     await expect(page.locator('.edition-link')).toContainText(mac ? 'Windows and Linux' : 'available for Mac')
-    await expect(page.locator('.nav-github')).toHaveAttribute('href',mac ? repo : universal)
-    await expect(page.locator('.nav-github')).toHaveAccessibleName(
-      (mac ? 'TeleOS for Mac' : 'TeleOS Universal') + ' on GitHub (opens in a new tab)')
+    await expect(page).toHaveTitle('TeleOS · Free Game Console for Mac, Windows PC and Linux')
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',site+'/')
+    await expect(page.locator('.edition-guides')).toBeHidden()
+    await expect(page.locator('.repo-panel a').nth(mac ? 0 : 1)).toHaveAttribute('href',mac ? repo : universal)
     await expect(page.locator('.open-row a.button')).toHaveAttribute('href',mac ? repo : universal)
     await expect(page.locator('.home-page main')).not.toContainText('Universal Saves')
     await expect(page.locator('#install-prompt')).toHaveText(installPrompt)
@@ -65,9 +66,93 @@ test('mobile Linux never selects a desktop edition automatically and local revie
     })
   })
   await page.goto('/')
-  await expect(page.locator('.edition-link')).toContainText('Windows and Linux')
+  await expectGeneric(page)
   for (const [computer,,,,os] of devices) {
     await page.goto('/?os='+os)
     await expect(page.locator('#hero-title b')).toHaveText('Your '+computer+'.')
   }
+})
+
+async function expectGeneric(page) {
+  await expect(page).toHaveTitle('TeleOS · Free Game Console for Mac, Windows PC and Linux')
+  await expect(page.locator('#hero-title b')).toHaveText('Your computer.')
+  await expect(page.locator('.hero-copy')).toContainText('Mac, Windows PC or Linux desktop')
+  await expect(page.locator('.edition-link')).toBeHidden()
+  await expect(page.locator('.edition-guides')).toBeVisible()
+  await expect(page.locator('.edition-guides a')).toHaveText(['Mac','Windows PC','Linux'])
+  await expect(page.locator('#install-prompt')).toHaveText(installPrompt)
+  await expect(page.locator('.open-row a.button')).toHaveAttribute('href','/open-source/#play')
+  await expect(page.locator('#requirements p')).toContainText('Windows PC or Linux desktop')
+}
+
+test('unknown, ambiguous, iPad desktop mode and ChromeOS keep all choices', async ({page})=>{
+  for (const [platform,ua,touch,hint] of [
+    ['','Unknown device',0,''],
+    ['MacIntel','Macintosh; Intel Mac OS X',5,''],
+    ['Linux x86_64','X11; CrOS x86_64',0,'Chrome OS'],
+    ['MacIntel','Windows NT 10.0',0,'Windows'],
+    ['FreeBSD','X11; FreeBSD',0,''],
+  ]) {
+    // Use a fresh tab so each visit has exactly one set of signals.
+    const visit = await page.context().newPage()
+    await visit.addInitScript(({platform,ua,touch,hint})=>{
+      Object.defineProperties(navigator,{
+        platform:{value:platform}, userAgent:{value:ua}, maxTouchPoints:{value:touch},
+        userAgentData:{value:hint ? {platform:hint, mobile:false} : undefined},
+      })
+    },{platform,ua,touch,hint})
+    await visit.goto('/')
+    await expect(visit.locator('html')).toHaveAttribute('data-system','all')
+    await expectGeneric(visit)
+    await visit.close()
+  }
+})
+
+test('all setup links open stable OS guides with the shared Codex prompt',async ({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',
+    {value:{async writeText(value){window.copied=value}}}))
+  for (const guide of setupGuides) {
+    await page.goto('/?os=all')
+    await expectGeneric(page)
+    await page.locator('.edition-guides a[href="'+guide.url+'"]').click()
+    await expect(page.locator('h1')).toHaveText(guide.title)
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',site+guide.url)
+    const button = page.locator('.prose .prompt button')
+    await button.click()
+    expect(await page.evaluate(()=>window.copied)).toBe(installPrompt)
+    await expect(page.locator('.footer-links [target]').first()).toHaveAttribute('href',guide.setup==='mac'?repo:universal)
+  }
+})
+
+test('production URL ignores preview parameters and never redirects on platform detection',async ({page,baseURL})=>{
+  await page.addInitScript(()=>Object.defineProperties(navigator,{
+    userAgentData:{value:{platform:'Windows',mobile:false}},
+    userAgent:{value:'Windows NT 10.0'},platform:{value:'Win32'},
+  }))
+  // Serve the local build in place of every production-origin request.
+  await page.route(site+'/**',async route=>{
+    const request = new URL(route.request().url())
+    const response = await page.request.get(baseURL+request.pathname+request.search)
+    await route.fulfill({response})
+  })
+  await page.goto(site+'/?os=mac')
+  await expect(page).toHaveURL(site+'/?os=mac')
+  await expect(page.locator('#hero-title b')).toHaveText('Your Windows PC.')
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',site+'/')
+  await expect(page).toHaveTitle('TeleOS · Free Game Console for Mac, Windows PC and Linux')
+})
+
+test.describe('without JavaScript',()=>{
+  test.use({javaScriptEnabled:false})
+  test('all platforms, source links and the manual prompt remain reachable', async ({page})=>{
+    await page.goto('/?os=windows')
+    await expectGeneric(page)
+    await page.locator('.nav-github').click()
+    await expect(page.locator('.repo-panel a')).toHaveCount(5)
+    await expect(page.locator('.repo-panel a').last()).toBeVisible()
+    await page.locator('.nav-github').click()
+    await page.locator('.edition-guides a').last().click()
+    await expect(page.locator('h1')).toHaveText('Install TeleOS on Linux')
+    await expect(page.locator('.prose .prompt code')).toHaveText(installPrompt)
+  })
 })

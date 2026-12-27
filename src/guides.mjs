@@ -16,7 +16,7 @@ hljs.registerLanguage('bash', bash)
 function snippet(content, language, index) {
   const id = `snippet-${index}`
   const prompt = language === 'prompt'
-  const label = ({ sh:'Terminal', prompt:'Codex prompt', js:'JavaScript', xml:'XML', html:'HTML', text:'Files' })[language] || language
+  const label = ({ sh:'Terminal', powershell:'PowerShell', prompt:'Codex prompt', js:'JavaScript', xml:'XML', html:'HTML', text:'Files' })[language] || language
   const code = hljs.getLanguage(language) ? hljs.highlight(content, { language }).value : esc(content)
   return `<div class="snippet ${prompt ? 'prompt' : language === 'sh' ? 'terminal' : ''}">
     <div class="snippet-heading">${icon(prompt ? 'square-terminal' : 'code',17)} ${esc(label)}
@@ -151,16 +151,17 @@ const sideNav = page => `<nav class="guide-menu" aria-label="Guide navigation">
 
 export function guide(page, {html, headings}) {
   const index = readingOrder.indexOf(page)
-  const prev = readingOrder[index-1]
-  const next = page === basics ? readingOrder[0] : readingOrder[index+1]
+  const prev = index >= 0 ? readingOrder[index-1] : undefined
+  const next = index >= 0 ? readingOrder[index+1] : readingOrder[0]
   const developer = page.group === 'Developer guide'
-  const hub = developer ? '/developers/' : '/docs/'
+  const hub = page.setup ? '/install/' : developer ? '/developers/' : '/docs/'
+  const hubLabel = page.setup ? 'Install TeleOS' : developer ? 'Developers' : 'Docs'
   const toc = `<nav aria-label="Page sections">${headings.map(({id,title,level}) =>
     `<a href="#${id}" class="level-${level}">${esc(title)}</a>`).join('')}</nav>`
   const content = `<div class="docs-layout wrap">
     <div class="rail">${sideNav(page)}</div>
     <article class="article">
-      <div class="breadcrumbs"><a href="${hub}">${developer ? 'Developers' : 'Docs'}</a> ${icon('chevron-right',15)} <span>${esc(page.label)}</span>
+      <div class="breadcrumbs"><a href="${hub}">${hubLabel}</a> ${icon('chevron-right',15)} <span>${esc(page.label)}</span>
         <button data-share type="button" aria-label="Copy link to this page" title="Copy link to this page">${icon('link',16)}<span>Copy link</span></button>
       </div>
       <div class="mobile-doc-nav">

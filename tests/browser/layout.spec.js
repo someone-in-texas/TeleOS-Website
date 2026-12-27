@@ -51,7 +51,7 @@ test('main templates and dialogs meet automated accessibility checks', async ({ 
       }
     }
   }
-  for (const route of ['/', '/play-games/', '/game-gallery/', '/docs/shops/', '/docs/saves/', '/developers/saves/', '/?os=windows', '/?os=linux', '/for-artists/', '/preview/shops/', '/overview/', '/overview/release/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
+  for (const route of ['/', '/play-games/', '/game-gallery/', '/docs/shops/', '/docs/saves/', '/developers/saves/', '/install/mac/', '/install/windows/', '/install/linux/', '/?os=all', '/?os=windows', '/?os=linux', '/for-artists/', '/preview/shops/', '/overview/', '/overview/release/', '/preview/', '/preview/comet-run/sunset-canyon/', '/install/', '/docs/', '/docs/terminal/', '/docs/controls/', '/docs/comet-run/', '/agents/', '/cartridge-spec/', '/tv/', '/make-games/#play', '/examples/orbit-tap/']) {
     for (const width of [1366,375]) {
       await page.setViewportSize({width,height:850})
       await page.goto(route)
@@ -61,6 +61,13 @@ test('main templates and dialogs meet automated accessibility checks', async ({ 
       if (route.endsWith('#play')) await expect(page.frameLocator('iframe').locator('#play')).toBeVisible()
       await audit(route + ' ' + width)
     }
+  }
+  await page.goto('/?os=all')
+  for (const width of [1366,375]) {
+    await page.setViewportSize({width,height:850})
+    await page.locator('.nav-github').click()
+    await audit('GitHub repositories ' + width)
+    await page.keyboard.press('Escape')
   }
   await page.goto('/game-gallery/')
   await page.locator('[data-filter="multi"]').click()
@@ -75,7 +82,8 @@ test('main templates and dialogs meet automated accessibility checks', async ({ 
   await page.locator('.menu-button').click()
   await audit('mobile menu')
   await page.keyboard.press('Escape')
-  await page.locator('.nav-tools [data-search]').click()
+  await page.locator('.menu-button').click()
+  await page.locator('.compact-search').click()
   await expect(page.locator('.results a').first()).toBeVisible()
   await audit('search')
   await page.keyboard.press('Escape')

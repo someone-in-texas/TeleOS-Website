@@ -13,14 +13,17 @@ test.beforeEach(async ({page}) => {
 
 test('external destinations open another tab and leave the source intact', async ({page, context}) => {
   await context.route('https://**/*', route => route.fulfill({ contentType:'text/html', body:'<title>Destination</title>' }))
-  for (const [url, selector] of [['/', '.nav-github'], ['/install/', '.article .external-link'], ['/preview/', '.footer-links [target]']]) {
+  for (const [url, selector, destination] of [
+    ['/', '.repo-panel a', repo],
+    ['/install/', '.article .external-link', repo],
+    ['/preview/?os=windows', '.footer-links [target]', universal],
+  ]) {
     await page.goto(url)
     const start = page.url()
+    if (url === '/') await page.locator('.nav-github').click()
     const link = page.locator(selector).first()
     const href = await link.getAttribute('href')
-    const system = await page.locator('html').getAttribute('data-system')
-    // The walkthrough lists the native Mac source first for every visitor.
-    expect(href).toContain(url === '/install/' || system === 'mac' ? repo : universal)
+    expect(href).toContain(destination)
     const popup = context.waitForEvent('page')
     await link.click()
     const target = await popup

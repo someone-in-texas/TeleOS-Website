@@ -10,7 +10,7 @@ try {
   browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' })
   // Capture the same default page on all build machines.
-  await page.goto(artists ? url+'for-artists/' : url+'?os=mac')
+  await page.goto(artists ? url+'for-artists/' : url+'?os=all')
   if (artists) {
     await page.evaluate(() => {
       const label = document.createElement('p')
@@ -29,7 +29,7 @@ try {
       h1 { font-size:4.25rem; max-width:540px; line-height:1.09; margin:0; text-wrap:balance }
     `})
   } else await page.addStyleTag({content: `
-    #site-nav, .nav-tools, .hero-copy .actions, .install-hint, main > section:not(.hero), footer { display: none }
+    #site-nav, .nav-tools, .hero-copy .actions, .install-hint, .edition-guides, main > section:not(.hero), footer { display: none }
     .masthead { pointer-events: none }
     .nav-row { height: 132px }
     .brand { font-size: 2rem }

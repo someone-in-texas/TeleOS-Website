@@ -5,9 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { relative, sep } from 'node:path'
 import { DOMParser, parseHTML } from 'linkedom'
 import { unzipSync } from 'fflate'
-import { guides, installPrompt, gamePrompt, repo, screens, site, variants, worlds } from '../src/catalog.mjs'
+import { guides, installPrompt, gamePrompt, repo, screens, site, variants, worlds, setupGuides, universal, platform, websiteRepo } from '../src/catalog.mjs'
 import { agentFiles, linkHeader, questions } from '../src/discovery.mjs'
-import { games, featuredGames, artwork, filename, remote, verify } from '../src/game-gallery.mjs'
+import { games, featuredGames, artwork, filename, remote, verify, gallery } from '../src/game-gallery.mjs'
 import { galleryPage } from '../src/gallery-page.mjs'
 import { playPage } from '../src/play-games.mjs'
 import { manifest } from '../static/assets/manifest.js'
@@ -148,6 +148,44 @@ test('pages have unique titles, canonical routes and share metadata', () => {
     }
   }
   assert.equal(pages.get('/404.html').querySelector('meta[name=robots]').getAttribute('content'),'noindex')
+})
+
+test('the initial response covers every desktop and links to one searchable guide per system',()=>{
+  const home = pages.get('/')
+  const title = 'TeleOS · Free Game Console for Mac, Windows PC and Linux'
+  assert.equal(home.title,title)
+  for (const selector of ['meta[property="og:title"]','meta[name="twitter:title"]']) {
+    assert.equal(home.querySelector(selector).getAttribute('content'),title)
+  }
+  assert.match(home.querySelector('meta[name=description]').getAttribute('content'),/Mac, Windows PC or Linux/)
+  assert.match(home.querySelector('.hero-copy p').textContent,/Mac, Windows PC or Linux/)
+  assert.deepEqual([...home.querySelectorAll('.edition-guides a')].map(a=>a.getAttribute('href')),setupGuides.map(g=>g.url))
+  const graph = doc => JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+  const projects = graph(home).filter(e=>e['@type']==='SoftwareSourceCode')
+  assert.equal(graph(home).find(e=>e['@type']==='WebPage').name,title)
+  assert.doesNotMatch(read('/sitemap.xml'),/\?os=|#(universal|requirements)/)
+  for(const g of setupGuides) {
+    const page = pages.get(g.url)
+    const project = projects.find(e=>e.codeRepository===(g.setup==='mac'?repo:universal))
+    assert.ok(project.subjectOf.some(entry=>entry.url===site+g.url && entry.name===g.title))
+    assert.equal(page.querySelector('h1').textContent,g.title)
+    assert.equal(page.querySelector('.prompt code').textContent,installPrompt)
+    assert.equal(page.querySelectorAll('.prompt').length,1)
+    assert.ok(pages.get('/install/').querySelector('a[href="'+g.url+'"]'))
+    assert.ok(read('/index.md').includes(site+g.markdown))
+    const item=graph(page).find(e=>e['@type']==='WebPage')
+    assert.deepEqual(item.about,[{'@id':project['@id']}])
+    assert.deepEqual(item.breadcrumb.itemListElement.map(e=>e.item),[site+'/',site+'/install/',site+g.url])
+    assert.ok(read(g.markdown).includes(installPrompt))
+  }
+})
+
+test('the GitHub disclosure always lists both consoles and the three supporting projects',()=>{
+  for(const [url,doc] of pages) {
+    if(!doc.querySelector('.masthead')) continue
+    assert.deepEqual([...doc.querySelectorAll('.repositories a')].map(a=>a.getAttribute('href')),
+      [repo,universal,platform,gallery,websiteRepo],url)
+  }
 })
 
 test('each guide heading has a copyable, searchable anchor and a table of contents link', () => {

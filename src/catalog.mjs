@@ -2,6 +2,7 @@ export const site = 'https://teleos.games'
 export const repo = 'https://github.com/someone-in-texas/TeleOS-for-Mac'
 export const universal = 'https://github.com/someone-in-texas/TeleOS-Universal'
 export const platform = 'https://github.com/someone-in-texas/TeleOS-Platform'
+export const websiteRepo = 'https://github.com/someone-in-texas/TeleOS-Website'
 // Keep the published Mac version separate from guides for the next release.
 export const version = '2.1.0'
 export const guideVersion = '3.0'
@@ -64,7 +65,18 @@ export const basics = {
 }
 export const readingOrder = groups.flatMap(([group, items]) => items.map(([id, label, title, description, icon]) =>
   ({ id, label, title, description, icon, group, url: `/${id}/`, markdown: id === 'agents' ? '/agents.md' : `/${id}/index.md` })))
-export const guides = [...readingOrder, basics]
+export const setupGuides = [
+  ['mac','Mac setup','Install TeleOS on Mac',
+    'Check macOS and Swift, find an existing copy and start a Comet Run race in the Mac app.'],
+  ['windows','Windows setup','Install TeleOS on a Windows PC',
+    'Check your Windows processor and PowerShell tools, try TeleOS Universal in a temporary library and play Signal Bench.'],
+  ['linux','Linux setup','Install TeleOS on Linux',
+    'Check your Linux desktop, CPU and Node.js installation. Try TeleOS Universal, verify graphics and resume a game.'],
+].map(([setup,label,title,description]) => ({
+  setup, label, title, description, id:'install/'+setup, group:'Setup guides', icon:'monitor',
+  url:'/install/'+setup+'/', markdown:'/install/'+setup+'/index.md',
+}))
+export const guides = [...readingOrder, basics, ...setupGuides]
 export const getGuide = id => {
   const result = guides.find(page => page.id === id)
   if (!result) throw new Error(`Unknown guide: ${id}`)
