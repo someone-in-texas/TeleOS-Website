@@ -159,7 +159,13 @@ export function guide(page, {html, headings}) {
   const toc = `<nav aria-label="Page sections">${headings.map(({id,title,level}) =>
     `<a href="#${id}" class="level-${level}">${esc(title)}</a>`).join('')}</nav>`
   const content = `<div class="docs-layout wrap">
-    <div class="rail">${sideNav(page)}</div>
+    <div class="guide-sidebar">
+      <button type="button" class="rail-jump" data-edge="top" aria-label="Jump to the top of the guide list"
+        title="Top of guide list" aria-controls="guide-list" hidden>${icon('chevron-up',18)}</button>
+      <div class="rail" id="guide-list">${sideNav(page)}</div>
+      <button type="button" class="rail-jump" data-edge="bottom" aria-label="Jump to the bottom of the guide list"
+        title="Bottom of guide list" aria-controls="guide-list" hidden>${icon('chevron-down',18)}</button>
+    </div>
     <article class="article">
       <div class="breadcrumbs"><a href="${hub}">${hubLabel}</a> ${icon('chevron-right',15)} <span>${esc(page.label)}</span>
         <button data-share type="button" aria-label="Copy link to this page" title="Copy link to this page">${icon('link',16)}<span>Copy link</span></button>

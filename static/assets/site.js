@@ -123,9 +123,35 @@ addEventListener('hashchange', showAnswer)
 const tableOfContents = all('.toc nav a')
 const sections = tableOfContents.map(a => document.getElementById(a.hash.slice(1)))
 const rail = one('.rail')
-const activeGuide = one('.rail [aria-current]')
-if (activeGuide && activeGuide.offsetTop + 75 > rail.clientHeight) {
-  rail.scrollTop = activeGuide.offsetTop - rail.clientHeight / 2
+if (rail) {
+  const first = one('.rail-jump[data-edge="top"]')
+  const last = one('.rail-jump[data-edge="bottom"]')
+  const activeGuide = one('[aria-current]', rail)
+  let shown = false
+  function syncEdges() {
+    const height = rail.clientHeight
+    // Center a deep link once, including when the mobile menu becomes a sidebar.
+    if (height && !shown && activeGuide && activeGuide.offsetTop + 75 > height) {
+      rail.scrollTop = activeGuide.offsetTop - height / 2
+    }
+    shown = height > 0
+    const end = rail.scrollHeight - height
+    first.hidden = !shown || rail.scrollTop <= 1
+    last.hidden = !shown || end - rail.scrollTop <= 1
+  }
+  function jump(toEnd) {
+    const links = all('button, a', rail)
+    links.at(toEnd ? -1 : 0).focus({ preventScroll: true })
+    rail.scrollTo({ top: toEnd ? rail.scrollHeight : 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
+  first.addEventListener('click', () => jump(false))
+  last.addEventListener('click', () => jump(true))
+  rail.addEventListener('scroll', syncEdges, { passive: true })
+  const observer = new ResizeObserver(syncEdges)
+  observer.observe(rail)
+  observer.observe(one('.guide-menu', rail))
+  syncEdges()
 }
 let previous
 function syncScroll() {

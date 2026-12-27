@@ -78,11 +78,34 @@
   display: grid; grid-template-columns: minmax(205px, 18%) minmax(0, 750px) minmax(180px, 16%);
   column-gap: clamp(36px, 4.7vw, 79px); justify-content: center; align-items: start; padding: 40px 0 90px;
 }
+.guide-sidebar, .toc { position: sticky; top: calc(var(--header) + 26px) }
 .rail, .toc {
-  position: sticky; top: calc(var(--header) + 26px); overflow: auto;
+  overflow: auto;
   max-height: calc(100svh - var(--header) - 44px); padding: 5px 6px 24px;
   scrollbar-width: thin; scrollbar-color: #a0bfff44 transparent; scroll-padding-top: 16px;
 }
+.rail {
+  position: relative; max-height: calc(100svh - var(--header) - 70px);
+  padding-bottom: 6px; scroll-padding-block: 16px;
+}
+.rail:not(:focus-within) {
+  mask-image: linear-gradient(var(--edge-top, black), black 14px, black calc(100% - 14px), var(--edge-bottom, black));
+}
+.guide-sidebar:has([data-edge="top"]:not([hidden])) .rail { --edge-top: transparent }
+.guide-sidebar:has([data-edge="bottom"]:not([hidden])) .rail { --edge-bottom: transparent }
+.rail-jump {
+  position: absolute; left: 50%; translate: -50% 0; width: 70%; height: 26px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  color: #85c7ed; border-radius: 8px;
+}
+.rail-jump[hidden] { display: none }
+.rail-jump[data-edge="top"] { bottom: 100% }
+.rail-jump[data-edge="bottom"] { top: 100% }
+.rail-jump::before, .rail-jump::after {
+  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #84e9ff59);
+}
+.rail-jump::after { transform: scaleX(-1) }
+.rail-jump:is(:hover, :focus-visible) { background-color: #67ceff12; color: var(--aqua) }
 .guide-menu > div { margin: 28px 0 0 }
 .guide-menu h2, .toc > p {
   font: 680 .79rem/1.4 Inter, sans-serif; color: #eff2ff; margin: 0 0 10px; letter-spacing: .005em;
@@ -323,7 +346,7 @@
 }
 @media (max-width: 900px) {
   .docs-layout { grid-template-columns: minmax(0, 740px); --gutter: max(20px, 5.5vw); padding: 24px 0 60px }
-  .rail { display: none }
+  .guide-sidebar { display: none }
   .mobile-doc-nav { grid-template-columns: 1fr 1fr }
   .mobile-doc-nav details:first-child { display: block }
 }

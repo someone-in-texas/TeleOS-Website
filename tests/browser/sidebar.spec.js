@@ -1,0 +1,55 @@
+import { test, expect } from '@playwright/test'
+
+test('guide sidebar cues track scrolling and jump without moving the article', async ({ page }) => {
+  await page.goto('/docs/controls/')
+  const rail = page.locator('.rail')
+  const top = page.getByRole('button', { name: 'Jump to the top of the guide list', includeHidden: true })
+  const bottom = page.getByRole('button', { name: 'Jump to the bottom of the guide list', includeHidden: true })
+  await expect(top).toHaveCount(1)
+  await expect(top).toBeHidden()
+  await expect(bottom).toBeVisible()
+  await rail.evaluate(el => { el.scrollTop = (el.scrollHeight - el.clientHeight) / 2 })
+  await expect(top).toBeVisible()
+  await expect(bottom).toBeVisible()
+  const before = await page.evaluate(() => window.scrollY)
+  await bottom.click()
+  await expect(rail.locator('a').last()).toBeInViewport({ ratio: 1 })
+  await expect(bottom).toBeHidden()
+  await expect(top).toBeVisible()
+  await top.focus()
+  await page.keyboard.press('Enter')
+  await expect(rail.locator('.search-button')).toBeFocused()
+  await expect(top).toBeHidden()
+  await expect(bottom).toBeVisible()
+  expect(await page.evaluate(() => window.scrollY)).toBe(before)
+  await expect(page).toHaveURL(/\/docs\/controls\/$/)
+})
+
+test('deep guide links and resizing show only the relevant sidebar controls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 })
+  await page.goto('/developers/input/')
+  const controls = page.locator('.rail-jump:visible')
+  await expect(controls).toHaveCount(0)
+  await expect(page.locator('.mobile-doc-nav .rail-jump')).toHaveCount(0)
+  await page.setViewportSize({ width: 1180, height: 640 })
+  await expect(page.locator('.rail [aria-current]')).toBeInViewport({ ratio: 1 })
+  await expect(controls).toHaveCount(2)
+  await page.setViewportSize({ width: 1280, height: 1800 })
+  await expect(controls).toHaveCount(0)
+  await page.setViewportSize({ width: 1280, height: 790 })
+  await expect(controls).toHaveCount(1)
+  await expect(controls).toHaveAttribute('data-edge', 'bottom')
+})
+
+test('the sidebar stays scrollable without JavaScript and has no inactive controls', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL })
+  try {
+    await page.goto('/developers/input/')
+    await expect(page.locator('.rail-jump:visible')).toHaveCount(0)
+    const end = page.locator('.rail a').last()
+    await end.scrollIntoViewIfNeeded()
+    await expect(end).toBeInViewport()
+  } finally {
+    await page.close()
+  }
+})
