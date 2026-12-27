@@ -1,0 +1,40 @@
+## Which version do I have? {#version}
+
+On Mac, choose **TeleOS → About TeleOS** from the menu bar. In Universal, open **Settings → Help & About → About TeleOS Universal**. Check the version and build before following a guide or moving a save.
+
+| Computer | Edition | First game |
+| --- | --- | --- |
+| [Mac](/install/mac/) | TeleOS for Mac | Comet Run |
+| [Windows PC](/install/windows/) | TeleOS Universal source preview | Signal Bench |
+| [Linux desktop](/install/linux/) | TeleOS Universal source preview | Signal Bench |
+
+These guides describe TeleOS {{guideVersion}}. The [published Mac reference](/open-source/#releases) is {{macVersion}}, build {{macBuild}}. If you’re on 2.1, your Settings menu looks different and you won’t see **Save Data**. Keep your existing library and follow the instructions for your installed version.
+
+Both editions use the same cartridge folders. A game can still require a newer version or a feature your computer lacks. Check the game’s requirements before installing. [Moving progress between computers](/docs/saves/#transfer) takes a separate step.
+
+## Before trying Universal {#universal}
+
+TeleOS Universal is a **source preview** for x64 and ARM64. You run it from a project folder. Use a native desktop session, keep your current installation intact and [try a temporary library first](/install/#universal).
+
+- **Windows** · The x64 and ARM64 builds have run in virtual machines. Full controller and power tests are still open. Start with a keyboard and mouse.
+- **Linux** · The desktop checks ran on Ubuntu 22.04 under X11. The virtual displays couldn’t verify WebGL effects. Ubuntu 24.04 can block the sandbox at launch. If that happens, stop and leave the protections enabled.
+- **On your computer** · A test in a virtual machine can’t tell you how your TV, speakers or controller will behave. Check those separately. A physical gamepad needs [additional controller support](/docs/controllers/#support) in Universal.
+
+Signal Bench, the Home artwork and the menu music are included. [Comet Run and the Game Gallery](/install/#comet-run) are an optional download. Keep the same folder for future launches.
+
+## Try the five-minute check {#check}
+
+In Universal, open **Settings → Help & About → About TeleOS Universal → Compatibility Check**. You can do this offline. The test uses a temporary game and leaves your library and play history alone.
+
+1. Select your computer type or **Not sure**. Choose **Start Star Trail**.
+2. Light two stars, then choose **Go Home**. Choose **Resume Star Trail**. Both stars should still be lit.
+3. Light the third star and finish. Check full screen, sound or an already connected controller if you like. You can skip any of these.
+4. Review the results. Choose **Finish** to leave without saving a report.
+
+## Share only what you choose {#report}
+
+Nothing is sent automatically. To keep a copy, use the mouse or keyboard in a window. Open **Preview local report**, review the JSON, choose **Save report…** and confirm. Select a folder without an existing `TeleOS-Compatibility.json`.
+
+The report includes your OS family, CPU type, display and controller categories, build and test results. It leaves out saves, screenshots, paths and accounts. Read the [reporting guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/testing.md) before sharing.
+
+For a possible security or data loss problem, stop the test. Preserve your files and use the [private reporting instructions](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/SECURITY.md). Keep sensitive details out of public issues.

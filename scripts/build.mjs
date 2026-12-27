@@ -150,7 +150,7 @@ publish(gamePage,gameDoc.toString())
 write('assets/search.json',JSON.stringify(index))
 write('llms.txt', `# TeleOS
 
-> Free, open-source game console. Choose TeleOS for Mac on macOS and TeleOS Universal on Windows or Linux. Use the selected checkout for version-specific instructions.
+> Free, open-source game console. Choose TeleOS for Mac on macOS or the TeleOS Universal source preview on Windows and Linux. Use the selected checkout for version-specific instructions.
 
 ## Start here
 

@@ -1,6 +1,6 @@
 ## Play for free {#play}
 
-Both editions are free. TeleOS for Mac comes with Comet Run and two controller profiles. TeleOS Universal starts with Signal Bench and offers Comet Run as an optional download. You can install either edition by hand and play offline.
+Both editions are free. TeleOS for Mac comes with Comet Run and two controller profiles. The TeleOS Universal **source preview** for Windows and Linux starts with Signal Bench. [Comet Run and the Game Gallery](/install/#comet-run) are optional. Once installed, you can play either starter offline.
 
 [Install TeleOS](/install/) · [Mac source](https://github.com/someone-in-texas/TeleOS-for-Mac) · [Universal source](https://github.com/someone-in-texas/TeleOS-Universal)
 
@@ -14,7 +14,7 @@ You can browse the [Game Gallery](/game-gallery/) in Discover and read these gui
 
 ## What is open source? {#license}
 
-The Mac project’s [MIT license](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/LICENSE) covers its code, examples, scripts, tests and documentation text. Keep the copyright and permission notice with copies or substantial portions.
+Read the MIT license for the code you use in [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/LICENSE), [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/LICENSE) or [Platform](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/LICENSE). Keep the copyright and permission notice with copies or substantial portions. Universal also includes [notices for the runtime and other components](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/NOTICE).
 
 The logo, screenshots, artwork, audio and video have [separate media terms](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/NOTICE). Keep the notice with permitted redistributions. Check the terms for any other game, controller profile or artwork you include.
 
@@ -28,13 +28,15 @@ All official TeleOS games are free. We encourage independent developers to [open
 
 Build a small game, share a controller profile or [open your own shop](/developers/shops/). You can give players one GitHub address for a whole collection.
 
-To report a problem with [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/issues) or [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal/issues), include the TeleOS version, operating system, exact steps, what you expected and what happened. Remove personal details from screenshots.
+For an ordinary bug in [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/issues) or [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal/issues), include the TeleOS version and build, operating system, exact steps, what you expected and what happened. Remove personal details. On Universal, you can [check your computer privately](/docs/compatibility/#check) first. Keep sensitive reports and save files out of public issues.
 
 For Universal, read its [contributor instructions](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/AGENTS.md). For Mac, read its [contributor instructions](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and [test guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/TESTING.md). You can make personal games, profiles and shops with contributor mode off.
 
 ## Release notes {#releases}
 
-In TeleOS 2.1, [install or update a game with your controller](/docs/shops/#install) in Discover. Supported controllers also give a subtle tap when browsing. Turn it off in [Settings → Controllers → Menu haptics](/docs/controllers/#battery).
+**TeleOS 3.0 guides** cover the new [Settings menu](/docs/controls/#settings) and [Universal Saves](/docs/saves/). Check [which edition and build you have](/docs/compatibility/) before following a guide. TeleOS Universal runs from source during the preview.
+
+[TeleOS for Mac 2.1.0, build 20](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.1.0) added [controller installs and updates](/docs/shops/#install) in Discover. Supported controllers also give a subtle tap when browsing. [Learn about menu haptics](/docs/controllers/#battery).
 
 All games in the official [TeleOS Game Gallery](/game-gallery/) are free to play. Each project sets its own license for code and media.
 

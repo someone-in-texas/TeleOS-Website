@@ -10,7 +10,7 @@ If Codex is new to you, [open Terminal and set up Codex](/docs/terminal/#install
 
 ## Find an existing copy {#existing}
 
-In Finder, choose **Go → Home → Applications** and look for **TeleOS**. You might also have a shortcut on your Desktop. If the app is already there, open it and check **Settings → Help & About** for the version. Use the [update guide](/docs/updates/) for that copy.
+In Finder, choose **Go → Home → Applications** and look for **TeleOS**. You might also have a shortcut on your Desktop. If the app is already there, open it and choose **TeleOS → About TeleOS** from the Mac menu bar. [Check the version](/docs/compatibility/#version) and use the [update guide](/docs/updates/) for that copy.
 
 The usual project folder is `~/Games/TeleOS`. Keep it alongside the app. It can contain games and screenshots. If you see the folder but can’t find the app, show Codex that folder before creating another copy.
 

@@ -12,7 +12,7 @@ export const linkHeader = agentFiles.map(([path, type, title]) =>
 
 export const questions = [
   ['requirements', 'What do I need to run TeleOS?',
-    'On a Mac, use macOS 14 or later and Swift 6. On a Windows PC or Linux desktop, use TeleOS Universal with Node.js, npm and Python. Both editions use Git and work with a keyboard and mouse.',
+    'On a Mac, use macOS 14 or later and Swift 6. On a Windows PC or Linux desktop, try the TeleOS Universal source preview with Node.js, npm and Python. Both editions use Git and work with a keyboard and mouse.',
     '/install/', 'Compare requirements'],
   ['codex-setup', 'Can I ask Codex to install teleos.games?',
     'Yes. Run Codex on the computer where you’ll play and use the same prompt on Mac, Windows or Linux. It checks for an existing installation, helps you review the source and verifies the right edition.',
@@ -24,7 +24,7 @@ export const questions = [
     'Open Discover from Home and choose TeleOS Game Gallery. All games in the official Gallery are free. You can also add a local game or a GitHub repository you trust.',
     '/game-gallery/', 'Browse the Gallery'],
   ['multiplayer', 'Can we play together on a TV?',
-    'Connect your computer to the TV and pair your controllers. Play a local race in Comet Run with up to four players. The Mac edition includes the game. It’s an optional download for Windows and Linux.',
+    'Connect your computer to the TV for a local race with up to four players. Comet Run comes with TeleOS for Mac. On Windows and Linux, add the optional game bundle and set up controller support first.',
     '/tv/#multiplayer', 'Set up a race'],
   ['web-games', 'Can I bring a web game I already made?',
     'Yes. Package your HTML, JavaScript and other built files with a cartridge.xml manifest. TeleOS runs your game in WebKit on Mac or Chromium on Windows and Linux. You can use the same cartridge on all three.',
@@ -42,10 +42,10 @@ export const macAnswers = {
 }
 
 export const pcAnswers = {
-  requirements: 'TeleOS Universal runs from source on Windows and Linux desktops. Check the x64 or ARM64 target, Git, Node.js, npm and Python. You can start with a keyboard and mouse.',
+  requirements: 'The TeleOS Universal source preview runs on Windows and Linux desktops. Check the x64 or ARM64 target, Git, Node.js, npm and Python. You can start with a keyboard and mouse.',
   'codex-setup': 'Yes. Start Codex locally on your {computer} and give it the TeleOS agent guide. It can check your tools, review the TeleOS Universal source with you and verify the console.',
   free: 'Yes. TeleOS Universal is free and open source. The artwork, music and other media have separate terms. You can also run it without a coding agent.',
-  multiplayer: 'Connect your {computer} to the TV and pair your controllers. With the optional Comet Run game installed, start a local race for up to four players.',
+  multiplayer: 'Connect your {computer} to the TV. Add the optional Comet Run bundle and set up controller support for a local race with up to four players.',
   'web-games': 'Yes. Package your HTML, JavaScript and other built files with a cartridge.xml manifest. TeleOS Universal opens the game in Chromium. After a change, close the old session, refresh the library and play again.',
 }
 
@@ -57,7 +57,7 @@ export function homeMarkdown() {
 TeleOS is a free, open-source game console. For teleos.games or www.teleos.games, use the operating system of the computer where the player wants to play. Check for an existing installation first.
 
 - On macOS, use [TeleOS for Mac](${repo}) and the [Mac installation instructions](${repo}/blob/main/docs/agent-install-instructions.md).
-- On a Windows PC or Linux desktop, use [TeleOS Universal](${universal}) and the [Universal installation instructions](${universal}/blob/main/docs/agent-install-instructions.md). Check the native CPU and desktop before setup.
+- On a Windows PC or Linux desktop, use the [TeleOS Universal](${universal}) source preview and the [Universal installation instructions](${universal}/blob/main/docs/agent-install-instructions.md). Check the native CPU and desktop before setup.
 
 Only the selected console is needed for playing or making games.
 
@@ -76,6 +76,7 @@ For a new installation, give your local coding agent this prompt.
 - [Watch the overview](${site}/overview/) · [Transcript](${site}/overview/index.md)
 - [Watch the 2.0 release film](${site}/overview/release/) · [Transcript](${site}/overview/release/index.md)
 - [Play your first game](${site}/docs/getting-started/index.md)
+- [Compare editions and check compatibility](${site}/docs/compatibility/index.md)
 - [Set up a TV and controllers](${site}/tv/index.md)
 - [Make a game with Codex](${site}/make-games/index.md)
 - [Cartridge specification](${site}/cartridge-spec/index.md)
@@ -110,8 +111,8 @@ const project = {
 
 const universalProject = {
   '@type':'SoftwareSourceCode', ...reference('universal'), name:'TeleOS Universal',
-  description:'A desktop game console for Windows and Linux that plays TeleOS cartridges.',
-  codeRepository:universal, programmingLanguage:'JavaScript',
+  description:'A source preview of the TeleOS game console for Windows and Linux desktops.',
+  codeRepository:universal, license:universal+'/blob/main/LICENSE', programmingLanguage:'JavaScript',
   runtimePlatform:['Windows','Linux'], isAccessibleForFree:true,
   subjectOf:setupArticles(['windows','linux']),
 }

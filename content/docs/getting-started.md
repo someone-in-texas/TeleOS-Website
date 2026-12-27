@@ -1,6 +1,8 @@
 ## Find the shelf {#home}
 
-On a Mac, open **TeleOS** in your home folder’s Applications directory. On Windows or Linux, follow [Universal setup](/install/#universal) and launch with `npm run console`. Open **Signal Bench** to try the included game. The race below uses [Comet Run and the optional theme](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/resources.md#try-comet-run-and-the-home-theme).
+On a Mac, open **TeleOS** in your home folder’s Applications directory. Comet Run is included.
+
+On Windows or Linux, follow [Universal setup](/install/#universal). Run `npm run console` to try **Signal Bench**. For the race below, [add Comet Run](/install/#comet-run) and launch with `npm run console -- --bundle official`. Both selections use the same Home artwork and music.
 
 Home shows game covers above the console tools. Use the arrow keys or move the pointer over a cover. Press **Return** to choose it. On a controller, navigate with the stick or D-pad and press **A**.
 

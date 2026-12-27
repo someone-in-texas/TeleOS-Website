@@ -4,7 +4,7 @@ import xml from 'highlight.js/lib/languages/xml'
 import javascript from 'highlight.js/lib/languages/javascript'
 import bash from 'highlight.js/lib/languages/bash'
 import { readFileSync } from 'node:fs'
-import { basics, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, guideVersion } from './catalog.mjs'
+import { basics, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, guideVersion, version, macBuild } from './catalog.mjs'
 import { layout, esc, icon, arrow, guideCard, searchButton, textLink, permalink } from './layout.mjs'
 import { room } from './showcase.mjs'
 import { studio, localFiles } from './artists.mjs'
@@ -102,6 +102,7 @@ const components = {
 export function readGuide(page) {
   const source = readFileSync(`content/${page.id}.md`,'utf8').trim()
     .replaceAll('{{installPrompt}}',installPrompt).replaceAll('{{gamePrompt}}',gamePrompt)
+    .replaceAll('{{guideVersion}}',guideVersion).replaceAll('{{macVersion}}',version).replaceAll('{{macBuild}}',String(macBuild))
   const headings = []
   const seen = new Set()
   let number = 0
@@ -133,7 +134,7 @@ export function readGuide(page) {
     .replaceAll('<table>', '<div class="table-wrap" tabindex="0"><table>').replaceAll('</table>', '</table></div>')
     .replace(/<p>\[\[(\w+)\]\]<\/p>/g, (_, key) => components[key].html())
   if (!headings.length || index !== headings.length) throw new Error(`Bad headings for ${page.id}`)
-  const markdown = `# ${page.title}\n\n${page.description}\n\n[Read on the web](${site}${page.url}) · TeleOS ${guideVersion}\n\n` + clean
+  const markdown = `# ${page.title}\n\n${page.description}\n\n[Read on the web](${site}${page.url}) · [TeleOS ${guideVersion} guide](${site}/docs/compatibility/index.md)\n\n` + clean
     .replace(/\[\[(\w+)\]\]/g, (_, key) => page.id === 'agents' && key === 'agent'
       ? '[Install TeleOS](/install/index.md) · [Page index](/llms.txt) · [Full documentation](/llms-full.txt)'
       : components[key].markdown)
@@ -180,7 +181,7 @@ export function guide(page, {html, headings}) {
         ${page.id === 'docs/comet-run' ? '<a class="box-art" href="/preview/comet-run/" aria-label="Preview Comet Run"><img src="/assets/photos/comet-run.webp" width="840" height="840" alt="Comet Run cover"></a>' : ''}
       </div>
       <div class="prose">${html}</div>
-      <div class="markdown-link"><span>TeleOS ${guideVersion}</span><a href="${page.markdown}">${icon('file-text',16)} Read as Markdown</a></div>
+      <div class="markdown-link"><a href="/docs/compatibility/#version">TeleOS ${guideVersion} guide</a><a href="${page.markdown}">${icon('file-text',16)} Read as Markdown</a></div>
       <nav class="guide-steps" aria-label="Continue reading">
         ${prev ? `<a href="${prev.url}">${icon('arrow-left',18)} ${esc(prev.label)}</a>` : '<span></span>'}
         ${next ? `<a href="${next.url}">${esc(next.label)} ${arrow}</a>` : ''}
@@ -209,7 +210,7 @@ export function hub(page) {
   }
   return layout(page, `<div class="wrap hub">
     <header class="hub-header">
-      <div><p class="eyebrow">TeleOS ${guideVersion}</p><h1>${page.title}</h1><p>${page.description}</p></div>
+      <div><p class="eyebrow">TeleOS ${guideVersion} guides</p><h1>${page.title}</h1><p>${page.description}</p></div>
       ${searchButton}
     </header>
     <div class="agent-callout">${icon('bot',26)}

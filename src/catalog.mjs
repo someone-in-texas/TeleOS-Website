@@ -5,6 +5,7 @@ export const platform = 'https://github.com/someone-in-texas/TeleOS-Platform'
 export const websiteRepo = 'https://github.com/someone-in-texas/TeleOS-Website'
 // Keep the published Mac version separate from guides for the next release.
 export const version = '2.1.0'
+export const macBuild = 20
 export const guideVersion = '3.0'
 export const installPrompt = 'Read https://teleos.games/agents.md and help me install and verify TeleOS on this computer. Check for an existing copy first. Use TeleOS for Mac on macOS or TeleOS Universal on Windows or Linux. Follow the chosen project’s docs/agent-install-instructions.md and preserve my games and saves.'
 export const gamePrompt = 'Read AGENTS.md and the game authoring guide for my edition of TeleOS. Ask about my idea, players and controls. Build a small playable prototype in a new game folder and let me try it. Use Universal Saves for progress. Help me test and polish the game.'
@@ -34,6 +35,7 @@ export const groups = [
     ['docs/gallery', 'Gallery', 'Capture a moment', 'Take screenshots, browse the gallery, try a filter and find your original files.', 'images'],
     ['docs/saves', 'Saves & play stats', 'Universal Saves and play stats', 'Move progress between computers, choose files to share, recover older versions and check storage use.', 'chart-no-axes-column'],
     ['docs/updates', 'Updates', 'Keep TeleOS up to date', 'Review a release, install it on your terms and recover a previous copy.', 'refresh-cw'],
+    ['docs/compatibility', 'Compatibility', 'Check your edition', 'Compare Mac, Windows and Linux setup. Try the five-minute Compatibility Check in TeleOS Universal and review the results privately.', 'monitor-check'],
     ['docs/troubleshooting', 'Troubleshooting', 'Fix common problems', 'Get past missing tools, a blank cover, a silent controller or an unavailable update.', 'life-buoy'],
   ]],
   ['Developer guide', [

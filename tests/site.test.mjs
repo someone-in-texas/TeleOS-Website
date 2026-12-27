@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { relative, sep } from 'node:path'
 import { DOMParser, parseHTML } from 'linkedom'
 import { unzipSync } from 'fflate'
-import { guides, installPrompt, gamePrompt, repo, screens, site, variants, worlds, setupGuides, universal, platform, websiteRepo } from '../src/catalog.mjs'
+import { guides, guideVersion, version, macBuild, installPrompt, gamePrompt, repo, screens, site, variants, worlds, setupGuides, universal, platform, websiteRepo } from '../src/catalog.mjs'
 import { agentFiles, linkHeader, questions } from '../src/discovery.mjs'
 import { games, featuredGames, artwork, filename, remote, verify, gallery } from '../src/game-gallery.mjs'
 import { galleryPage } from '../src/gallery-page.mjs'
@@ -148,6 +148,26 @@ test('pages have unique titles, canonical routes and share metadata', () => {
     }
   }
   assert.equal(pages.get('/404.html').querySelector('meta[name=robots]').getAttribute('content'),'noindex')
+})
+
+test('guides distinguish the Mac reference, the guide series and the Universal source preview', () => {
+  const article = pages.get('/docs/compatibility/').querySelector('.prose').textContent
+  assert.ok(article.includes('TeleOS '+guideVersion))
+  assert.ok(article.includes(version+', build '+macBuild))
+  assert.match(article,/Start Star Trail/)
+  assert.match(article,/Nothing is sent automatically/)
+  assert.match(article,/Ubuntu 24\.04/)
+  assert.match(read('/docs/compatibility/index.md'),/x64 and ARM64/)
+  for (const path of ['/agents.md','/llms.txt','/install/index.md','/install/linux/index.md','/install/windows/index.md']) {
+    assert.match(read(path),/source preview/i,path)
+  }
+  for (const {markdown} of guides) assert.doesNotMatch(read(markdown),/\{\{(?:macBuild|macVersion|guideVersion|installPrompt|gamePrompt)\}\}/)
+  const releases = read('/open-source/index.md')
+  for (const tag of ['2.0.0', version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
+  assert.ok(!read('/index.html').includes(universal+'/releases'))
+  const install = read('/install/index.md')
+  assert.match(install,/npm run console:smoke -- --bundle official/)
+  assert.doesNotMatch(install,/--theme|optional theme/i)
 })
 
 test('the initial response covers every desktop and links to one searchable guide per system',()=>{

@@ -140,7 +140,7 @@ export function home() {
         <p class="eyebrow">Get started</p>
         <h2 id="start-title">Install with Codex.</h2>
         <p data-mac="Copy the prompt into Codex on your Mac. Review the source together, build TeleOS and open your first game." data-pc="Copy the prompt into Codex on your {computer}. Review the source together, start TeleOS Universal and open your first game.">Copy the same prompt into Codex on Mac, Windows or Linux. Review the source together and open your first game.</p>
-        <p class="muted" data-mac="Requires macOS 14 or later and Swift 6. Claude Code and other local coding agents work too." data-pc="For {system} desktops on x64 or ARM64. You’ll need Git, Node.js with npm and Python.">Use TeleOS for Mac on macOS or TeleOS Universal on Windows and Linux.</p>
+        <p class="muted" data-mac="Requires macOS 14 or later and Swift 6. Claude Code and other local coding agents work too." data-pc="Source preview for {system} desktops on x64 or ARM64. You’ll need Git, Node.js with npm and Python.">Use TeleOS for Mac on macOS or the TeleOS Universal source preview on Windows and Linux.</p>
         ${textLink('/install/','See every install method')}
       </div>
       <div class="prompt-card">

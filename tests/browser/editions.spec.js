@@ -27,6 +27,13 @@ for (const [computer, platform, ua, hint, os] of devices) {
     await expect(page.locator('.edition-guides')).toBeHidden()
     await expect(page.locator('.repo-panel a').nth(mac ? 0 : 1)).toHaveAttribute('href',mac ? repo : universal)
     await expect(page.locator('.open-row a.button')).toHaveAttribute('href',mac ? repo : universal)
+    const status = page.locator('.footer-links a[data-pc="Preview status"]')
+    await expect(status).toHaveAttribute('href',mac ? repo+'/releases' : '/docs/compatibility/#universal')
+    if (!mac) {
+      await expect(status).toHaveText('Preview status')
+      await expect(status).not.toHaveAttribute('target', /./)
+      await expect(page.locator('.footer-base')).toContainText('source preview')
+    }
     await expect(page.locator('.home-page main')).not.toContainText('Universal Saves')
     await expect(page.locator('#install-prompt')).toHaveText(installPrompt)
     await expect(page.locator('#requirements p')).toContainText(mac?'Swift 6':'Python')
@@ -122,6 +129,17 @@ test('all setup links open stable OS guides with the shared Codex prompt',async 
     expect(await page.evaluate(()=>window.copied)).toBe(installPrompt)
     await expect(page.locator('.footer-links [target]').first()).toHaveAttribute('href',guide.setup==='mac'?repo:universal)
   }
+})
+
+test('a Linux reader can reach the local compatibility guide and optional game steps',async ({page})=>{
+  await page.goto('/install/linux/')
+  await page.locator('.footer-links').getByRole('link',{name:'Preview status'}).click()
+  await expect(page).toHaveURL(/\/docs\/compatibility\/#universal$/)
+  await expect(page.locator('#universal')).toBeInViewport()
+  await expect(page.locator('.prose')).toContainText('Nothing is sent automatically.')
+  await page.locator('.prose a[href="/install/#comet-run"]').click()
+  await expect(page.locator('#comet-run')).toBeInViewport()
+  await expect(page.locator('.prose')).toContainText('npm run console -- --bundle official')
 })
 
 test('production URL ignores preview parameters and never redirects on platform detection',async ({page,baseURL})=>{

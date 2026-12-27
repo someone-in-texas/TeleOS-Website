@@ -3,7 +3,7 @@
 For **teleos.games** or **www.teleos.games**, identify the computer where the player wants to play. Check for an existing installation before cloning. Work locally on the target desktop.
 
 - **macOS** uses [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) and its [installation guide](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/agent-install-instructions.md).
-- **Windows or Linux** uses [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) and its [installation guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md).
+- **Windows or Linux** uses the [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) source preview and its [installation guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-install-instructions.md).
 
 Verify the target OS, CPU and intended edition. A remote shell or WSL can report a different system from the player's desktop. On Mac, choose Universal only for explicit testing. Playing or making games needs one edition. Leave [Platform](/open-source/#platform), the website, Gallery source and other editions out of the installation.
 
@@ -34,7 +34,11 @@ For a first installation, the user can start a local Codex session on their comp
 
 ### On Windows or Linux {#universal}
 
-Use native tools, a graphical desktop and the matching x64 or ARM64 architecture. Check Node.js with npm, Python and Git against the selected project’s requirements. Review the source, revision and lockfile. On a trusted fresh checkout, follow [the setup steps](/install/#universal). Reuse existing dependencies when appropriate. Verify the isolated console check before opening the player’s profile. Keep sandboxing enabled. Launch Signal Bench and verify Home and resume. Offer Comet Run and the theme separately. Confirm optional downloads with the player.
+Use native tools, a graphical desktop and the matching x64 or ARM64 architecture. Check Node.js with npm, Python and Git against the selected project’s requirements. Review the source, revision and lockfile. On a trusted fresh checkout, follow [the setup steps](/install/#universal). Reuse matching dependencies when appropriate. If the isolated console check fails, stop before opening the player’s profile. Keep the sandbox enabled, including on Ubuntu 24.04.
+
+Launch Signal Bench and verify Home and resume. Home artwork and menu audio are included. Confirm optional downloads with the player before preparing [Comet Run and the Gallery](/install/#comet-run). The basic launcher uses the keyboard and mouse. Ask before adding physical controller support or changing anything on the system. Leave a record of the launch command for the chosen setup.
+
+Offer the [local Compatibility Check](/docs/compatibility/#check) if the player wants to test the desktop. Let them decide whether to keep the report. Never submit it on their behalf without explicit permission.
 
 ### On macOS {#mac}
 

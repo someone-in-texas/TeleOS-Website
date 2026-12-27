@@ -1,6 +1,6 @@
 ## Choose the Windows desktop {#codex}
 
-Open Codex on your Windows PC. Use the same prompt as on Mac or Linux. It selects **TeleOS Universal** for a Windows installation.
+Open Codex on your Windows PC. Use the same prompt as on Mac or Linux. It selects the **TeleOS Universal source preview** for Windows.
 
 ```prompt
 {{installPrompt}}
@@ -40,6 +40,6 @@ Look for a `TELEOS_CONSOLE` report and a successful exit. If the check stops, re
 
 Run `npm run console` in the same PowerShell window. Select **Signal Bench**, press **Enter** twice and look for **Pulse 2**. Press **Ctrl+Enter** to return Home. Select the suspended game and press **Enter** to resume. Press it once more for **Pulse 3**.
 
-Use **Power Off TeleOS** to quit. To play again, return to the same folder and run `npm run console`. You can [add Comet Run](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/resources.md#try-comet-run-and-the-home-theme) later.
+Try [Compatibility Check](/docs/compatibility/#check) to test your display, sound or controller. Full gamepad and power checks are [still open on Windows](/docs/compatibility/#universal). Use **Power Off TeleOS** to quit. To play again, return to the same folder and run `npm run console`. You can [add Comet Run](/install/#comet-run) later.
 
 Setting up another computer? See [Mac](/install/mac/) or [Linux](/install/linux/).

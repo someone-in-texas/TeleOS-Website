@@ -34,6 +34,7 @@ The static homepage covers Mac, Windows PC and Linux. It keeps one title, canoni
 | Make a game with your own artwork or music | [For Artists](https://teleos.games/for-artists/) |
 | Transfer progress or implement the save spec | [Player instructions](https://teleos.games/docs/saves/) · [Developer example](https://teleos.games/developers/saves/) |
 | Find a control, game or save | [Player guides](https://teleos.games/docs/) |
+| Compare editions or test a computer | [Compatibility Check](https://teleos.games/docs/compatibility/) |
 | Build a cartridge, controller profile or catalog | [Developer guides](https://teleos.games/developers/) |
 | Generate and download a schema 1 manifest | [Cartridge specification](https://teleos.games/cartridge-spec/#builder) |
 | Give a coding agent the site guide | [Agents](https://teleos.games/agents/) · [agents.md](https://teleos.games/agents.md) · [llms.txt](https://teleos.games/llms.txt) · [Full reference](https://teleos.games/llms-full.txt) |
@@ -55,6 +56,8 @@ The GitHub icon lists the Mac and Universal consoles, Platform, the Game Gallery
 Source HTML contains the page text, useful questions, descriptive titles, canonicals and social preview tags. `src/discovery.mjs` describes the project, guide sections, breadcrumbs and video in JSON-LD. Keep it consistent with the visible site. [Google’s guidance for AI search features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) also applies to the indexable pages here. Search engines and agents decide what to retrieve and display.
 
 ## Edit pages
+
+Before changing availability, check the [compatibility guide](content/docs/compatibility.md) against the selected builds. Keep `guideVersion` separate from the published Mac `version` and `macBuild` in `src/catalog.mjs`. The same Codex prompt routes by the intended desktop. Universal is labeled as a source preview. Keep the preview status link until there is a verified release for the selected platform. Verify the release history and update the agent guide and matching Markdown with each change.
 
 - `src/catalog.mjs` defines guide paths, navigation, the documented version, copyable prompts, game variations and tour screens. The guides target TeleOS 3.0. The screenshot tour and published Mac reference remain at 2.1.0, build 20. Keep this update local until both [Universal](https://github.com/someone-in-texas/TeleOS-Universal) and [Platform](https://github.com/someone-in-texas/TeleOS-Platform) are public and the console and cartridge versions have been checked. Verify all three repositories and review the published Mac version separately before deploying. Check the project’s README, specs and agent guides when updating these details.
 - `content/` contains the source Markdown. Register a guide in the catalog and create `content/<id>.md`. Give every level-two and level-three heading an explicit fragment, such as `## Connect a controller {#pair}`. Keep published IDs stable when rewording headings. Link with paths such as `/docs/controllers/#pair`.

@@ -31,7 +31,7 @@ export const searchButton = `<button type="button" class="search-button" data-se
 function repositories() {
   const links = [
     ['laptop', 'TeleOS for Mac', 'Native app for macOS', repo],
-    ['monitor', 'TeleOS Universal', 'Windows PC and Linux', universal],
+    ['monitor', 'TeleOS Universal', 'Windows and Linux · Source preview', universal],
     ['layers', 'TeleOS Platform', 'Shared specifications and tests', platform],
     ['library-big', 'Game Gallery', 'Official game catalog', gallery],
     ['globe', 'TeleOS Website', 'Source for teleos.games', websiteRepo],
@@ -92,11 +92,12 @@ function footer() {
           <a href="/agents.md">agents.md</a><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">Full text</a>
         </div>
         <div><h2>Project</h2><a href="/open-source/">Open source</a>
-          <a href="/open-source/#play" data-mac-href="${repo}" data-pc-href="${universal}">GitHub ${external}</a><a href="/open-source/#releases" data-mac-href="${repo}/releases" data-pc-href="${universal}/releases">Releases ${external}</a>
+          <a href="/open-source/#play" data-mac-href="${repo}" data-pc-href="${universal}">GitHub ${external}</a>
+          <a href="/open-source/#releases" data-mac-href="${repo}/releases" data-pc-href="/docs/compatibility/#universal" data-pc="Preview status">Releases ${external}</a>
           <a href="/open-source/#contribute" data-mac-href="${repo}/issues" data-pc-href="${universal}/issues">Report an issue ${external}</a>
         </div>
       </div>
-      <div class="footer-base"><span data-mac="TeleOS for Mac · v${version}" data-pc="TeleOS Universal · {system}">TeleOS for Mac · TeleOS Universal</span>
+      <div class="footer-base"><span data-mac="TeleOS for Mac · v${version}" data-pc="TeleOS Universal · {system} source preview">TeleOS for Mac · TeleOS Universal</span>
         <a href="/open-source/#license" data-mac-href="${repo}/blob/main/LICENSE" data-pc-href="${universal}/blob/main/LICENSE">MIT license ${external}</a>
         <a href="/NOTICE.txt">Media &amp; credits</a>
         <a href="#top">Back to top ${icon('arrow-up', 15)}</a>
