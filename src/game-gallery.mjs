@@ -32,7 +32,7 @@ export const games = [
     about:'Thread the gold rings at sunset, then weave between the gates on a frozen fjord. Race a ghost or share the screen with up to three friends across 14 courses.',
     hint:'Comet Run comes with both editions of TeleOS. Pick First Light for a solo flight or Quick Race to line up with friends.',
     guide:'/docs/comet-run/', link:'Race guide',
-    slug:'Comet-Run-for-TeleOS', commit:'b0d4a3089df35c67f3e0180a6b70256726ba7aaa',
+    slug:'Comet-Run-for-TeleOS', commit:'6522459cc176377a65bc0863815d550da695644a',
     frames:[
       { file:'docs/images/comet-canyon.jpg', hash:'c3e66b8285a64730f98db903a83c883b23908d83e112f7cf6dc28ed7d5ee6eb0', width:1440, height:782,
         caption:'Line up a golden ring in the canyon sunset.', alt:'An orange ship banks toward a gold ring between two rocks in a sunlit canyon.' },
