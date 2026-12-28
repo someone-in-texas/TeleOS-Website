@@ -16,7 +16,7 @@ For games from [trusted shops](#shops), you can use your controller in Discover.
 2. With your keyboard or mouse, select the item and choose **Review & Install**. Verify the repository, owner, branch, commit, package ID, version and requested access.
 3. Confirm only a source you trust. On Mac, a console update asks again before **Build & Restart**, which runs native build scripts with your Mac account’s permissions.
 
-The bundled game and profiles update with TeleOS. Independent games and profiles follow their own Git origins or a declared GitHub source. Automatic checks never install an update for you.
+Starting with TeleOS 3.0.1, [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) comes with the console and updates independently. Bundled controller profiles update with TeleOS. Other games and profiles follow their own Git origins or a declared GitHub source. Automatic checks never install an update for you.
 
 ## What triggers an alert? {#alerts}
 

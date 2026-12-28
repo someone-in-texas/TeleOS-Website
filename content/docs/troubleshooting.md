@@ -16,6 +16,8 @@ If Home opens but a feature fails, try [Compatibility Check](/docs/compatibility
 
 ## A game is missing {#missing}
 
+If you removed Comet Run in TeleOS 3.0.1, open **Discover → Game Gallery → Comet Run** to reinstall it. Your [Save Data](/docs/saves/) stays on the console.
+
 Check that `cartridge.xml` uses that exact lowercase name. Look for a unique ID and an existing built HTML entry inside the runtime root. A source-only project may need a separate build by its author. Close the old game and choose **All Games → Refresh Library**.
 
 On Mac, if the checkout moved, follow the [Mac update steps](/docs/updates/) to restore the app’s library link. On Universal, check the launch folder. If the usual Comet Run cover is missing, check the version and restart from that folder with `npm run console` and no extra game options. Keep the existing library intact. [Check the cartridge format](/cartridge-spec/#files).

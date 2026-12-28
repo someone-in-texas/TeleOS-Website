@@ -2,7 +2,7 @@
 
 **Universal Saves** lets you take progress between TeleOS for Mac and TeleOS Universal on Windows or Linux. It works offline. You choose when to move a copy. Playing on one computer never updates the other automatically.
 
-In TeleOS 3, open **Settings → Save Data → All Saves**, or choose **Game Details → Save Data** on a cover. A controller can browse every detail. **Use a mouse or keyboard in a window** to select files, export, import, restore, switch or delete. Leave full screen first. The first choice in a warning is **Cancel**.
+In TeleOS 3, open **Settings → Save Data → All Saves**, or choose **Game Details → Save Data** on a cover. A controller can browse every detail. **Use a mouse or keyboard in a window** to select files, export, import from disk, restore, switch or delete. Leave full screen first. The first choice in a warning is **Cancel**.
 
 Save in the game and **close it on both computers** before a transfer. Home suspends one session in memory. Resume it first if you need to save. A game may try one last write as it closes. That write can time out. If Comet Run shows a [pilot warning](/docs/troubleshooting/#pilot), check it before quitting. If you see **This game manages its own saves**, open the game’s own backup menu. Its private storage is outside TeleOS backups.
 
@@ -51,7 +51,9 @@ If interrupted, open the same set again. TeleOS recognizes completed imports. Ke
 
 Keep the cartridge ID unchanged. Move the complete folder and choose **All Games → Refresh Library**. For a manually added game, choose **Add Game → Add Manually → Choose Local** and check the new location. Your standalone browser and TeleOS use separate stores.
 
-On an upgrade, TeleOS may offer to copy existing progress. Review the files first. Accepting leaves the originals in place and uses Save Data for future play. Canceling the first transfer keeps the original game storage active. An older build may still show the old progress. Back up before rolling back. Preserve a damaged or newer file for a compatible version.
+In TeleOS 3.0.1, open a [supported game](#files) to bring older progress into Save Data. If the game has no saves there yet and both checks find the same readable files, TeleOS copies them automatically. A checkmark confirms the import, even in full screen. Keep playing with your controller. The originals stay in place and new progress goes to Save Data.
+
+If a file looks damaged or uses an unsupported format, switch to a window to review it. **Cancel** keeps the original files active on the first import. After that first import, changes to older files can be reviewed and kept in History. Back up before rolling back. Older versions may show outdated progress.
 
 Making a game? See [Universal Saves for developers](/developers/saves/).
 

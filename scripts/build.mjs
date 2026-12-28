@@ -59,7 +59,7 @@ const index = []
 const markdown = new Map()
 function publish(page, html) {
   const {document} = parseHTML(html)
-  for (const node of document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"], script[src^="/assets/"], img[src^="/assets/screens/"]')) {
+  for (const node of document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"], script[src^="/assets/"], img[src^="/assets/screens/"], img[src^="/assets/thumbs/"]')) {
     const attr = node.hasAttribute('href') ? 'href' : 'src'
     node.setAttribute(attr, assetURL(node.getAttribute(attr)))
   }

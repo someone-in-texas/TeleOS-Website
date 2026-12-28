@@ -69,7 +69,7 @@ test('returning players get current scripts, styles and matching tour screenshot
     assert.equal(search,'?v='+key,pathname)
   }
   for (const doc of pages.values()) {
-    for (const el of doc.querySelectorAll('link[rel="stylesheet"], script[src], img[src^="/assets/screens/"]')) {
+    for (const el of doc.querySelectorAll('link[rel="stylesheet"], script[src], img[src^="/assets/screens/"], img[src^="/assets/thumbs/"]')) {
       checkVersioned(el.getAttribute('href') || el.getAttribute('src'))
     }
     for (const el of doc.querySelectorAll('button[data-image]')) {
@@ -213,7 +213,11 @@ test('the guides protect a live session and distinguish save warnings from a che
     assert.ok(read('/docs/'+path+'/index.md').includes('/docs/troubleshooting/#pilot'))
   }
   assert.ok(article('troubleshooting').querySelector('#pilot'))
+  assert.match(article('troubleshooting').textContent,/removed Comet Run.*Discover.*Game Gallery/)
+  assert.match(article('updates').textContent,/Comet Run.*independently/)
   for (const text of [article('saves').textContent, read('/docs/saves/index.md')]) {
+    assert.match(text,/automatically.*checkmark.*full screen/)
+    assert.match(text,/Cancel.*original files/)
     assert.match(text,/Launch once to check old files.*receiving computer.*Close the game, then reopen the index/)
   }
 })

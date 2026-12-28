@@ -16,7 +16,7 @@ Open Comet Run on Home. Choose **Quick Race → Sunset Canyon → 60 seconds →
 
 Steer through gold rings, collect crystals and time a boost just before impact. The shield lasts a little under a second.
 
-In Comet Run 4, a glint circles the ring on a perfect pass. At a red fence, aim the center of your ship between the arrows. Once the clean gate counter goes up, you can turn toward the next prize.
+A glint circles the ring on a perfect pass. At a red fence, aim the center of your ship between the arrows. Once the clean gate counter goes up, you can turn toward the next prize.
 
 ## Start a multiplayer race {#race}
 
