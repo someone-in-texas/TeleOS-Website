@@ -12,7 +12,7 @@ These are the first [Game Gallery](/game-gallery/) versions with Universal Saves
 
 | Game and version | What travels |
 | --- | --- |
-| Comet Run 4.1.0 | Choose any of six pilot files, including Hangar progress, ghosts and flights in progress. Quick Race data stays local. |
+| Comet Run 5.0.0 | Choose any of six pilot files, including Hangar progress, ghosts and flights in progress. Quick Race data stays local. |
 | Splitstone 1.3.0 | Choose any of six campaigns. Your party, room, route, XP and Puzzle Club travel together. Arcade scores and wardrobe presets stay local. |
 | Soccer Breaker: Rebound 1.1.0 | All 12 seats, records, paused runs and shared unlocks travel as one club. Review all the player names before switching books. |
 | Lantern Isles 1.4.0 | Willow, Alder and Birch each have a journey and a separate mindfulness calendar. Choose either file or both. |

@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { repo } from './catalog.mjs'
 
 export const gallery = 'https://github.com/someone-in-texas/TeleOS-Game-Gallery'
 
@@ -29,18 +28,18 @@ export const games = [
     ],
   },
   {
-    id:'comet-run', name:'Comet Run', maxPlayers:4, genre:'Arcade racing', source:repo + '/tree/main/Cartridges/CometRun',
+    id:'comet-run', name:'Comet Run', maxPlayers:4, genre:'Arcade racing',
     about:'Thread the gold rings at sunset, then weave between the gates on a frozen fjord. Race a ghost or share the screen with up to three friends across 14 courses.',
     hint:'Comet Run comes with both editions of TeleOS. Pick First Light for a solo flight or Quick Race to line up with friends.',
     guide:'/docs/comet-run/', link:'Race guide',
-    slug:'TeleOS-for-Mac', commit:'c812098de2dd514f787e40d3b1f918a772725e88',
+    slug:'Comet-Run-for-TeleOS', commit:'9599a1be98695ce49ab1794d09375ae8f342e2c8',
     frames:[
-      { file:'docs/images/comet-canyon.jpg', hash:'ce6aff3058804b53a15caa576ed9202a537880dafbe000a1d88615d3b49f5415', width:1440, height:782,
+      { file:'docs/images/comet-canyon.jpg', hash:'d7ff5a2ecdd9f5c6b0ef8f26524b9c1696e6d461c762e4b35c50762f828242dc', width:1440, height:782,
         caption:'Line up a golden ring in the canyon sunset.', alt:'A blue ship approaches a gold ring over a sunlit canyon.' },
-      { file:'docs/images/comet-city.jpg', hash:'7a17fada44dafa93c1d55e49845accf4c9927558295c4f3f41646c4aea2cb578', width:1440, height:782,
+      { file:'docs/images/comet-city.jpg', hash:'c27c717f003e636dbbf45af71c4773add607c6b0061e477e0c40b503bf42e215', width:1440, height:782,
         caption:'Pick a path through the neon gates.', alt:'A pilot banks between glowing gates in a neon city.' },
-      { file:'docs/images/comet-crew.jpg', hash:'b394718d4db02bbf59d620799ffc5e3c4d71678cd19b3b6514868a6b70eba3ea', width:1440, height:782,
-        caption:'Four pilots race above Midnight Fjord.', alt:'Four split-screen racers fly above a moonlit fjord.' },
+      { file:'docs/images/comet-crew.jpg', hash:'6384b87fb75eb1cf641b1da61da4f6c8e3b0d11611da591f064f4e67f61b0255', width:1440, height:782,
+        caption:'Four pilots race above Midnight Fjord.', alt:'Four ships share an icy track beneath a full moon and an aurora.' },
       { file:'docs/images/comet-hangar.jpg', hash:'b2f2b79a8af66893253d528724a607b92e33d3f84c3e0a0639ffa508f2ecce69', width:1440, height:782,
         caption:'Choose a finish and upgrade a ship in the Hangar.', alt:'A ship and its upgrade choices in the Hangar.' },
     ],
