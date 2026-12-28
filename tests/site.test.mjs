@@ -166,7 +166,7 @@ test('guides distinguish the Mac reference, the guide series and the Universal d
   for (const tag of ['2.0.0','2.1.0', version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
   assert.match(read('/preview/index.html'), /Interactive screenshot tour · TeleOS for Mac 2\.1\.0/)
   const files = read('/docs/saves/index.md')
-  for (const title of ['Comet Run 5.0.0','Lantern Isles 1.4.0','Soccer Breaker: Rebound 1.1.0','Splitstone 1.3.0','Sustain 1.3.0']) {
+  for (const title of ['Comet Run 4.1.0','Lantern Isles 1.4.0','Soccer Breaker: Rebound 1.1.0','Splitstone 1.3.0','Sustain 1.3.0']) {
     assert.ok(files.includes(title))
   }
   assert.ok(!read('/index.html').includes(universal+'/releases'))
@@ -189,6 +189,7 @@ test('guides distinguish the Mac reference, the guide series and the Universal d
   assert.match(read('/agents.md'),/For Universal, use a separate workspace outside the console/)
   assert.match(read('/agents.md'),/Never silently replace or delete an older save\./)
   assert.match(read('/agents.md'),/Signal Bench[^\n]*disposable copy/)
+  assert.ok(read('/cartridge-spec/index.md').includes('https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/main/cartridge.xml'))
   assert.match(read('/cartridge-spec/index.md'),/Universal Saves[^\n]*by default for persistent progress/)
   const header = pages.get('/').querySelector('header a[href="/preview/"]')
   assert.equal(header.textContent.trim(),'Tour')
