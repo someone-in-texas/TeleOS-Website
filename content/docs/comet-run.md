@@ -34,7 +34,7 @@ Each of six pilot files tracks its own credits, upgrades, records and campaign c
 
 Each of the 14 courses offers three stars. Return for the challenge or high-score star on another successful flight. A ghost can show your previous best line.
 
-![A gold ring ahead in First Light with a magnet to the right](/assets/screens/comet-canyon.webp)
+![An orange ship banks toward a gold ring between two rocks in First Light](/assets/screens/comet-canyon.webp)
 
 ![A Comet Run racer pursuing a ghost through Sunset Canyon](/assets/screens/comet-ghost.webp)
 
