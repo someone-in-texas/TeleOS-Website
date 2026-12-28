@@ -2,7 +2,7 @@
 
 The TeleOS logo, twilight background and original Comet Run captures come from the [public TeleOS for Mac project](https://github.com/someone-in-texas/TeleOS-for-Mac/tree/5f253fad8247e1e7976df034aa6bd5f7a7b97493). Keep [the project’s media notice](../public/NOTICE.txt) with redistributed media. The console tour uses real screenshots. The TV previews combine screenshots with an illustrative room in CSS. The Orbit Tap cover and playable scene use CSS and SVG.
 
-The new screenshots and flight scenes come from [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/6522459cc176377a65bc0863815d550da695644a). See the [art guide](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/6522459cc176377a65bc0863815d550da695644a/docs/ART.md) for the landscape paintings, Blender assets and lighting. The Home cover is unchanged.
+The new screenshots and flight scenes come from [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/91a4250f5a5adeff37ee7ddf550b48f5dfb5940d). See the [art guide](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/91a4250f5a5adeff37ee7ddf550b48f5dfb5940d/docs/ART.md) for the landscape paintings, Blender assets and lighting. The Home cover is unchanged.
 
 Only Comet Run footage changed in the [two films](../media/). Both keep their original timing, narration, music and captions. The [overview manifest](../media/overview.json) records the local master, checksum, edition and chapters. The poster is a frame from the film. See [refresh instructions](../README.md#refresh-the-overview) for a replacement.
 
