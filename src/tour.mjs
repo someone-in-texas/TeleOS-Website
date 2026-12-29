@@ -27,7 +27,7 @@ export function homeTargets() {
     tip('battery','Mac battery','The lightning bolt means the Mac is charging. This example shows 68%. On battery power, TeleOS warns you below 15%.',[
       ['Read the battery indicator','/docs/controls/#battery']]),
     tip('time','Clock','Home shows the local time on your Mac. This tour shows the time the screenshot was taken.'),
-    tip('power','Power Off TeleOS','After you confirm, TeleOS puts supported controllers to sleep or disconnects them, then quits. Your Mac stays on.'),
+    tip('power','Power Off TeleOS','TeleOS tries to put supported controllers to sleep or disconnect them before quitting. Your Mac stays on.'),
     tip('summary','Selected game','The title, genre and player count follow the selected cover. Up to four people can race together in Comet Run.',[
       ['Set up a local race','/docs/comet-run/#race']]),
     tip('comet','Comet Run','Pick a cover to start playing. Comet Run comes with TeleOS and takes you racing through seven worlds.',[

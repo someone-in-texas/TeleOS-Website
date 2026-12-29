@@ -107,6 +107,25 @@ The console release, save API, transfer file and game payload have separate vers
 
 For an existing game, first inventory your own supported keys and custom backups. Declaring the API alone cannot move old data. Plan an explicit, reviewed transfer, preserve original bytes and prove a second launch cannot restore an erased file by accident. Keep unreadable or newer data available for recovery.
 
+## Bring in an older save {#migration}
+
+The **3.0.2 preview** lets a cartridge declare the older files in its own web storage. Use the same cartridge ID and add `saveMigration` beside `portableSaves`. For a one-file counter, a declaration could look like this.
+
+```xml
+<saveMigration>
+  {"version":1,"slots":[
+    {"slot":1,"keys":["counter.v1","counter.v1.backup"],
+     "maxBytes":4096,"versions":{"version":1}}
+  ]}
+</saveMigration>
+```
+
+List the primary key first, then up to three backups per slot. TeleOS reads only the named keys from the game’s own origin. It checks the size and version limits before passing detached copies to the game. An unsupported newer copy protects the slot.
+
+Before the first save request, register a synchronous `teleos:saves-legacy-v1` listener. Validate the copies and propose a source index, label and complete payload, or report damaged or unsupported data. The host checks the installed validator, shows a Cancel-first review and rechecks the originals and proposal. Later changes can go to History. The game must never silently start over after a failed open.
+
+An existing Universal Saves game can declare a receipt key per slot. Check that the marker describes that slot and its actual copies before reporting a completed transfer or deletion. Try interruption, a missing acknowledgment, cancellation, recovery from a backup and reopening after deletion. See `docs/save-migration.md` in the [Mac source](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/save-migration.md) or [Universal source](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/save-migration.md) for the decoder example and limits.
+
 ## Test the round trip {#test}
 
 1. Use two disposable profiles and one identical cartridge. Save, suspend, resume, close and relaunch. Check the result after every transition.

@@ -65,7 +65,7 @@ Start with the player’s idea. Ask about the first action, how many players wil
 1. For a new game, choose a unique, stable ID and a [new project folder](/developers/first-cartridge/#folder) under `MyCartridges/`. Use the linked checkout on Mac. For Universal, use a separate workspace outside the console and installed library. For an edit, identify the exact project and preserve the author’s changes.
 2. Verify the resolved folder and Git root. Keep the game’s own history, assets, dependencies and test output inside its project. Leave console code, bundled examples, unrelated games and personal data intact. Game development does not need contributor mode.
 3. Provide a UTF-8 `cartridge.xml` and a browser-ready HTML entry. Keep local files relative. The default network policy is offline. The console runs no cartridge build commands.
-4. Test keyboard and pointer controls, then gamepads when available. Check a small window, TV layout, Home, resume and save recovery. Close the old game and refresh the library to test a rebuild.
+4. Offer the [optional game testing guide](/developers/testing/#agent). For quick iterations, check the change and a nearby case. Include visible controller neighbors and held buttons across prompts when relevant. For a full playtest, include keyboard, pointer, gamepad, small window, TV layout, Home, resume and save recovery. Close the old game and refresh the library to test a rebuild.
 5. Report what changed, what you tested and what still requires hardware. Ask separately before installing optional tools or publishing anything.
 
 ## Create or edit a shop {#shops}
@@ -88,7 +88,7 @@ When someone wants to help develop TeleOS itself, follow the [console contributi
 
 - For **Mac**, read the [Mac working agreement](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and confirm contributor access in that copy.
 - For **Windows or Linux**, offer [Compatibility Check](/docs/compatibility/#check) first. For code changes, read the [Universal working agreement](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/AGENTS.md), confirm contributor access in that copy and follow the [Universal contributor guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-console-development.md).
-- For **Platform**, use the [shared contracts](https://github.com/someone-in-texas/TeleOS-Platform). Work only in the requested project.
+- For **Platform**, use the [shared contracts](https://github.com/someone-in-texas/TeleOS-Platform). Work only in the requested project. Offer general capabilities to cartridges. Keep game-specific storage keys, decoders and rules with the game. A list of bundled packages belongs in setup.
 
 If they want to test controls or Home and resume, offer to set up **Signal Bench** in a disposable copy. Explain any extra tools first and wait for agreement. Leave the player’s installation, library and contributor settings intact. Skip this setup when installing TeleOS to play or creating a game.
 

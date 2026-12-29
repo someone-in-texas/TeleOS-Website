@@ -51,6 +51,8 @@ In this OrbitTap folder, widen the gold arc from 64 to 90 degrees. Keep its visi
 
 ## Take it to the couch {#test}
 
+For a quick change, ask Codex for a [short, optional playtest](/developers/testing/#agent). Focus on the change and one way back. For a menu, check where Right and Down actually land and whether a button held through dialogue can skip the next question.
+
 **Keeping progress?** Ask for [Universal Saves](/developers/saves/) from the start. Let players move a campaign without copying sound, controller or display settings. One console edition and your own game project are enough.
 
 Play from across the room. Check that the score is readable, a controller can restart the game and **Home → Resume** never skips a turn. [Test saves and controls](/developers/testing/) before you share.

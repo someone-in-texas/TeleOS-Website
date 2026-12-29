@@ -50,8 +50,12 @@ Press **Home** on the controller. If it has no usable Home button, press **Menu 
 
 ## End game night {#power-off}
 
-Save in the game first. Return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. Your computer stays on.
+Save in the game first. In 3.0.1, return to Home and leave full screen. Press **P** or use the power icon beside the clock to choose **Power Off TeleOS**. Your computer stays on.
 
-On Mac, Power Off tries to put supported controllers to sleep before quitting. Ordinary **⌘Q** leaves them on. In the Universal preview, turn off your controllers manually.
+In 3.0.1 on Mac, Power Off tries to put supported controllers to sleep before quitting. Ordinary **⌘Q** leaves them on. In the Universal preview, turn off your controllers manually.
+
+**3.0.2 preview.** Stay in full screen if you like. On Home, press **Up** from a game cover, then **A** on Power. TeleOS warns that it will try to disconnect supported controllers. The first choice is **Cancel**. Press **Down**, then **A** to confirm. Press **B** to go back.
+
+Pressing **P**, clicking the power icon, closing the window or choosing Quit skips the controller warning. If a game is open, TeleOS still asks before closing it. You’ll see **Shutting down TeleOS** while the console stops input and tries to disconnect supported controllers. A controller may need to be turned off by hand.
 
 [Pairing and player order](/docs/controllers/) · [Keyboard shortcuts](/docs/controls/)

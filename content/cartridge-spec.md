@@ -75,6 +75,7 @@ Use schema **1**. The manifest limit is **8 MiB** including embedded art. Use ea
 | `repository` | Optional HTTPS GitHub repository for updates to a shared folder. A Git checkout uses its own origin. |
 | `updatePolicy` | Optional alert rule for an independent game. Use `version`, `release` or `commit` in lowercase. [Choose a policy](/developers/publishing/#policies). |
 | `minimumTeleOSVersion` | Optional [minimum console version](/developers/shops/#compatibility) for this build. Use a numeric version such as `2.0.0`. |
+| `saveMigration` | Optional in the 3.0.2 preview. Declare [older save keys and limits](/developers/saves/#migration) for a game with Universal Saves. |
 | `portableSaves` | Recommended for durable progress. Choose independent files or one shared book and include a local JSON validator. [Declare Universal Saves](/developers/saves/#manifest). |
 | `shopListing` | Optional details for a [shop catalog](/developers/shops/#listing), including an icon, screenshots and requirements. |
 

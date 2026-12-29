@@ -107,3 +107,23 @@ test('a failed counter write preserves the last value and the pending checkpoint
   await assert.rejects(counter.increment(),/unavailable/)
   assert.equal((await openCounter(api)).count,1)
 })
+
+test('3.0.2 preview instructions reach players and agents in plain Markdown', () => {
+  const tests = read('developers/testing/index.md')
+  for (const file of ['agents.md','make-games/index.md']) {
+    assert.ok(read(file).includes('/developers/testing/#agent'))
+  }
+  assert.match(tests,/GAME-TESTING\.md/)
+  assert.match(tests,/quick pass.*minute.*neighbor.*rapid taps/)
+  assert.match(tests,/release before accepting a new press/)
+  const player = read('docs/saves/index.md')
+  assert.match(player,/3\.0\.2 preview.*Cancel.*Continue.*Save History/)
+  assert.match(player,/same date.*leave/)
+  assert.match(read('tv/index.md'),/try to disconnect supported controllers.*Cancel/)
+  assert.match(read('cartridge-spec/index.md'),/saveMigration.*#migration/)
+  const example = guide.match(/<saveMigration>([^<]+)<\/saveMigration>/)
+  assert.ok(example)
+  assert.deepEqual(JSON.parse(example[1]), {version:1,slots:[
+    {slot:1,keys:['counter.v1','counter.v1.backup'],maxBytes:4096,versions:{version:1}}
+  ]})
+})

@@ -8,12 +8,34 @@ Write down one change you can see or feel. With [Orbit Tap](/make-games/#iterate
 
 You can repeat this loop without rebuilding TeleOS. Keep your project’s own checks alongside its source.
 
+## Give a coding agent a short test {#agent}
+
+When you’re trying an idea, one short check of the changed path and a way back is usually enough. Try this prompt in your game project.
+
+```prompt
+Use the optional TeleOS game testing guide for a quick pass on this change. Aim for about a minute. Try the changed action, a nearby edge case and a way back. For a menu, predict each neighbor on screen before pressing a direction. Check that a held button or rapid taps cannot answer a new prompt. Use disposable progress. Report what you tried, any failure with steps to repeat it and what still needs hardware. Leave the rest of the game alone.
+```
+
+The **3.0.2 preview** includes the guide as `docs/agent-game-testing.md` in either console source tree. Look for `Contents/Resources/GAME-TESTING.md` inside the Mac app or `GAME-TESTING.md` beside the Universal player instructions. The guide is optional. Use just the relevant sections while developing a feature. Save the full pass for a playtest or release.
+
 ## Check the controls {#input}
 
 - Start from the title using only a keyboard, then only a gamepad. Try a quick tap, a long press and two buttons together.
 - Try each supported seat. Swap Player 1 in **Controllers → Change Order**. Disconnect a pad with the stick held, reconnect it and release the stick.
 - On a multiplayer game, check joining, leaving, rematches and the return to solo play. A hidden seat should have no effect.
 - Try a pad without rumble. Provide a visible cue when a vibration would normally signal a hit.
+
+### Does focus go where you expect? {#directions}
+
+Before pressing anything, look at the highlighted control and name the visible choice in each direction. If **Sound** is between **Video** and **Controls**, one Right press should land on **Controls**, even if the next item in the game’s code is on another row. Down should normally stay in the same column. Reverse each move and check the return.
+
+Try both the D-pad and stick. Check gaps, disabled items, the last short row, scrollable lists and the route between panels. Try a narrow window and full screen. Watch the highlight as you scroll. Confirm once and make sure the highlighted choice is the one that opens.
+
+### Can you read the question before you answer? {#accidental-presses}
+
+Hold the button that advances the final line of dialogue. Keep holding through the new question and the usual repeat delay. Release. The question should still be open, with neither answer chosen. Now press once deliberately. You should get exactly one response.
+
+Repeat while tapping quickly, skipping text animation, holding Enter or clicking where a new button appears. Try Back, a second controller and a slower frame. Include retry, spending, overwriting and deletion with disposable data. If a prompt disappears, consume the opening input, clear repeats and wait for release before accepting a new press. A timer alone can expire while the button is still held.
 
 ## Suspend and recover {#suspend}
 

@@ -55,7 +55,9 @@ In TeleOS 3.0.1, open a [supported game](#files) to bring older progress into Sa
 
 If a file looks damaged or uses an unsupported format, switch to a window to review it. **Cancel** keeps the original files active on the first import. After that first import, changes to older files can be reviewed and kept in History. Back up before rolling back. Older versions may show outdated progress.
 
-Making a game? See [Universal Saves for developers](/developers/saves/).
+**3.0.2 preview.** When a game declares its own older files, open it in a window and review the transfer with a keyboard or mouse. **Cancel** comes first. Check the original key or backup, file name and destination. **Next** shows more files. Only the last **Continue** approves them. TeleOS checks the files again and leaves the originals in place. If you already have a save, it stays active. Look in **Save History** for an approved changed copy.
+
+Making a game? See [Universal Saves for developers](/developers/saves/#migration).
 
 ## Read the play calendar {#calendar}
 
@@ -68,8 +70,10 @@ Choose **Play Stats**, press **S** on Home or use **⌘Y** on Mac or **Ctrl+Y** 
 | Day or week | Arrows | D-pad or stick |
 | Month | [ or ] | L or R |
 | Game filter | I | X |
-| Day, month or all time | Return | A |
+| Day, month or all time | Return | A in 3.0.1 |
 | Today | T | Y |
+
+**Controller in the 3.0.2 preview.** Move to a date and press **A** to focus the totals on the right. Use **Left** and **Right** for Day, Month and All Time. Press **Down** or **A** to enter the list. Move **Up** and **Down** to scroll. Press **A** on a game to show just that game and again to show all games. **B** returns to the same date. Press **B** again to leave.
 
 ## What counts as play time? {#time}
 

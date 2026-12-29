@@ -34,7 +34,9 @@ Use the pointer, scroll, press the arrow keys or pick up a [connected gamepad](/
 | Full screen | ⌃⌘F | F11 |
 | Power Off TeleOS | P on Home in a window | P on Home in a window |
 
-Full-screen switching and power controls use the keyboard or mouse. See [TV play](/tv/#full-screen) for file and pairing controls in full screen.
+Use a mouse or keyboard to switch display modes. See [TV play](/tv/#full-screen) for file and pairing controls in full screen.
+
+**3.0.2 preview.** Power also works in full screen. On a controller, press **Up** from a cover and **A**. The warning starts on **Cancel**. See [shutting down](/tv/#power-off) and [browsing Play Stats with a controller](/docs/saves/#calendar).
 
 ## Navigate Settings {#settings}
 
