@@ -120,8 +120,8 @@ test('3.0.2 preview instructions reach players and agents in plain Markdown', ()
   assert.match(player,/3\.0\.2 preview.*Cancel.*Continue.*Save History/)
   assert.match(player,/same date.*leave/)
   assert.match(read('tv/index.md'),/try to disconnect supported controllers.*Cancel/)
-  assert.match(read('cartridge-spec/index.md'),/saveMigration.*#migration/)
-  const example = guide.match(/<saveMigration>([^<]+)<\/saveMigration>/)
+  assert.match(read('cartridge-spec/index.md'),/teleos-save-migration\.json.*#migration/)
+  const example = guide.match(/teleos-save-migration\.json[\s\S]*?```json\n([^`]+)```/)
   assert.ok(example)
   assert.deepEqual(JSON.parse(example[1]), {version:1,slots:[
     {slot:1,keys:['counter.v1','counter.v1.backup'],maxBytes:4096,versions:{version:1}}

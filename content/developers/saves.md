@@ -109,15 +109,13 @@ For an existing game, first inventory your own supported keys and custom backups
 
 ## Bring in an older save {#migration}
 
-The **3.0.2 preview** lets a cartridge declare the older files in its own web storage. Use the same cartridge ID and add `saveMigration` beside `portableSaves`. For a one-file counter, a declaration could look like this.
+The **3.0.2 preview** lets a cartridge declare the older files in its own web storage. Keep your ID and `portableSaves` declaration. Include `teleos-save-migration.json` in the built runtime root, such as `site/teleos-save-migration.json` for `root="site"`. A one-file counter could use this declaration.
 
-```xml
-<saveMigration>
+```json
   {"version":1,"slots":[
     {"slot":1,"keys":["counter.v1","counter.v1.backup"],
      "maxBytes":4096,"versions":{"version":1}}
   ]}
-</saveMigration>
 ```
 
 List the primary key first, then up to three backups per slot. TeleOS reads only the named keys from the game’s own origin. It checks the size and version limits before passing detached copies to the game. An unsupported newer copy protects the slot.
