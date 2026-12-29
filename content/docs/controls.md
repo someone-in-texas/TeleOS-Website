@@ -45,7 +45,7 @@ Open the gear on Home. Choose a category on the left, then press Right, **A** or
 - **[Save Data](/docs/saves/)** shows progress, storage and the Gallery. **Shops** and **Updates** manage sources and available updates.
 - **System** identifies the edition, platform and runtime. **Help & About** includes the release log, controls and website. Open the website with a mouse or keyboard in a window.
 
-You can inspect saves, installed game sizes and screenshot totals with a controller. To import, export or delete data, return to a window and use the keyboard or mouse. [Make a backup](/docs/saves/#backup) before replacing progress.
+You can inspect saves, installed game sizes and screenshot totals with a controller. To manually import, export or delete save files, return to a window and use the keyboard or mouse. [Make a backup](/docs/saves/#backup) before replacing progress.
 
 ## Change a shortcut {#customize}
 

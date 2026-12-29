@@ -36,9 +36,11 @@ For Universal, read its [contributor instructions](https://github.com/someone-in
 
 ## Release notes {#releases}
 
-[TeleOS for Mac 3.0.0, build 21](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) adds a new [Settings menu](/docs/controls/#settings), [Universal Saves](/docs/saves/) and storage details for games and screenshots. Comet Run 4.1.0 comes with six portable pilots. [Watch the 3.0 trailer](/overview/release/).
+[TeleOS for Mac 3.0.1, build 27](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.1) includes [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.0.0). The game now [updates independently](/docs/updates/#install). When you open a supported game with older saves, TeleOS can [import your progress automatically](/docs/saves/#move). A checkmark confirms the import, even in full screen.
 
-The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) (3.0.1, build 96) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+
+[TeleOS for Mac 3.0.0, build 21](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) added a new [Settings menu](/docs/controls/#settings), [Universal Saves](/docs/saves/) and storage details for games and screenshots. Comet Run 4.1.0 came with six portable pilots. [Watch the 3.0 trailer](/overview/release/).
 
 [TeleOS for Mac 2.1.0, build 20](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.1.0) added [controller installs and updates](/docs/shops/#install) in Discover. Supported controllers also give a subtle tap when browsing. [Learn about menu haptics](/docs/controllers/#battery).
 

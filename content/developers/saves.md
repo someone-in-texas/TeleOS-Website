@@ -95,7 +95,7 @@ If an operation throws, show the problem, keep input disabled and preserve the l
 
 Save during play. Serialize writes per file and wait for acknowledgment before telling the player a save succeeded. Handle `STALE`, `BUSY`, `INVALID`, `UNSUPPORTED`, `QUOTA`, `IO` and `CANCELLED`. Recheck the file when a token changes. Never retry against a new occupant or write to two stores after adoption.
 
-Let players browse all information with a controller. Reserve export, import, deletion and replacement for mouse or keyboard input in a window. Put **Cancel** first and explain exactly what will change. The console manages transfers and history. Never use a gameplay write to overwrite another save.
+Let players browse all information with a controller. Reserve export, import from disk, deletion and replacement for mouse or keyboard input in a window. Put **Cancel** first and explain exactly what will change. The console manages transfers and history. Never use a gameplay write to overwrite another save.
 
 ## Upgrade without stranding an older game {#versions}
 

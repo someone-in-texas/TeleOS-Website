@@ -33,6 +33,8 @@ For a first installation, the user can start a local Codex session on their comp
 {{installPrompt}}
 ```
 
+On a fresh TeleOS 3.0.1 installation, both editions put [Comet Run](/docs/updates/#install) in `MyCartridges/`. If a player removed it, respect that choice on updates. [Reinstall it from the Game Gallery](/docs/troubleshooting/#missing) only on request.
+
 ### On Windows or Linux {#universal}
 
 Use native tools, a graphical desktop and the matching x64 or ARM64 architecture. Check Node.js with npm, Python and Git against the selected project’s requirements. Review the source, revision and lockfile. On a trusted fresh checkout, follow [the setup steps](/install/#universal). Reuse matching dependencies when appropriate. If the isolated console check fails, stop before opening the player’s profile. Keep the sandbox enabled, including on Ubuntu 24.04.
@@ -85,7 +87,7 @@ Ask separately before publishing. Players can add a published shop through **Dis
 When someone wants to help develop TeleOS itself, follow the [console contribution guide](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/docs/agent-console-development.md). Use a separate source checkout and a disposable library. Check the project’s own instructions before changing anything.
 
 - For **Mac**, read the [Mac working agreement](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) and confirm contributor access in that copy.
-- For **Windows or Linux**, offer [Compatibility Check](/docs/compatibility/#check) first. For code changes, use the [Universal contributor guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-console-development.md).
+- For **Windows or Linux**, offer [Compatibility Check](/docs/compatibility/#check) first. For code changes, read the [Universal working agreement](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/AGENTS.md), confirm contributor access in that copy and follow the [Universal contributor guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-console-development.md).
 - For **Platform**, use the [shared contracts](https://github.com/someone-in-texas/TeleOS-Platform). Work only in the requested project.
 
 If they want to test controls or Home and resume, offer to set up **Signal Bench** in a disposable copy. Explain any extra tools first and wait for agreement. Leave the player’s installation, library and contributor settings intact. Skip this setup when installing TeleOS to play or creating a game.

@@ -16,6 +16,8 @@ Both editions use the same cartridge folders. A game can still require a newer v
 
 TeleOS Universal is a **development preview** for x64 and ARM64. You run it from a project folder. Use a native desktop session, keep your current installation intact and [try a temporary library first](/install/#universal).
 
+[Build 96 passed the core software checks](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/docs/universal-progress.md#preview-status) on four virtual desktops. Each one could import a pilot from all four, including itself.
+
 - **Windows** · Comet Run, storage and shutdown passed tests with virtual controllers on Windows Server 2025 x64 and Windows 11 ARM64. Windows 11 x64 and physical controllers still need testing. Start with a keyboard and mouse.
 - **Linux** · The desktop checks ran on Ubuntu 22.04 under X11. The virtual displays couldn’t verify WebGL effects. Ubuntu 24.04 can block the sandbox at launch. If that happens, stop and leave the protections enabled.
 - **On your computer** · A test in a virtual machine can’t tell you how your TV, speakers or controller will behave. Check those separately. A physical gamepad needs [additional controller support](/docs/controllers/#support) in Universal.

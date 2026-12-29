@@ -8,7 +8,7 @@ Open Codex **on the computer where you want to play**. Start a local chat and pa
 
 1. **Check this computer.** On macOS, choose [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac). On a Windows PC or Linux desktop, choose [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal). If you already have a copy, keep the project and library together and follow its update instructions.
 2. **Review the source.** Check the project address, revision, tools and destination with Codex. A source build runs with your account’s permissions.
-3. **Verify the console.** On all three systems, look for Comet Run on Home. Start a short race to check your controls.
+3. **Verify the console.** On a fresh install, look for [Comet Run](/docs/updates/#install) on Home. Start a short race to check your controls.
 
 Check your setup for [Mac](/install/mac/), [Windows PC](/install/windows/) or [Linux](/install/linux/).
 
