@@ -16,7 +16,7 @@ For games from [trusted shops](#shops), you can use your controller in Discover.
 2. With your keyboard or mouse, select the item and choose **Review & Install**. Verify the repository, owner, branch, commit, package ID, version and requested access.
 3. Confirm only a source you trust. On Mac, a console update asks again before **Build & Restart**, which runs native build scripts with your Mac account’s permissions.
 
-On a fresh install, TeleOS 3.0.1 checks for the latest compatible version of [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) and installs it in `MyCartridges/`. Offline, it uses the included copy. You can update Comet Run independently of TeleOS.
+On a fresh install, TeleOS 3.0.2 checks for the latest compatible version of [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) and installs it in `MyCartridges/`. Offline, it uses the included copy. You can update Comet Run independently of TeleOS.
 
 To remove Comet Run, close it and choose **Game Details → Remove from Library**. Your pilot files stay on the console. TeleOS updates respect your choice. You can [reinstall the game from the Game Gallery](/docs/troubleshooting/#missing).
 

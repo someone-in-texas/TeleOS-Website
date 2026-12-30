@@ -51,11 +51,13 @@ If interrupted, open the same set again. TeleOS recognizes completed imports. Ke
 
 Keep the cartridge ID unchanged. Move the complete folder and choose **All Games → Refresh Library**. For a manually added game, choose **Add Game → Add Manually → Choose Local** and check the new location. Your standalone browser and TeleOS use separate stores.
 
-In TeleOS 3.0.1, open a [supported game](#files) to bring older progress into Save Data. If the game has no saves there yet and both checks find the same readable files, TeleOS copies them automatically. A checkmark confirms the import, even in full screen. Keep playing with your controller. The originals stay in place and new progress goes to Save Data.
+**Review older saves in TeleOS 3.0.2.** Open the game in a window with a mouse or keyboard. If a review appears, **Cancel** is selected first. Check the original file or backup, the destination and any conflicts. **Next** shows more files. Only the final **Continue** approves the transfer. TeleOS checks the files again and keeps the originals. If you already have a save, it stays active. An approved change to an original goes into **Save History**.
 
-If a file looks damaged or uses an unsupported format, switch to a window to review it. **Cancel** keeps the original files active on the first import. After that first import, changes to older files can be reviewed and kept in History. Back up before rolling back. Older versions may show outdated progress.
+[Game Gallery](/game-gallery/) 1.2.3 includes this review in Splitstone 1.3.1, Soccer Breaker: Rebound 1.1.1, Lantern Isles 1.4.1 and Sustain 1.3.1. Updating the catalog leaves your installed games in place. Choose the game in Discover to review its update.
 
-**3.0.2 preview.** When a game declares its own older files, open it in a window and review the transfer with a keyboard or mouse. **Cancel** comes first. Check the original key or backup, file name and destination. **Next** shows more files. Only the last **Continue** approves them. TeleOS checks the files again and leaves the originals in place. If you already have a save, it stays active. Look in **Save History** for an approved changed copy.
+**Comet Run and earlier game versions** can still copy older progress automatically when Save Data is empty and two checks find the same readable files. A checkmark confirms the import, even in full screen. Switch to a window if a file needs review.
+
+Canceling the first transfer keeps the original files active. If a file looks damaged or needs a newer version, keep it and check for a game update. Back up before rolling back. Older game versions may show outdated progress.
 
 Making a game? See [Universal Saves for developers](/developers/saves/#migration).
 
@@ -70,10 +72,10 @@ Choose **Play Stats**, press **S** on Home or use **⌘Y** on Mac or **Ctrl+Y** 
 | Day or week | Arrows | D-pad or stick |
 | Month | [ or ] | L or R |
 | Game filter | I | X |
-| Day, month or all time | Return | A in 3.0.1 |
+| Day, month or all time | Return | A on a date, then Left or Right |
 | Today | T | Y |
 
-**Controller in the 3.0.2 preview.** Move to a date and press **A** to focus the totals on the right. Use **Left** and **Right** for Day, Month and All Time. Press **Down** or **A** to enter the list. Move **Up** and **Down** to scroll. Press **A** on a game to show just that game and again to show all games. **B** returns to the same date. Press **B** again to leave.
+In TeleOS 3.0.2, use the controller to highlight a date. Press **A** to move to the totals on the right. Use **Left** and **Right** for Day, Month and All Time. Press **Down** or **A** to enter the list. Move **Up** and **Down** to scroll. Press **A** on a game to show just that game and again to show all games. **B** returns to the same date. Press **B** again to leave.
 
 ## What counts as play time? {#time}
 

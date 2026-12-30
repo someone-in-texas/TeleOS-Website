@@ -16,7 +16,7 @@ When you’re trying an idea, one short check of the changed path and a way back
 Use the optional TeleOS game testing guide for a quick pass on this change. Aim for about a minute. Try the changed action, a nearby edge case and a way back. For a menu, predict each neighbor on screen before pressing a direction. Check that a held button or rapid taps cannot answer a new prompt. Use disposable progress. Report what you tried, any failure with steps to repeat it and what still needs hardware. Leave the rest of the game alone.
 ```
 
-The **3.0.2 preview** includes the guide as `docs/agent-game-testing.md` in either console source tree. Look for `Contents/Resources/GAME-TESTING.md` inside the Mac app or `GAME-TESTING.md` beside the Universal player instructions. The guide is optional. Use just the relevant sections while developing a feature. Save the full pass for a playtest or release.
+**TeleOS 3.0.2** includes the guide as `docs/agent-game-testing.md` in either console source tree. Look for `Contents/Resources/GAME-TESTING.md` inside the Mac app or `GAME-TESTING.md` beside the Universal player instructions. The guide is optional. Use just the relevant sections while developing a feature. Save the full pass for a playtest or release.
 
 ## Check the controls {#input}
 

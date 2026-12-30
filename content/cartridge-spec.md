@@ -78,7 +78,7 @@ Use schema **1**. The manifest limit is **8 MiB** including embedded art. Use ea
 | `portableSaves` | Recommended for durable progress. Choose independent files or one shared book and include a local JSON validator. [Declare Universal Saves](/developers/saves/#manifest). |
 | `shopListing` | Optional details for a [shop catalog](/developers/shops/#listing), including an icon, screenshots and requirements. |
 
-For the 3.0.2 preview, a game with Universal Saves can include `teleos-save-migration.json` in its runtime root to declare [older save keys and limits](/developers/saves/#migration).
+Starting in TeleOS 3.0.2, a game with Universal Saves can include `teleos-save-migration.json` in its runtime root to declare [older save keys and limits](/developers/saves/#migration).
 
 The ID connects saved data, history and recency. Keep it fixed through renames, moves and updates. Each library can have only one game with that ID.
 

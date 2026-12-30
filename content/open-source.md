@@ -36,9 +36,11 @@ For Universal, read its [contributor instructions](https://github.com/someone-in
 
 ## Release notes {#releases}
 
-[TeleOS for Mac 3.0.1, build 27](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.1) includes [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.0.0). The game now [updates independently](/docs/updates/#install). When you open a supported game with older saves, TeleOS can [import your progress automatically](/docs/saves/#move). A checkmark confirms the import, even in full screen.
+[TeleOS for Mac 3.0.2, build 29](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) adds [Power in full screen](/tv/#power-off) and clearer [Play Stats controls](/docs/saves/#calendar). Closing the window or choosing Quit also runs the shutdown sequence. Game Gallery 1.2.3 includes four updates that let you [review older saves](/docs/saves/#move). Developers can [declare their own save sources](/developers/saves/#migration) and give a coding agent an [optional playtest](/developers/testing/#agent).
 
-The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) (3.0.1, build 96) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) (3.0.2, build 98) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+
+[TeleOS for Mac 3.0.1, build 27](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.1) moved [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.0.0) into the player’s library so it can [update independently](/docs/updates/#install). It also introduced automatic first imports for supported games.
 
 [TeleOS for Mac 3.0.0, build 21](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) added a new [Settings menu](/docs/controls/#settings), [Universal Saves](/docs/saves/) and storage details for games and screenshots. Comet Run 4.1.0 came with six portable pilots. [Watch the 3.0 trailer](/overview/release/).
 

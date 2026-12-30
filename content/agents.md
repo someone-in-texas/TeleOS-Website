@@ -33,7 +33,7 @@ For a first installation, the user can start a local Codex session on their comp
 {{installPrompt}}
 ```
 
-On a fresh TeleOS 3.0.1 installation, both editions put [Comet Run](/docs/updates/#install) in `MyCartridges/`. If a player removed it, respect that choice on updates. [Reinstall it from the Game Gallery](/docs/troubleshooting/#missing) only on request.
+On a fresh TeleOS 3.0.2 installation, both editions put [Comet Run](/docs/updates/#install) in `MyCartridges/`. If a player removed it, respect that choice on updates. [Reinstall it from the Game Gallery](/docs/troubleshooting/#missing) only on request.
 
 ### On Windows or Linux {#universal}
 

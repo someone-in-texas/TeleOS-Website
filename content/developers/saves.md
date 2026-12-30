@@ -109,7 +109,7 @@ For an existing game, first inventory your own supported keys and custom backups
 
 ## Bring in an older save {#migration}
 
-The **3.0.2 preview** lets a cartridge declare the older files in its own web storage. Keep your ID and `portableSaves` declaration. Include `teleos-save-migration.json` in the built runtime root, such as `site/teleos-save-migration.json` for `root="site"`. A one-file counter could use this declaration.
+**TeleOS 3.0.2** lets a cartridge declare the older files in its own web storage. Keep your ID and `portableSaves` declaration. Include `teleos-save-migration.json` in the built runtime root, such as `site/teleos-save-migration.json` for `root="site"`. A one-file counter could use this declaration.
 
 ```json
   {"version":1,"slots":[

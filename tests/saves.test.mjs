@@ -108,7 +108,7 @@ test('a failed counter write preserves the last value and the pending checkpoint
   assert.equal((await openCounter(api)).count,1)
 })
 
-test('3.0.2 preview instructions reach players and agents in plain Markdown', () => {
+test('3.0.2 release instructions reach players and agents in plain Markdown', () => {
   const tests = read('developers/testing/index.md')
   for (const file of ['agents.md','make-games/index.md']) {
     assert.ok(read(file).includes('/developers/testing/#agent'))
@@ -117,7 +117,12 @@ test('3.0.2 preview instructions reach players and agents in plain Markdown', ()
   assert.match(tests,/quick pass.*minute.*neighbor.*rapid taps/)
   assert.match(tests,/release before accepting a new press/)
   const player = read('docs/saves/index.md')
-  assert.match(player,/3\.0\.2 preview.*Cancel.*Continue.*Save History/)
+  assert.match(player,/3\.0\.2.*Cancel.*Continue.*Save History/)
+  assert.match(player,/Comet Run and earlier game versions.*automatically/)
+  assert.match(player,/Splitstone 1\.3\.1.*Soccer Breaker: Rebound 1\.1\.1.*Lantern Isles 1\.4\.1.*Sustain 1\.3\.1/)
+  assert.doesNotMatch([player,tests,read('tv/index.md'),guide].join('\n'),/3\.0\.2 preview/i)
+  assert.match(read('docs/controls/index.md'),/Power Off TeleOS \| P on Home \| P on Home/)
+  assert.match(read('open-source/index.md'),/Universal development preview.*3\.0\.2, build 98/)
   assert.match(player,/same date.*leave/)
   assert.match(read('tv/index.md'),/try to disconnect supported controllers.*Cancel/)
   assert.match(read('cartridge-spec/index.md'),/teleos-save-migration\.json.*#migration/)

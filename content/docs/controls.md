@@ -13,6 +13,7 @@ Use the pointer, scroll, press the arrow keys or pick up a [connected gamepad](/
 | Suspend or resume | Home key or shortcuts below | Home or Menu + View |
 | Close suspended game | Delete or Backspace, then confirm | Y or X → Close Game |
 | Screenshot | See shortcuts below | Capture |
+| Power on Home | P or the power icon | Up from a cover, then A |
 
 **Esc** belongs to the game while you play. To leave without ending the session, press **⌘H** on Mac or **Ctrl+H** on Windows and Linux. Save your progress in the game before closing it.
 
@@ -32,11 +33,11 @@ Use the pointer, scroll, press the arrow keys or pick up a [connected gamepad](/
 | [Discover](/docs/shops/) | ⌘B | Ctrl+B |
 | Settings | ⌘, | Ctrl+Comma |
 | Full screen | ⌃⌘F | F11 |
-| Power Off TeleOS | P on Home in a window | P on Home in a window |
+| Power Off TeleOS | P on Home | P on Home |
 
 Use a mouse or keyboard to switch display modes. See [TV play](/tv/#full-screen) for file and pairing controls in full screen.
 
-**3.0.2 preview.** Power also works in full screen. On a controller, press **Up** from a cover and **A**. The warning starts on **Cancel**. See [shutting down](/tv/#power-off) and [browsing Play Stats with a controller](/docs/saves/#calendar).
+In TeleOS 3.0.2, Power also works in full screen. On a controller, press **Up** from a cover and **A**. The warning starts on **Cancel**. See [shutting down](/tv/#power-off) and [browsing Play Stats with a controller](/docs/saves/#calendar).
 
 ## Navigate Settings {#settings}
 
