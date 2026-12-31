@@ -167,7 +167,7 @@ test.describe('without JavaScript',()=>{
     await page.goto('/?os=windows')
     await expectGeneric(page)
     await page.locator('.nav-github').click()
-    await expect(page.locator('.repo-panel a')).toHaveCount(5)
+    await expect(page.locator('.repo-panel a')).toHaveCount(6)
     await expect(page.locator('.repo-panel a').last()).toBeVisible()
     await page.locator('.nav-github').click()
     await page.locator('.edition-guides a').last().click()

@@ -4,7 +4,7 @@ import xml from 'highlight.js/lib/languages/xml'
 import javascript from 'highlight.js/lib/languages/javascript'
 import bash from 'highlight.js/lib/languages/bash'
 import { readFileSync } from 'node:fs'
-import { basics, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, guideVersion, version, macBuild } from './catalog.mjs'
+import { basics, bootGuides, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, guideVersion, version, macBuild } from './catalog.mjs'
 import { layout, esc, icon, arrow, guideCard, searchButton, textLink, permalink } from './layout.mjs'
 import { room } from './showcase.mjs'
 import { studio, localFiles } from './artists.mjs'
@@ -26,7 +26,15 @@ function snippet(content, language, index) {
   </div>`
 }
 
+const bootOverview = readingOrder.find(page => page.id === 'developers/boot')
+const bootSection = [bootOverview, ...bootGuides]
 const components = {
+  bootpaths: {
+    html: () => `<nav class="boot-paths" aria-label="TeleOS Boot guides">${bootGuides.map(page =>
+      `<a href="${page.url}"><span>${icon(page.icon,22)}</span><strong>${esc(page.label)}</strong>${arrow}</a>`
+    ).join('')}</nav>`,
+    markdown: bootGuides.map(page => `- [${page.title}](${page.url})`).join('\n'),
+  },
   studio: {
     html: studio,
     markdown: 'On the [interactive page](/for-artists/#studio), try a backdrop, transparent character and soundtrack in a local browser preview. Choose Play scene or drag the slider. Reset clears all selections.',
@@ -132,6 +140,8 @@ export function readGuide(page) {
       return `<h${level} id="${heading.id}">${inline}${permalink(heading.id, heading.title)}</h${level}>`
     })
     .replaceAll('<table>', '<div class="table-wrap" tabindex="0"><table>').replaceAll('</table>', '</table></div>')
+    .replace(/<blockquote>\n<p>\[!CAUTION\]\n([^\n]+)<\/p>\n<\/blockquote>/g,
+      (_, text) => `<div class="guide-caution" role="note">${icon('circle-x',20)}<p>${text}</p></div>`)
     .replace(/<p>\[\[(\w+)\]\]<\/p>/g, (_, key) => components[key].html())
   if (!headings.length || index !== headings.length) throw new Error(`Bad headings for ${page.id}`)
   const markdown = `# ${page.title}\n\n${page.description}\n\n[Read on the web](${site}${page.url}) · [TeleOS ${guideVersion} guide](${site}/docs/compatibility/index.md)\n\n` + clean
@@ -145,18 +155,21 @@ export function readGuide(page) {
 const sideNav = page => `<nav class="guide-menu" aria-label="Guide navigation">
   ${searchButton}
   ${groups.map(([name]) => `<div><h2>${name}</h2>
-    ${readingOrder.filter(guide => guide.group === name).map(item =>
-      `<a href="${item.url}" ${item.id === page.id ? 'aria-current="page"' : ''}>${icon(item.icon,17)} ${esc(item.label)}</a>`
+    ${readingOrder.filter(guide => guide.group === name)
+      .flatMap(item => item === bootOverview && bootSection.includes(page) ? bootSection : [item]).map(item =>
+      `<a href="${item.url}" ${bootGuides.includes(item) ? 'class="boot-subguide"' : ''} ${item.id === page.id ? 'aria-current="page"' : ''}>${icon(item.icon,17)} ${esc(item.label)}</a>`
     ).join('')}</div>`).join('')}
 </nav>`
 
 export function guide(page, {html, headings}) {
-  const index = readingOrder.indexOf(page)
-  const prev = index >= 0 ? readingOrder[index-1] : undefined
-  const next = index >= 0 ? readingOrder[index+1] : readingOrder[0]
+  const isBoot = bootSection.includes(page)
+  const order = isBoot ? bootSection : readingOrder
+  const index = order.indexOf(page)
+  const prev = index >= 0 ? order[index-1] : undefined
+  const next = index >= 0 ? order[index+1] : order[0]
   const developer = page.group === 'Developer guide'
-  const hub = page.setup ? '/install/' : developer ? '/developers/' : '/docs/'
-  const hubLabel = page.setup ? 'Install TeleOS' : developer ? 'Developers' : 'Docs'
+  const hub = bootGuides.includes(page) ? bootOverview.url : page.setup ? '/install/' : developer ? '/developers/' : '/docs/'
+  const hubLabel = bootGuides.includes(page) ? bootOverview.label : page.setup ? 'Install TeleOS' : developer ? 'Developers' : 'Docs'
   const toc = `<nav aria-label="Page sections">${headings.map(({id,title,level}) =>
     `<a href="#${id}" class="level-${level}">${esc(title)}</a>`).join('')}</nav>`
   const content = `<div class="docs-layout wrap">
@@ -175,6 +188,7 @@ export function guide(page, {html, headings}) {
         <details><summary>Guides ${icon('chevron-down',16)}</summary>${sideNav(page)}</details>
         <details><summary>On this page ${icon('chevron-down',16)}</summary>${toc}</details>
       </div>
+      ${isBoot ? `<p class="boot-preview">${icon('disc-3',17)} Developer preview <span>3.0.2</span></p>` : ''}
       <div class="article-head">
         <div><h1>${esc(page.title)}</h1>
         <p class="lead">${esc(page.description)}</p></div>

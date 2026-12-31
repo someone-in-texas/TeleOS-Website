@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { repo, universal, platform, websiteRepo } from '../../src/catalog.mjs'
+import { repo, universal, boot, platform, websiteRepo } from '../../src/catalog.mjs'
 import { gallery } from '../../src/game-gallery.mjs'
 
-const destinations = [repo,universal,platform,gallery,websiteRepo]
+const destinations = [repo,universal,boot,platform,gallery,websiteRepo]
 
 test('the GitHub picker exposes every repository on desktop and on a phone', async ({page,context})=>{
   await context.route('https://**/*',route=>route.fulfill({contentType:'text/html',body:'<title>Repository</title>'}))
@@ -16,6 +16,7 @@ test('the GitHub picker exposes every repository on desktop and on a phone', asy
     await expect(panel).toBeInViewport({ratio:.99})
     const links = panel.getByRole('link')
     expect(await links.evaluateAll(nodes=>nodes.map(node=>node.href))).toEqual(destinations)
+    await expect(links.nth(2)).toHaveAccessibleName(/TeleOS Boot.*Developer preview.*opens in a new tab/)
     expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
     const last = links.last()
     await expect(last).toHaveAccessibleName(/TeleOS Website.*opens in a new tab/)

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { repo, universal, platform, websiteRepo, site, version, getGuide } from './catalog.mjs'
+import { repo, universal, boot, platform, websiteRepo, site, version, getGuide } from './catalog.mjs'
 import { gallery } from './game-gallery.mjs'
 import { agentFiles, structuredData } from './discovery.mjs'
 
@@ -32,6 +32,7 @@ function repositories() {
   const links = [
     ['laptop', 'TeleOS for Mac', 'Native app for macOS', repo],
     ['monitor', 'TeleOS Universal', 'Windows and Linux · Development preview', universal],
+    ['disc-3', 'TeleOS Boot', 'Build from source · Developer preview', boot],
     ['layers', 'TeleOS Platform', 'Shared specifications and tests', platform],
     ['library-big', 'Game Gallery', 'Official game catalog', gallery],
     ['globe', 'TeleOS Website', 'Source for teleos.games', websiteRepo],

@@ -12,6 +12,8 @@ These guides describe TeleOS {{guideVersion}}. The [current Mac release](/open-s
 
 Both editions use the same cartridge folders. A game can still require a newer version or a feature your computer lacks. Check the game’s requirements before installing. [Moving progress between computers](/docs/saves/#transfer) takes a separate step.
 
+For a spare x86-64 PC with UEFI, the [TeleOS Boot developer preview](/developers/boot/) runs the Linux version of Universal from a live ISO. Start in a VM. A successful VM check covers the virtual devices you tested.
+
 ## Before trying Universal {#universal}
 
 TeleOS Universal is a **development preview** for x64 and ARM64. You run it from a project folder. Use a native desktop session, keep your current installation intact and [try a temporary library first](/install/#universal).

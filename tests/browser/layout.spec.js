@@ -61,6 +61,7 @@ const templates = {
   'guides and game projects': [
     '/docs/', '/docs/controls/', '/docs/controllers/', '/docs/compatibility/', '/docs/saves/',
     '/docs/gallery/', '/docs/shops/', '/developers/first-cartridge/', '/developers/saves/',
+    '/developers/boot/', '/developers/boot/vm/', '/developers/boot/device/', '/developers/boot/updates/',
     '/cartridge-spec/', '/for-artists/',
   ],
   'games and media': [

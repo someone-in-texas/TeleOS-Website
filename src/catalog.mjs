@@ -1,6 +1,7 @@
 export const site = 'https://teleos.games'
 export const repo = 'https://github.com/someone-in-texas/TeleOS-for-Mac'
 export const universal = 'https://github.com/someone-in-texas/TeleOS-Universal'
+export const boot = 'https://github.com/someone-in-texas/TeleOS-Boot'
 export const platform = 'https://github.com/someone-in-texas/TeleOS-Platform'
 export const websiteRepo = 'https://github.com/someone-in-texas/TeleOS-Website'
 // Historical tour captures, the current Mac release and the guide series have independent versions.
@@ -51,6 +52,7 @@ export const groups = [
     ['developers/testing', 'Test & iterate', 'Test and iterate', 'Keep the feedback loop short. Verify saves, input, full screen and the offline build before sharing.', 'flask-conical'],
     ['developers/publishing', 'Share a game', 'Publish a cartridge', 'Package a ready-to-play folder, write a developer log and release updates under the same ID.', 'send'],
     ['developers/shops', 'Create a shop', 'Create your own shop', 'Start with one game and an XML file. Check your shop offline, then share its GitHub address with players.', 'store'],
+    ['developers/boot', 'TeleOS Boot', 'TeleOS Boot', 'Start a spare x86-64 PC or a virtual machine directly in TeleOS, with Comet Run ready to play offline.', 'disc-3'],
   ]],
   ['Project', [
     ['agents', 'Agents & Markdown', 'TeleOS for coding agents', 'Choose the right TeleOS edition for this computer, install it with a local agent or build a game with Universal Saves.', 'bot'],
@@ -79,7 +81,20 @@ export const setupGuides = [
   setup, label, title, description, id:'install/'+setup, group:'Setup guides', icon:'monitor',
   url:'/install/'+setup+'/', markdown:'/install/'+setup+'/index.md',
 }))
-export const guides = [...readingOrder, basics, ...setupGuides]
+// Only the overview belongs in the main guide list. Keep the technical
+// walkthroughs together when a reader enters the Boot section.
+export const bootGuides = [
+  ['vm','Virtual machine','Try TeleOS Boot in a VM',
+    'Build a live ISO and start it in a disposable VM. Play a race offline, test a controller path and try a portable library.', 'monitor-play'],
+  ['device','Dedicated device','Build a dedicated TeleOS device',
+    'Start with a spare x86-64 PC, a TV and an empty USB drive. Test the live image and check each device before relying on it.', 'cpu'],
+  ['updates','Updates & recovery','Update and recover TeleOS Boot',
+    'Keep a known working ISO while you review game and console updates. Learn where progress lives and how to try a new image.', 'rotate-ccw'],
+].map(([path,label,title,description,icon]) => {
+  const id = 'developers/boot/' + path
+  return { id, label, title, description, icon, group:'Developer guide', url:'/'+id+'/', markdown:'/'+id+'/index.md' }
+})
+export const guides = [...readingOrder, basics, ...setupGuides, ...bootGuides]
 export const getGuide = id => {
   const result = guides.find(page => page.id === id)
   if (!result) throw new Error(`Unknown guide: ${id}`)

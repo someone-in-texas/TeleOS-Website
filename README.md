@@ -1,6 +1,6 @@
 # TeleOS website
 
-Static website for [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) and [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) at [teleos.games](https://teleos.games/).
+Static website for [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac), [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) and [TeleOS Boot](https://github.com/someone-in-texas/TeleOS-Boot) at [teleos.games](https://teleos.games/).
 
 ![TeleOS. A free game console for Mac, Windows PC and Linux.](static/assets/preview.jpg)
 
@@ -36,6 +36,7 @@ The static homepage covers Mac, Windows PC and Linux. It keeps one title, canoni
 | Find a control, game or save | [Player guides](https://teleos.games/docs/) |
 | Compare editions or test a computer | [Compatibility Check](https://teleos.games/docs/compatibility/) |
 | Build a cartridge, controller profile or catalog | [Developer guides](https://teleos.games/developers/) |
+| Try a live ISO or build a dedicated device | [TeleOS Boot developer preview](https://teleos.games/developers/boot/) · [VM](https://teleos.games/developers/boot/vm/) · [Hardware](https://teleos.games/developers/boot/device/) · [Updates](https://teleos.games/developers/boot/updates/) |
 | Generate and download a schema 1 manifest | [Cartridge specification](https://teleos.games/cartridge-spec/#builder) |
 | Give a coding agent the site guide | [Agents](https://teleos.games/agents/) · [agents.md](https://teleos.games/agents.md) · [llms.txt](https://teleos.games/llms.txt) · [Full reference](https://teleos.games/llms-full.txt) |
 
@@ -51,7 +52,7 @@ curl -H 'Accept: text/markdown' http://127.0.0.1:4173/
 curl http://127.0.0.1:4173/agents.md
 ```
 
-The GitHub icon lists the Mac and Universal consoles, Platform, the Game Gallery and the website. It uses a native disclosure with direct links. Check all five destinations without a GitHub login before publication. Each setup guide has a stable URL and names its intended OS, even when someone is reading it on another device.
+The GitHub menu links to TeleOS for Mac, Universal, Boot, Platform, the Game Gallery and the website. It uses a native disclosure with direct links. Check every destination without a GitHub login before publication. Each setup guide has a stable URL and names its intended OS, even when someone is reading it on another device.
 
 Source HTML contains the page text, useful questions, descriptive titles, canonicals and social preview tags. `src/discovery.mjs` describes the project, guide sections, breadcrumbs and video in JSON-LD. Keep it consistent with the visible site. [Google’s guidance for AI search features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) also applies to the indexable pages here. Search engines and agents decide what to retrieve and display.
 
@@ -66,6 +67,10 @@ Before changing availability, check the [compatibility guide](content/docs/compa
 - `scripts/build.mjs` generates real directories with an `index.html` per route and an `index.md` per guide. The agent guide has the shorter path `/agents.md`. The build also writes the local search index, `llms.txt`, `llms-full.txt`, sitemap, credits and starter ZIPs. All external web links in generated pages open a new tab with `noopener noreferrer`.
 - `static/examples/orbit-tap/` is the two-file Classic game. Tight and Wide use the same code with a different default angle and a separate manifest ID. Each ZIP works offline. The site never installs a game or modifies a Mac library.
 - [Artwork sources and generation prompts](docs/artwork.md) document the two original illustrations and the Mac assets. Keep the [media notice](public/NOTICE.txt) and [Mac documentation license](docs/teleos-mac-license.txt). The build includes the font and Lucide notices in `dist/NOTICE.txt`.
+
+## Review the Boot developer preview
+
+The [Boot source](https://github.com/someone-in-texas/TeleOS-Boot) and its guides have a separate publication decision. Developer Preview 1 ships as source. Keep the ISO build instructions prominent until a downloadable image is published. Check that the public revision, license, notices and setup inputs are available before publishing these links. Verify the commands and supported hardware against that revision. Keep the regular installation prompt focused on desktop editions. The Boot overview appears in the developer guide list. Its three walkthroughs appear together inside the section.
 
 ## Update the Game Gallery
 

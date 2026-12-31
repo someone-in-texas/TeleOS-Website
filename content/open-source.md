@@ -6,6 +6,8 @@ TeleOS for Mac and the TeleOS Universal **development preview** for Windows and 
 
 ## Which project do I need? {#platform}
 
+**Building a dedicated device?** [TeleOS Boot](/developers/boot/) starts a PC directly in TeleOS. Try the developer preview in a virtual machine, read the [Boot source](https://github.com/someone-in-texas/TeleOS-Boot) or learn about [making and selling your own device](/developers/boot/device/#selling).
+
 **Playing or making a game?** Choose one console. Use [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) on macOS, or [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal) on a Windows PC or Linux desktop. Both run games from a cartridge folder. Keep your own game and its assets in a separate project.
 
 [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) is where console developers agree on how the two editions should behave. It holds compatibility tests and shared specifications for things like [Universal Saves](/developers/saves/). A game developer can read a specification online without installing Platform.

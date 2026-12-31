@@ -6,6 +6,8 @@
 
 On Windows and Linux, check [controller support](/docs/controllers/#support) before game night. [Comet Run is included](/install/#comet-run). Test the actual TV, sound and controllers you’ll be using.
 
+Want a box that starts directly in TeleOS? The [dedicated device guide](/developers/boot/device/) walks through an experimental setup with the TeleOS Boot developer preview.
+
 ## Connect your display {#display}
 
 ### Mirror a Mac with AirPlay {#airplay}

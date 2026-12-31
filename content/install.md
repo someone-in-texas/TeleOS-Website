@@ -16,6 +16,9 @@ Keep the project folder for future launches and updates. You only need the editi
 
 New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read the agent guide](/agents/) or use the [Codex quickstart](https://developers.openai.com/codex/quickstart/).
 
+> **TeleOS Boot · Advanced setup**\
+> With this source-only developer preview, you can try TeleOS in a virtual machine, start a spare PC from USB or build a dedicated console for your TV. [Explore the Boot guides](/developers/boot/).
+
 ## Windows and Linux {#universal}
 
 > The same Codex prompt installs TeleOS on Mac, Windows and Linux.\

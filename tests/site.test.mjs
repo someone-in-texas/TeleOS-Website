@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { relative, sep } from 'node:path'
 import { DOMParser, parseHTML } from 'linkedom'
 import { unzipSync } from 'fflate'
-import { guides, guideVersion, version, macBuild, installPrompt, gamePrompt, repo, screens, site, variants, worlds, setupGuides, universal, platform, websiteRepo } from '../src/catalog.mjs'
+import { guides, guideVersion, version, macBuild, installPrompt, gamePrompt, repo, screens, site, variants, worlds, setupGuides, universal, boot, bootGuides, platform, websiteRepo } from '../src/catalog.mjs'
 import { agentFiles, linkHeader, questions } from '../src/discovery.mjs'
 import { games, featuredGames, artwork, filename, remote, verify, gallery } from '../src/game-gallery.mjs'
 import { galleryPage } from '../src/gallery-page.mjs'
@@ -281,12 +281,68 @@ test('the initial response covers every desktop and links to one searchable guid
   }
 })
 
-test('the GitHub disclosure always lists both consoles and the three supporting projects',()=>{
+test('the GitHub disclosure includes Boot immediately after Universal',()=>{
   for(const [url,doc] of pages) {
     if(!doc.querySelector('.masthead')) continue
     assert.deepEqual([...doc.querySelectorAll('.repositories a')].map(a=>a.getAttribute('href')),
-      [repo,universal,platform,gallery,websiteRepo],url)
+      [repo,universal,boot,platform,gallery,websiteRepo],url)
   }
+})
+
+test('Boot has a separate developer path, technical steps and independent device guidance', () => {
+  const hub = '/developers/boot/'
+  const entry = pages.get(hub)
+  assert.ok(pages.get('/developers/').querySelector(`.guide-card[href="${hub}"]`))
+  assert.equal(pages.get('/').querySelector('.edition-guides [href*="boot"]'),null)
+  assert.equal(pages.get('/install/').querySelector('.prose .prompt code').textContent,installPrompt)
+  assert.deepEqual([...entry.querySelectorAll('.boot-paths a')].map(a=>a.getAttribute('href')),bootGuides.map(g=>g.url))
+  for (const url of [hub,...bootGuides.map(g=>g.url)]) {
+    const page = pages.get(url)
+    assert.match(page.querySelector('.boot-preview').textContent,/Developer preview/)
+    assert.equal(page.querySelector('.rail a[aria-current="page"]').getAttribute('href'),url)
+    assert.match(read(url+'index.md'),/ISO/)
+    assert.doesNotMatch(read(url+'index.md'),/\[\[bootpaths\]\]/)
+  }
+  for (const page of [read(hub+'index.md'),read(hub+'vm/index.md')]) {
+    assert.match(page,/downloadable ISO is planned for an upcoming release/)
+    assert.doesNotMatch(page,/github\.com\/[^ )]+\/releases\/download\/[^ )]+\.iso/i)
+  }
+  assert.match(read(hub+'index.md'),/boot-integration/)
+  const vm = read(hub+'vm/index.md')
+  assert.match(vm,/source-only/)
+  for (const text of ['UEFI','boot.py boot --check','--network','no virtual hard drive','SHA-256']) assert.ok(vm.includes(text),text)
+  const device = read(hub+'device/index.md')
+  assert.match(device,/TeleOS team will be testing.*physical hardware/)
+  assert.ok(device.includes(boot+'/issues'))
+  const note = pages.get(hub+'device/').querySelector('.guide-caution[role=note]')
+  assert.ok(note.querySelector('svg[aria-hidden=true] circle'))
+  assert.match(note.textContent,/Official TeleOS Console.*affiliation, certification or endorsement/)
+  assert.doesNotMatch(note.textContent,/Powered by|\[!CAUTION\]/)
+  assert.match(device,/> \[!CAUTION\]\n> A name like/)
+  for (const text of ['erases the entire selected drive','Powered by TeleOS','Official TeleOS Console','endorsement',
+    boot+'/blob/main/LICENSE','corresponding source']) assert.ok(device.includes(text),text)
+  const updates = read(hub+'updates/index.md')
+  assert.match(updates,/Online console updates are off/)
+  for (const text of ['Use ISO version','Try TeleOS','snapshot trial','trusted shop','portable','signature']) assert.ok(updates.includes(text),text)
+})
+
+test('Boot is an advanced install option with a task and recovery checklist for agents', () => {
+  const install = pages.get('/install/')
+  const callout = install.querySelector('.prose blockquote a[href="/developers/boot/"]').closest('blockquote')
+  assert.match(callout.textContent,/TeleOS Boot.*Advanced setup/)
+  for (const term of ['developer preview','virtual machine','USB','TV']) assert.ok(callout.textContent.includes(term))
+  assert.equal(callout.nextElementSibling.id,'universal')
+  assert.match(read('/install/index.md'),/Explore the Boot guides\]\(https:\/\/teleos\.games\/developers\/boot\/\)/)
+  const agents = pages.get('/agents/')
+  const task = agents.querySelector('.prose tbody a[href="#boot"]').closest('tr')
+  assert.equal(task.previousElementSibling.querySelector('td').textContent,'Update or recover')
+  assert.equal(task.querySelector('td').textContent,agents.querySelector('#boot').firstChild.textContent)
+  const list = agents.querySelector('#boot + p + ul')
+  assert.equal(list.children.length,3)
+  for (const path of ['vm/','device/','updates/#portable','updates/#rollback']) {
+    assert.ok(list.querySelector('a[href="/developers/boot/'+path+'"]'),path)
+  }
+  assert.match(read('/agents.md'),/\| Update or recover .*\n\| Help with TeleOS Boot .*\/agents\/#boot\)/)
 })
 
 test('each guide heading has a copyable, searchable anchor and a table of contents link', () => {

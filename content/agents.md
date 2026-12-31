@@ -24,6 +24,7 @@ Read the selected checkout’s `AGENTS.md` and any instructions in the game, pro
 | Contribute to a console or Platform | [Contributor instructions](#console) |
 | Create or validate a shop | [Shop guide](/developers/shops/index.md) and [shop specification](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/SHOP-SPEC.md) |
 | Update or recover | [Update guide](/docs/updates/index.md) and [source and recovery notes](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md) |
+| Help with TeleOS Boot | [Boot checklist for agents](#boot) and [developer preview guide](/developers/boot/index.md) |
 
 ## Install with Codex {#install}
 
@@ -81,6 +82,14 @@ Ask separately before publishing. Players can add a published shop through **Dis
 - In a Universal source checkout, keep `.local/console-v1/` private. Follow its [storage notes](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#data-and-limits) before moving or updating anything.
 - Preserve the player’s shop subscriptions, trust choices, individual approvals and wishlist. Leave changes to shop permissions and native update approvals to the player.
 - Review origin and working tree before an update. Avoid resets, overwrites and deleting local changes. Never put credentials in prompts, logs or repository URLs.
+
+## Help with TeleOS Boot {#boot}
+
+Use the [TeleOS Boot developer preview](/developers/boot/) when someone asks to start TeleOS from a bootable image. Identify whether they’re trying a VM, building a dedicated device or recovering an existing setup. Read the [Boot instructions](https://github.com/someone-in-texas/TeleOS-Boot/blob/main/AGENTS.md) and leave desktop installations and libraries in place.
+
+- **First launch.** This release is source-only. Follow the [VM guide](/developers/boot/vm/) to build an ISO. Verify its checksum and start an empty x86-64 UEFI VM offline with no host drives attached. Explain that **Try TeleOS** clears progress at shutdown. Check Home, launch Comet Run and shut down from Boot.
+- **Dedicated device.** Follow the [hardware guide](/developers/boot/device/) after the VM check. Leave firmware settings alone. Before writing a USB drive, identify its model and capacity, explain that the entire drive will be erased and get explicit approval for that drive.
+- **Updates or recovery.** Record the running console build, ISO build and storage mode. [Copy a portable test volume](/developers/boot/updates/#portable) with the VM powered off. If a console update caused the issue, try [Use ISO version](/developers/boot/updates/#rollback) before replacing the image. Keep the original ISO and data copy.
 
 ## Contribute to a console or Platform {#console}
 
