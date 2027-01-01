@@ -20,7 +20,9 @@ New arrivals light up the stars on **Discover**. From a shop card, press **Up** 
 
 | What you want to do | Keyboard | Controller |
 | --- | --- | --- |
+| Reach shop options from the first shelf | ↑ | Up |
 | Change collection | ↑ or ↓ | Up or Down |
+| Refresh from a shelf | ⌘R on Mac, Backspace in Universal | Y |
 | Choose a listing | ← or → | Left or Right |
 | Open details | Return | A |
 | Step through screenshots | [ or ] | Shoulder buttons |
@@ -28,6 +30,10 @@ New arrivals light up the stars on **Discover**. From a shop card, press **Up** 
 | Open the wishlist from the shop selector | I | X |
 | Toggle a shop’s music on the selector | M | Y |
 | Go back | Esc | B |
+
+In TeleOS 3.0.3, press **Up** from the first shelf or the first available row of buttons in a listing to reach **Shop options**. Move **Left** or **Right** and choose with **A** or **Return**. Press **Down** or **B** to return to the same game. Check the catalog version beside the refresh status.
+
+If the Game Gallery still shows older games or screenshots, your saved catalog can be older than the copy included with TeleOS. Keep your subscription, [refresh the shop](#manage) and [review any change of source](#source-change).
 
 A new arrival marks a listing added since your last visit. Moving a game to another shelf or changing its cover won’t give it a new badge. Open **About** for the developer’s notes, supported players, recommended ages and device requirements when supplied.
 
@@ -54,6 +60,19 @@ If the shop isn’t trusted, use **⌃⌘F** on Mac or **F11** on Windows and Li
 
 If the game requires a newer TeleOS, check [updates for your edition](/docs/updates/) first. Your installed copy stays available.
 
+## Review a new game source {#source-change}
+
+In TeleOS 3.0.3 and later, a publisher can tell you when a game moves to a different GitHub repository or folder. If you see **Source Change Pending** in Discover, you can keep playing your installed copy and browse the other games while you decide. When you’re ready, close any running or suspended game, connect to the internet and choose **Review New Source** on the listing.
+
+Compare both addresses and folders, read the publisher’s explanation if provided and check any internet access the game requests.
+
+- **Controller review** is available for a trusted shop when the verified owner stays the same throughout the move. Press **X** for details or **B** to cancel. To accept, release the controls, move right from **Cancel** and press **A** on the same controller.
+- **With a keyboard or mouse**, use a regular window. Review the links to both repositories and the proposed commit, then check the acknowledgement if you agree. This step is required when the owner changes or the shop is untrusted. A one-version approval doesn’t cover a move.
+
+**Accept New Source** changes the listing only. For an eligible game installed from that shop, **Change Update Source** lets you review an update separately. This also changes where future updates come from. [Back up important saves](/docs/saves/) and check the game’s notes first.
+
+If an older console can’t verify a moved game, keep the subscription, [update TeleOS](/docs/updates/) and [refresh the shop](#manage). If GitHub reports a request limit, wait and retry the same step. You can play your existing copy in the meantime. If the source still can’t be verified, check with the publisher. [Publishing a move yourself?](/developers/shops/#source-moves)
+
 ## Choose which shops to trust {#controller}
 
 Open **Settings → Shops → Manage Shops** with a mouse or keyboard in a normal window. Select the shop and choose **Untrust** to restore source review. This works offline, including for the official Gallery. To turn trust on, choose **Trust shop**, read the warning and confirm **Trust Shop**.
@@ -70,7 +89,17 @@ Press **X** on the individual confirmation to inspect the sources. **Revoke appr
 
 ## Refresh or add a shop {#manage}
 
-On Mac, press **⌘R** to check the selected catalog. In Universal, select the shop’s refresh icon and review the checks. With automatic checks enabled, TeleOS can refresh catalogs in the background after Home opens. Screenshots load as you explore. A failed check leaves the last verified catalog and cached images available.
+Press **Y** on a shelf or select the refresh icon.
+
+- **Mac** starts checking the shop. Press **Y** again to cancel. You can also use **⌘R**.
+- **Universal** opens the shop’s checks. Use a keyboard or mouse in a normal window to choose **Check Now**.
+- **[TeleOS Boot](/developers/boot/updates/#games)** also lets you review a single check at a trusted shop with a controller. Turning on daily checks in Universal or Boot requires a keyboard or mouse.
+
+**Missing catalog?** Keep your subscription and connect to the internet. If TeleOS still has the listing history, it can recover the catalog. On Mac, refresh the shop. In Universal or Boot, open **Discover → Manage Shops**, select the shop and choose **Refresh → Restore Catalog…** in a regular window.
+
+If you’ve enabled automatic checks, TeleOS 3.0.3 can check a saved shop sooner after a TeleOS upgrade, then return to its daily schedule. You can always check manually. A failed check leaves the last verified catalog and cached images available.
+
+**To add another shop**
 
 1. Ask the creator for the shop’s GitHub address. In a normal window, open **Discover → Manage Shops → Add Shop**. Paste the address and choose **Check Shop**. For a catalog on your computer, use **Local folder**.
 2. Review the owner, address and shop ID. **Trust this shop for game installs and updates** starts unchecked. Leave it off to review each download, or check it to allow controller installs and updates.

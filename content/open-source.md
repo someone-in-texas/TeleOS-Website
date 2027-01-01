@@ -38,9 +38,13 @@ For Universal, read its [contributor instructions](https://github.com/someone-in
 
 ## Release notes {#releases}
 
-[TeleOS for Mac 3.0.2, build 29](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) adds [Power in full screen](/tv/#power-off) and clearer [Play Stats controls](/docs/saves/#calendar). Closing the window or choosing Quit also runs the shutdown sequence. Game Gallery 1.2.3 includes four updates that let you [review older saves](/docs/saves/#move). Developers can [declare their own save sources](/developers/saves/#migration) and give a coding agent an [optional playtest](/developers/testing/#agent).
+[TeleOS for Mac 3.0.3, build 31](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) includes Game Gallery 1.2.8. When a game moves, you can [review the new source](/docs/shops/#source-change) and keep browsing. On the first shelf, press **Up** for Wishlist and Refresh. The [TeleOS Developer Log](/docs/controls/#settings) in Help & About lists the changes.
 
-The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) (3.0.2, build 98) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) (3.0.3, build 100) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+
+[TeleOS Boot 3.0.3, build 7](/developers/boot/) is a source-only developer preview for x86-64 UEFI systems. Moving from build 6 requires a [new image and a separate copy of your test library](/developers/boot/updates/#from-6).
+
+[TeleOS for Mac 3.0.2, build 29](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) adds [Power in full screen](/tv/#power-off) and clearer [Play Stats controls](/docs/saves/#calendar). Closing the window or choosing Quit also runs the shutdown sequence. Game Gallery 1.2.3 includes four updates that let you [review older saves](/docs/saves/#move). Developers can [declare their own save sources](/developers/saves/#migration) and give a coding agent an [optional playtest](/developers/testing/#agent).
 
 [TeleOS for Mac 3.0.1, build 27](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.1) moved [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.0.0) into the player’s library so it can [update independently](/docs/updates/#install). It also introduced automatic first imports for supported games.
 

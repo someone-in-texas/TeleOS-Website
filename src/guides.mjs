@@ -4,7 +4,7 @@ import xml from 'highlight.js/lib/languages/xml'
 import javascript from 'highlight.js/lib/languages/javascript'
 import bash from 'highlight.js/lib/languages/bash'
 import { readFileSync } from 'node:fs'
-import { basics, bootGuides, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, guideVersion, version, macBuild } from './catalog.mjs'
+import { basics, bootGuides, groups, readingOrder, screenshotHeight, site, gamePrompt, installPrompt, variants, guideVersion, version, macBuild, bootVersion } from './catalog.mjs'
 import { layout, esc, icon, arrow, guideCard, searchButton, textLink, permalink } from './layout.mjs'
 import { room } from './showcase.mjs'
 import { studio, localFiles } from './artists.mjs'
@@ -188,7 +188,7 @@ export function guide(page, {html, headings}) {
         <details><summary>Guides ${icon('chevron-down',16)}</summary>${sideNav(page)}</details>
         <details><summary>On this page ${icon('chevron-down',16)}</summary>${toc}</details>
       </div>
-      ${isBoot ? `<p class="boot-preview">${icon('disc-3',17)} Developer preview <span>3.0.2</span></p>` : ''}
+      ${isBoot ? `<p class="boot-preview">${icon('disc-3',17)} Developer preview <span>${esc(bootVersion)}</span></p>` : ''}
       <div class="article-head">
         <div><h1>${esc(page.title)}</h1>
         <p class="lead">${esc(page.description)}</p></div>

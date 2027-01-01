@@ -92,7 +92,63 @@ Players can [trust a shop for game installs and updates](/docs/shops/#controller
 
 Trust includes future listings. Keep your sources stable and review each game and update before publishing it. Players still confirm each download. A controller profile needs its own review.
 
-Under the default update policy, raise the shop version when you change shelves, artwork or pins. Push the update to the same repository. Players can [refresh the catalog](/docs/shops/#manage) to check for changes.
+Under the default update policy, raise the shop version when you change shelves, artwork or pins. If a game changes repositories or folders, [declare the source move](#source-moves) too. Push the update to the same repository. Players can [refresh the catalog](/docs/shops/#manage) to check for changes.
+
+## Move a game to a new source {#source-moves}
+
+Suppose **Fireflies** started in the `Games/Fireflies` folder of a shared repository. Now it has its own repository. Players who added your shop before the move need a way to recognize the game and decide whether to follow it.
+
+**TeleOS 3.0.3 and later** can review this change for a pinned GitHub game. Use the same procedure to change just the package folder. For a new build at the same address and path, [update the pin as usual](#publish).
+
+### Update the listing {#destination}
+
+Keep the shop ID, game ID and package kind. Increase your shop version and update every shelf that lists the game. In `TeleOS-Shop.xml`, keep `<shop format="1">` and put the reviewed **destination commit** in the listing.
+
+```xml
+<cartridge id="studio.fireflies">
+  <repository>https://github.com/night-sky-studio/Fireflies</repository>
+  <identity owner="101" repository="702"/>
+  <commit>0123456789abcdef0123456789abcdef01234567</commit>
+</cartridge>
+```
+
+Replace all examples with your verified values. You can look up a public repository at `https://api.github.com/repos/OWNER/REPO`. Use `owner.id` for the account and the top-level `id` for the repository. Check the original values against the last published listing. A new repository can reuse an old name.
+
+### Record the move {#declaration}
+
+Add **TeleOS-Source-Moves.xml** beside **TeleOS-Shop.xml** at the root of your shop repository. Commit both files together. Use one declaration even if the game appears on several shelves.
+
+```xml
+<sourceMoves format="1" shop="example.night-sky">
+  <move id="studio.fireflies" kind="cartridge">
+    <from url="https://github.com/night-sky-studio/Collection"
+          owner="101" repository="701" subdirectory="Games/Fireflies"/>
+    <to url="https://github.com/night-sky-studio/Fireflies"
+        owner="101" repository="702"/>
+    <reason>Fireflies now has its own repository for game updates.</reason>
+  </move>
+</sourceMoves>
+```
+
+- Copy the original address, both IDs and the exact folder into `from`. Match `to` to the new listing. Omit `subdirectory` for the repository root. For a folder move inside one repository, keep both numeric IDs and use a commit that follows the previous pin.
+- Keep previous moves in order. If the game moves again, start from the last destination and append another move. This lets someone who skipped a release review the whole route. Avoid duplicate, branching or circular routes.
+- Write the optional `reason` as a single line of plain text, up to 240 Unicode scalars. The UTF-8 file can contain up to 128 moves, eight per game, within 64 KiB. See the [Source Moves 1 format and limits](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/docs/SOURCE-MOVES.md#wire-contract) for path and XML rules.
+
+### Check before publishing {#test-move}
+
+Run the [offline check](#validate) on the whole shop. For example, in Universal, replace `UNIVERSAL` and `WORKSPACE` with the full paths to your console checkout and separate workspace.
+
+```sh
+node "UNIVERSAL/tools/project.cjs" --check shop "WORKSPACE/MyShops/Projects/NightSky"
+```
+
+Look for **Source Moves 1 · declarations checked**. A remote game will still say **Unchecked**. The offline check can compare the XML files, but it can’t verify either repository or play the game.
+
+Test the published revision in a disposable library that knows the old listing, then try a fresh subscription. Only the first should show **Source Change Pending**. Use a GitHub shop for this test. A local folder can’t establish a verified shop revision. Include a signed-out refresh that skips a few versions. A large catalog can hit [GitHub’s request limit](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), especially when several people share a network. Check the pinned package, permissions and [save compatibility](/developers/saves/) before announcing the move.
+
+Players [review the new source](/docs/shops/#source-change) separately from any installed game update. A declaration grants no permissions. A shop can declare moves for games only. Older consoles that already support your catalog fields ignore the companion file. Players who accepted the original source may need to update TeleOS before they can refresh. Ask them to keep their subscription.
+
+[See a real declaration in the Game Gallery](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/main/TeleOS-Source-Moves.xml) · [Publisher checklist](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/main/MAINTAINERS.md#declare-a-source-move)
 
 ## Choose how a listing looks {#presentation}
 

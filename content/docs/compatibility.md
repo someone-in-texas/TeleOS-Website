@@ -18,7 +18,7 @@ For a spare x86-64 PC with UEFI, the [TeleOS Boot developer preview](/developers
 
 TeleOS Universal is a **development preview** for x64 and ARM64. You run it from a project folder. Use a native desktop session, keep your current installation intact and [try a temporary library first](/install/#universal).
 
-[Build 98 passed the core software checks](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/docs/universal-progress.md#preview-status) on four virtual desktops. Each one could import a pilot from all four, including itself.
+[Build 100 passed the core software checks](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/docs/universal-progress.md#preview-status) on four virtual desktops. Each imported a test pilot from all four, including itself. All 16 save transfers preserved the original data.
 
 - **Windows** · Comet Run, storage and shutdown passed tests with virtual controllers on Windows Server 2025 x64 and Windows 11 ARM64. Windows 11 x64 and physical controllers still need testing. Start with a keyboard and mouse.
 - **Linux** · The desktop checks ran on Ubuntu 22.04 under X11. The virtual displays couldn’t verify WebGL effects. Ubuntu 24.04 can block the sandbox at launch. If that happens, stop and leave the protections enabled.

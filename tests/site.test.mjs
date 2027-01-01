@@ -157,15 +157,21 @@ test('guides distinguish the Mac reference, the guide series and the Universal d
   assert.match(article,/Start Star Trail/)
   assert.match(article,/Nothing is sent automatically/)
   assert.match(article,/Ubuntu 24\.04/)
+  assert.match(article,/Build 100 passed the core software checks.*All 16 save transfers/)
   assert.match(read('/docs/compatibility/index.md'),/x64 and ARM64/)
   for (const path of ['/agents.md','/llms.txt','/install/index.md','/install/linux/index.md','/install/windows/index.md']) {
     assert.match(read(path),/development preview/i,path)
   }
   for (const {markdown} of guides) assert.doesNotMatch(read(markdown),/\{\{(?:macBuild|macVersion|guideVersion|installPrompt|gamePrompt)\}\}/)
   const releases = read('/open-source/index.md')
+  assert.match(releases,/Universal development preview.*3\.0\.3, build 100/)
+  assert.match(releases,/TeleOS Boot 3\.0\.3, build 7.*#from-6/)
+  assert.match(releases,/Game Gallery 1\.2\.8.*#source-change/)
+  assert.match(read('/docs/controls/index.md'),/Help & About → TeleOS Developer Log.*Game Details/)
+  assert.match(read('/docs/shops/index.md'),/saved catalog can be older.*Keep your subscription/)
   assert.ok(releases.includes('TeleOS for Mac '+version+', build '+macBuild))
   assert.ok(releases.includes('https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.0.0'))
-  for (const tag of ['2.0.0','2.1.0','3.0.0','3.0.1',version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
+  for (const tag of ['2.0.0','2.1.0','3.0.0','3.0.1','3.0.2',version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
   assert.match(read('/preview/index.html'), /Interactive screenshot tour · TeleOS for Mac 2\.1\.0/)
   const files = read('/docs/saves/index.md')
   for (const title of ['Comet Run 4.1.0','Lantern Isles 1.4.0','Soccer Breaker: Rebound 1.1.0','Splitstone 1.3.0','Sustain 1.3.0']) {
@@ -298,7 +304,7 @@ test('Boot has a separate developer path, technical steps and independent device
   assert.deepEqual([...entry.querySelectorAll('.boot-paths a')].map(a=>a.getAttribute('href')),bootGuides.map(g=>g.url))
   for (const url of [hub,...bootGuides.map(g=>g.url)]) {
     const page = pages.get(url)
-    assert.match(page.querySelector('.boot-preview').textContent,/Developer preview/)
+    assert.match(page.querySelector('.boot-preview').textContent,/Developer preview 3\.0\.3/)
     assert.equal(page.querySelector('.rail a[aria-current="page"]').getAttribute('href'),url)
     assert.match(read(url+'index.md'),/ISO/)
     assert.doesNotMatch(read(url+'index.md'),/\[\[bootpaths\]\]/)
@@ -323,6 +329,8 @@ test('Boot has a separate developer path, technical steps and independent device
     boot+'/blob/main/LICENSE','corresponding source']) assert.ok(device.includes(text),text)
   const updates = read(hub+'updates/index.md')
   assert.match(updates,/Online console updates are off/)
+  assert.match(updates,/snapshot trial trial-303 --upgrade-from-6\npython3 boot\.py boot --image FOLDER --portable trial-303/)
+  assert.match(updates,/return to the original build 6 image and volume/)
   for (const text of ['Use ISO version','Try TeleOS','snapshot trial','trusted shop','portable','signature']) assert.ok(updates.includes(text),text)
 })
 
@@ -426,9 +434,48 @@ test('shop instructions describe manual trust, revocation and both installation 
   for (const setting of ['Get notified about updates', 'Mark as unread', 'Mark as read']) {
     assert.ok(guide.textContent.includes(setting), setting)
   }
+  const controls = Array.from(guide.querySelectorAll('table tr'), row =>
+    Array.from(row.querySelectorAll('td'), cell => cell.textContent))
+  for (const [label, pad] of [['Reach shop options from the first shelf', 'Up'], ['Refresh from a shelf', 'Y'],
+    ['Save or remove a favorite', 'X']]) {
+    assert.ok(controls.some(([action, , button]) => action === label && button === pad), label)
+  }
   assert.ok(guide.querySelector('img[src*="shop-install.webp"]'))
   assert.ok(guide.querySelector('img[src*="shop-trust.webp"]'))
   assert.ok(pages.get('/docs/controllers/').querySelector('main').textContent.includes('Menu haptics'))
+})
+
+test('shop source examples pair the listing with one companion and a separate player review', () => {
+  const guide = pages.get('/developers/shops/').querySelector('main')
+  const help = pages.get('/docs/shops/').querySelector('main')
+  assert.ok(guide.querySelector('#source-moves'))
+  assert.ok(help.querySelector('#source-change'))
+  assert.ok(guide.querySelector('a[href="/docs/shops/#source-change"]'))
+  assert.ok(help.querySelector('a[href="/developers/shops/#source-moves"]'))
+  assert.ok(help.querySelector('a[href="/developers/boot/updates/#games"]'))
+  assert.ok(help.textContent.includes('Refresh → Restore Catalog…'))
+  assert.ok(help.textContent.includes('review a single check at a trusted shop with a controller'))
+  const examples = [...guide.querySelectorAll('pre code')].map(el => el.textContent.trim())
+  const listing = examples.find(example => example.startsWith('<cartridge id="studio.fireflies">') &&
+    example.includes('<identity '))
+  const moves = examples.find(example => example.startsWith('<sourceMoves format="1" shop="example.night-sky">'))
+  assert.ok(listing && moves)
+  const destination = listing.match(/<repository>([^<]+)<\/repository>/)[1]
+  assert.ok(moves.includes('<to url="' + destination + '"'))
+  assert.ok(moves.includes('<move id="studio.fireflies" kind="cartridge">'))
+  const identity = listing.match(/<identity ([^>]+)\/>/)[1]
+  assert.ok(moves.includes(identity))
+  assert.equal(moves.match(/<move /g).length, 1)
+  assert.ok(/<commit>[a-f0-9]{40}<\/commit>/.test(listing))
+  assert.ok(!moves.includes('<commit>'))
+  assert.ok(examples.includes('node "UNIVERSAL/tools/project.cjs" --check shop "WORKSPACE/MyShops/Projects/NightSky"'))
+  assert.ok(guide.textContent.includes('Source Moves 1 · declarations checked'))
+  assert.ok(guide.querySelector('a[href$="/docs/SOURCE-MOVES.md#wire-contract"]'))
+  assert.ok(guide.textContent.includes('ignore the companion file'))
+  for (const phrase of ['Shop options', 'first shelf', 'version beside the refresh status', 'enabled automatic checks',
+    'Review New Source', 'Accept New Source', 'Change Update Source']) {
+    assert.ok(help.textContent.includes(phrase), phrase)
+  }
 })
 
 test('the Gallery shares its titles, anchors and approved artwork with search and Markdown', () => {

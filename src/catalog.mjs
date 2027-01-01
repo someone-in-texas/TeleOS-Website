@@ -6,8 +6,9 @@ export const platform = 'https://github.com/someone-in-texas/TeleOS-Platform'
 export const websiteRepo = 'https://github.com/someone-in-texas/TeleOS-Website'
 // Historical tour captures, the current Mac release and the guide series have independent versions.
 export const tourVersion = '2.1.0'
-export const version = '3.0.2'
-export const macBuild = 29
+export const version = '3.0.3'
+export const macBuild = 31
+export const bootVersion = '3.0.3'
 export const guideVersion = '3.0'
 export const installPrompt = 'Read https://teleos.games/agents.md and help me install and verify TeleOS on this computer. Check for an existing copy first. Use TeleOS for Mac on macOS or TeleOS Universal on Windows or Linux. Follow the chosen project’s docs/agent-install-instructions.md and preserve my games and saves.'
 export const gamePrompt = 'Read AGENTS.md and the game authoring guide for my edition of TeleOS. Ask about my idea, players and controls. Build a small playable prototype in a new game folder and let me try it. Use Universal Saves for progress. Help me test and polish the game.'

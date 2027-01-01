@@ -36,7 +36,9 @@ You can open **Settings → System → System settings** in TeleOS to set up the
 
 ## Inside the image {#architecture}
 
-Boot 3.0.2 build 6 [pins a specific revision](https://github.com/someone-in-texas/TeleOS-Boot/blob/main/sources.lock.json) of Universal build 99 from the [boot-integration branch](https://github.com/someone-in-texas/TeleOS-Universal/tree/boot-integration). The build tools fetch it for you. Universal identifies the shared Platform contract. This lets the image run the same cartridges, shop listings and controller profiles as the desktop console. [Game development](/developers/first-cartridge/) needs only your usual edition.
+Boot 3.0.3 build 7 [pins a specific revision](https://github.com/someone-in-texas/TeleOS-Boot/blob/main/sources.lock.json) of Universal build 101 from the [boot-integration branch](https://github.com/someone-in-texas/TeleOS-Universal/tree/boot-integration). The build tools fetch it for you. Universal identifies the shared Platform contract. This lets the image run the same cartridges, shop listings and controller profiles as the desktop console. [Game development](/developers/first-cartridge/) needs only your usual edition.
+
+**Coming from build 6?** Use a new image and [upgrade only a copy of your VM library](/developers/boot/updates/#from-6). Keep your original image and data together for recovery.
 
 The UEFI loader starts a Debian amd64 kernel. Early startup checks the compressed system against its recorded hash, mounts it read-only and puts changes in memory. An unprivileged player session opens the Boot menu, then the console. Returning to Boot leaves the operating system running. A [console update](/developers/boot/updates/#inside) can change Home without replacing the kernel or the drivers.
 

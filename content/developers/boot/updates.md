@@ -1,6 +1,6 @@
 ## Three things can change {#layers}
 
-Imagine your ISO came with TeleOS 3.0.2. You install a newer console, then update a game. Choosing **Use ISO version** starts the original console again. The updated game stays in your library. You don’t need to rewrite the USB drive to make that choice.
+Imagine your ISO supports a signed console update. You install that update, then update a game. Choosing **Use ISO version** starts the original console again. The updated game stays in your library. You don’t need to rewrite the USB drive to make that choice.
 
 | What changes | Where to look | What stays in place |
 | --- | --- | --- |
@@ -17,9 +17,11 @@ Connect to the network. For the project VM, use `python3 boot.py boot --network`
 1. On a device with a controller, choose **Play with gamepads** and confirm. Open **Discover**, choose the **TeleOS Game Gallery** or another shop you already trust for games, then pick a free listing.
 2. If the listing needs a current version, choose **Check Preview…**. Review its source. Release all controls, press Right, release, then confirm with A on the same controller. This checks the preview.
 3. Select **Install…** or **Update…**. Review the game, source and version, then confirm the separate installation request with the same gesture. B cancels. Wait for completion before leaving the shop.
-4. Look for the game on Home. Later, use **Y** on the trusted shop shelf to check its catalog. A catalog refresh and an individual game update have separate confirmations.
+4. Look for the game on Home. Press **Up** on the first shelf to reach the wishlist heart, then **Right** for Refresh. **Y** opens the checks directly. Choose **Check Now** to review a single check at a trusted shop. A catalog refresh and an individual game update have separate confirmations.
 
 If **Review Installation** is dimmed, check the network, the game’s eligibility, the shop’s trust and whether you have a suspended game. Close the game after saving. A fresh controller check requires the original pad to stay connected. New trust decisions and some manual imports still need a window, keyboard or pointer. **F11** changes window mode. [Read about shop trust](/docs/shops/).
+
+If a game changes repositories, [review the new source](/docs/shops/#source-change) before deciding whether to switch the installed copy’s update source. You can cancel either step and keep playing. A change of owner or an untrusted shop requires a windowed desktop review.
 
 ## Review a console update {#console}
 
@@ -66,6 +68,22 @@ Keep the old image, its checksum and a separate copy of your test data. For Deve
 
 - **VM.** Power it off and replace the virtual DVD. With the project launcher, select the new folder with `--image FOLDER`. Attach only a compatible copy of the library. To go back, use the old image and its original, untouched data copy.
 - **Dedicated PC.** Write a verified image to a second, empty USB drive using the [hardware checklist](/developers/boot/device/#media). Boot the new drive once. Keep the working drive for recovery. Replacing the ISO remains a manual operation.
+
+### Move a VM library from build 6 to build 7 {#from-6}
+
+Boot 3.0.3 needs a new image. Build 7 can store pending changes to game sources that build 6 cannot read. Keep the build 6 ISO and its original volume together. These instructions apply only to the experimental VM volumes created with the Boot tools.
+
+1. Shut down the old guest cleanly. Preserve the complete volume folder. If you built the new image in another checkout, copy the entire private volume directory into the new checkout’s `.local/volumes/` under the same name. Use an unused destination, keep permissions private and check that the copy includes the metadata and every disk file.
+2. From the build 7 checkout, replace `trial` with the old volume name, `trial-303` with an unused name and `FOLDER` with the new image folder. The first command requests a one-way upgrade on the copy.
+
+```sh
+python3 boot.py snapshot trial trial-303 --upgrade-from-6
+python3 boot.py boot --image FOLDER --portable trial-303
+```
+
+3. Check progress and settings, shut down cleanly and start the copy again. If Boot rejects the volume, power off and return to the original build 6 image and volume. Keep the rejected copy for inspection. Never edit a compatibility marker or attach the upgraded copy to the old image.
+
+[Read the full Boot recovery guide](https://github.com/someone-in-texas/TeleOS-Boot/blob/main/docs/updates.md#moving-to-boot-303).
 
 ### Plan a change with Codex {#codex}
 
