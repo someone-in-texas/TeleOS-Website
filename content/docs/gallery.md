@@ -10,7 +10,7 @@ A capture during play records the game ID, title and supplied version. A capture
 
 Open **Gallery** on Home or press **V** there. You can also use **⇧⌘G** on Mac or **Ctrl+Shift+G** on Windows and Linux. Choose a photo with Enter, **A** or a click.
 
-![TeleOS Gallery with a selection of game and console screenshots](/assets/screens/gallery.webp)
+![Universal’s Gallery with five Comet Run captures and one Home screen, sorted newest first](/assets/screens/gallery.webp)
 
 | Action | Keyboard | Controller |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Open **Gallery** on Home or press **V** there. You can also use **⇧⌘G** on M
 
 Open a shot and select **Filters**. Choose Sepia, B&W, Wireframe, Neon Glow, Pixel, Twilight, Halftone or Instant. Toggle **Before / After** with **I** or **X**. **Save a Copy** writes a new full-resolution PNG. Your original is preserved. Press **Esc** or **B** to leave without saving.
 
-![A Neon Glow preview with Save a Copy selected](/assets/screens/photo-filters.webp)
+![Universal previews Neon Glow on a four-player Comet Run race, with Save a Copy at the lower right](/assets/screens/photo-filters.webp)
 
 ## Move your Gallery {#transfer}
 

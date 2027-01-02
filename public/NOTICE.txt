@@ -20,6 +20,12 @@ created with OpenAI image generation and a Blender rendering of a game night
 with two concept controllers. The controller design illustrates the software.
 https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/68b0440d763733f66d3e31f004d6ea4168243fb9/NOTICE
 
+The Gallery guide shows TeleOS Universal and Comet Run 5.1.0.
+Both films include gameplay from the same Comet Run version.
+Pass the controller also shows photo filters from TeleOS for Mac.
+https://github.com/someone-in-texas/TeleOS-for-Mac/blob/164db4e417bd6844726d174b0c2d4797c9d2703d/NOTICE
+https://github.com/someone-in-texas/TeleOS-Universal/blob/4d032580d2e138004d2326fef2a7dc3cc0ad1611/NOTICE
+
 The paper boat and mountain lake in For Artists are original SVG drawings
 for this guide. The social preview shows the built-in example.
 
@@ -28,6 +34,7 @@ with the creator’s permission. They retain their own media terms and credits.
 The four Sustain captures are hosted by the Game Gallery.
 https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/blob/a452280381d06c966d22cab56289119d7749ce2e/site/credits.txt
 https://github.com/someone-in-texas/TeleOS-for-Mac/tree/c812098de2dd514f787e40d3b1f918a772725e88
+https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/bdea7440bc73122929ba80ed659dadbc21ddc281/NOTICE
 https://github.com/someone-in-texas/Splitstone-for-TeleOS/tree/10acb3381a3f67473cc10a5c651765eace8773bf
 https://github.com/someone-in-texas/Lantern-Isles-For-TeleOS/blob/d4ac3f723242cdecbdf9a82c9199d0fcd1f2afa0/site/credits.txt
 https://github.com/someone-in-texas/Sustain/tree/6b060f2011ce1a103cc8675ef20f6493ad11b067

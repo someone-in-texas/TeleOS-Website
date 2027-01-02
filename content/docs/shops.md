@@ -45,7 +45,7 @@ The heart saves a listing on this computer. The same game in two shops can share
 
 ## Install or update a game {#install}
 
-**Using Universal?** Browsing and installing have separate requirements. Remote installs need the [channel helper](/docs/games/#github). For gamepad installs, enable [controller support](/docs/controllers/#support) too. If you see **Check preview first**, use **Check Preview** in a window. For an update, open **Review Update** and **Check Source** when prompted.
+**Using Universal?** The Windows and Linux launcher prepares the [channel helper](/docs/games/#github) automatically. With **Checks only**, you can browse and check for updates. Installing from a remote shop needs the native helper. For gamepad installs, enable [controller support](/docs/controllers/#support) too. If you see **Check preview first**, use **Check Preview** in a window. For an update, open **Review Update** and **Check Source** when prompted.
 
 1. Save and close any suspended game. Wait for screenshots to finish saving.
 2. Open a game in a trusted shop. Choose **Install**, or **Update** for a newer version of the same game from that shop.
@@ -79,7 +79,7 @@ Open **Settings → Shops → Manage Shops** with a mouse or keyboard in a norma
 
 ![Manage Shops shows the TeleOS Game Gallery, its source and the Untrust control. Orbit Arcade is an example shop.](/assets/screens/shop-trust.webp)
 
-**Trust includes future games and updates.** Anyone with a connected controller can install them without reviewing each repository. Games run code on your computer and may use the internet. Only trust a shop if you’re comfortable with its curator choosing those sources. For a local shop, consider who can edit its files.
+**Trust includes future games and updates.** Anyone with a connected controller can install them without reviewing each repository. Games run code on your computer and may use the internet. Only trust a shop if you’re comfortable with its curator choosing those sources. On Mac, you can also trust a local shop. Consider who can edit its files. Universal asks you to review local shop packages individually. Trust never enables daily checks or automatically installs anything.
 
 ### Approve just one version {#individual}
 
@@ -97,13 +97,13 @@ Press **Y** on a shelf or select the refresh icon.
 
 **Missing catalog?** Keep your subscription and connect to the internet. If TeleOS still has the listing history, it can recover the catalog. On Mac, refresh the shop. In Universal or Boot, open **Discover → Manage Shops**, select the shop and choose **Refresh → Restore Catalog…** in a regular window.
 
-If you’ve enabled automatic checks, TeleOS 3.0.3 can check a saved shop sooner after a TeleOS upgrade, then return to its daily schedule. You can always check manually. A failed check leaves the last verified catalog and cached images available.
+If you’ve enabled automatic checks for a shop, TeleOS can check it sooner after an upgrade, then return to its daily schedule. On Mac, use **Settings → Shops → Automatic shop checks**. The game and controller prompt leaves this setting alone. You can always check manually. A failed check leaves the last verified catalog and cached images available.
 
 **To add another shop**
 
 1. Ask the creator for the shop’s GitHub address. In a normal window, open **Discover → Manage Shops → Add Shop**. Paste the address and choose **Check Shop**. For a catalog on your computer, use **Local folder**.
-2. Review the owner, address and shop ID. **Trust this shop for game installs and updates** starts unchecked. Leave it off to review each download, or check it to allow controller installs and updates.
-3. Choose **Add Shop**. If you checked the box, read the risk warning and choose **Trust Shop** to continue. **Cancel** stops the addition.
+2. Review the owner, address and shop ID. On Mac, **Trust this shop for game installs and updates** starts unchecked. If you check the box, read the warning after choosing **Add Shop** and confirm **Trust Shop** to continue.
+3. On Universal, choose **Add Shop** to add an untrusted shop. You can then select a GitHub shop in **Manage Shops** and choose **Trust shop**. Both editions keep per-game review until you confirm trust.
 
 Removing a shop clears its trust and leaves installed games, controller profiles and saves in place. To restore the official shop, use [the Game Gallery address](https://github.com/someone-in-texas/TeleOS-Game-Gallery). When you add it back yourself, the trust box starts unchecked.
 

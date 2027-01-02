@@ -16,7 +16,7 @@ Open Comet Run on Home. Choose **Quick Race → Sunset Canyon → 60 seconds →
 
 Steer through gold rings, collect crystals and time a boost just before impact. The shield lasts a little under a second.
 
-A glint circles the ring on a perfect pass. At a red fence, aim the center of your ship between the arrows. Once the clean gate counter goes up, you can turn toward the next prize.
+In Comet Run 5.1, a gold ring lights up blue as you fly through it. Aim for the center to earn a perfect pass. At a red fence, aim the center of your ship between the arrows. Once the clean gate counter goes up, you can turn toward the next prize.
 
 ## Start a multiplayer race {#race}
 
@@ -28,13 +28,15 @@ Choose a world and a duration in **Quick Race**. **Fly now** lets a new player j
 
 Choose **Fly again** to keep the crew or **Starting grid** to change seats. [Play on your TV](/tv/#multiplayer).
 
+![Four ships approach the checkered line in Sunset Canyon with one second left](/assets/screens/comet-finish.webp)
+
 ## Collect campaign stars {#campaign}
 
 Each of six pilot files tracks its own credits, upgrades, records and campaign checkpoint. Name a pilot and try **First Light**. Collect four rings and stay alive for 90 seconds. Complete the first goal and finish with hull remaining to unlock the next course.
 
 Each of the 14 courses offers three stars. Return for the challenge or high-score star on another successful flight. A ghost can show your previous best line.
 
-![An orange ship banks toward a gold ring between two rocks in First Light](/assets/screens/comet-canyon.webp)
+![A perfect pass through a gold ring earns 150 points in First Light](/assets/screens/comet-canyon.webp)
 
 ![A Comet Run racer pursuing a ghost through Sunset Canyon](/assets/screens/comet-ghost.webp)
 
@@ -64,6 +66,12 @@ To move one pilot to another computer, close Comet Run and open **Settings → S
 
 ## Try a different challenge {#modes}
 
-**Endless** changes worlds every 40 seconds as your speed increases. **Daily Run** gives everyone a stock ship on the same 150-second route for the Mac’s local date. **Radio** lets you follow the world soundtrack or choose a favorite track.
+**Endless** changes worlds every 40 seconds as your speed increases. **Daily Run** gives everyone a stock ship on the same 150-second route for your local date.
+
+## Pick a soundtrack {#radio}
+
+Open **Radio** on the title screen or pause a flight. Choose **By world** to alternate between each world’s two songs, or pick one of the 14 tracks to play on repeat. Use the shoulder buttons or the `[` and `]` keys to skip. All the music plays offline.
+
+![Wild Meridian plays on Flight Radio with new and original tracks listed for each world](/assets/screens/comet-radio.webp)
 
 [Full Comet Run guide and scoring](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/COMET-RUN.md)

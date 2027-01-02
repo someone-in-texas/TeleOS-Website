@@ -23,7 +23,7 @@ Read the selected checkout’s `AGENTS.md` and any instructions in the game, pro
 | Browse shops in Discover | [Play Games](/play-games/index.md) and [Shops player guide](/docs/shops/index.md) |
 | Contribute to a console or Platform | [Contributor instructions](#console) |
 | Create or validate a shop | [Shop guide](/developers/shops/index.md) and [shop specification](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/SHOP-SPEC.md) |
-| Update or recover | [Update guide](/docs/updates/index.md) and [source and recovery notes](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md) |
+| Update or recover | [teleos.games/update-help](/update-help/) for the player prompt and edition-specific checks, [Update guide](/docs/updates/index.md) and [source and recovery notes](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md) |
 | Help with TeleOS Boot | [Boot checklist for agents](#boot) and [developer preview guide](/developers/boot/index.md) |
 
 ## Install with Codex {#install}
@@ -35,6 +35,8 @@ For a first installation, the user can start a local Codex session on their comp
 ```
 
 On a fresh TeleOS installation, both editions put [Comet Run](/docs/updates/#install) in `MyCartridges/`. If a player removed it, respect that choice on updates. [Reinstall it from the Game Gallery](/docs/troubleshooting/#missing) only on request.
+
+Before opening a desktop installation, explain the [two update settings](/docs/updates/#check). Eligible copies check GitHub for TeleOS updates by default. Game and controller checks start off. Let the player answer the prompt and review sources. Preserve earlier choices. Checks grant no authority to install software.
 
 ### On Windows or Linux {#universal}
 

@@ -12,6 +12,8 @@ Imagine your ISO supports a signed console update. You install that update, then
 
 ## Install or update a game {#games}
 
+Boot already starts Universal with the native helper for game and controller updates on both keyboard and devices images. There’s nothing to compile in Boot. A compatible [console update](#console) keeps using the helper on the ISO. Replacing the helper itself requires a [new image](#replace).
+
 Connect to the network. For the project VM, use `python3 boot.py boot --network`. A regular offline boot can show the included catalog even when it can’t reach a game’s source.
 
 1. On a device with a controller, choose **Play with gamepads** and confirm. Open **Discover**, choose the **TeleOS Game Gallery** or another shop you already trust for games, then pick a free listing.

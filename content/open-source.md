@@ -38,9 +38,13 @@ For Universal, read its [contributor instructions](https://github.com/someone-in
 
 ## Release notes {#releases}
 
+[TeleOS for Mac 3.0.4, build 32](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.4) and the [TeleOS Universal 3.0.4, build 102 · development preview](https://github.com/someone-in-texas/TeleOS-Universal/releases/tag/v3.0.4) let you [choose which updates to check for](/docs/updates/#check). Eligible desktop copies check for TeleOS releases by default. Checks for games and controllers start off. Keep your existing choices or change them in Settings. Checks never install updates.
+
+Both include Game Gallery 1.2.12 and [Comet Run 5.1.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.1.0) for offline setup. For an existing library, [review game updates separately](/docs/updates/#install). See [update help](/update-help/) before replacing a console.
+
 [TeleOS for Mac 3.0.3, build 31](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) includes Game Gallery 1.2.8. When a game moves, you can [review the new source](/docs/shops/#source-change) and keep browsing. On the first shelf, press **Up** for Wishlist and Refresh. The [TeleOS Developer Log](/docs/controls/#settings) in Help & About lists the changes.
 
-The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) (3.0.3, build 100) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
+The [TeleOS Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal) runs from source on Windows and Linux. Check [desktop coverage and known limits](/docs/compatibility/#universal) before you install. [TeleOS Platform](https://github.com/someone-in-texas/TeleOS-Platform) hosts the shared specifications and tests. Players only need their console edition.
 
 [TeleOS Boot 3.0.3, build 7](/developers/boot/) is a source-only developer preview for x86-64 UEFI systems. Moving from build 6 requires a [new image and a separate copy of your test library](/developers/boot/updates/#from-6).
 
@@ -58,4 +62,4 @@ All games in the official [TeleOS Game Gallery](/game-gallery/) are free to play
 
 Check **Settings → Help & About → TeleOS Developer Log** on your Mac for notes matching the installed build. See the [2.0.0 release on GitHub](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.0.0), or jump to [Discover in the walkthrough](/overview/#chapter-discover).
 
-[View all releases](https://github.com/someone-in-texas/TeleOS-for-Mac/releases) · [Website media and credits](/NOTICE.txt)
+[Mac releases](https://github.com/someone-in-texas/TeleOS-for-Mac/releases) · [Universal preview releases](https://github.com/someone-in-texas/TeleOS-Universal/releases) · [Website media and credits](/NOTICE.txt)

@@ -6,11 +6,11 @@ export const platform = 'https://github.com/someone-in-texas/TeleOS-Platform'
 export const websiteRepo = 'https://github.com/someone-in-texas/TeleOS-Website'
 // Historical tour captures, the current Mac release and the guide series have independent versions.
 export const tourVersion = '2.1.0'
-export const version = '3.0.3'
-export const macBuild = 31
+export const version = '3.0.4'
+export const macBuild = 32
 export const bootVersion = '3.0.3'
 export const guideVersion = '3.0'
-export const installPrompt = 'Read https://teleos.games/agents.md and help me install and verify TeleOS on this computer. Check for an existing copy first. Use TeleOS for Mac on macOS or TeleOS Universal on Windows or Linux. Follow the chosen project’s docs/agent-install-instructions.md and preserve my games and saves.'
+export const installPrompt = 'Use https://teleos.games/agents.md or https://github.com/someone-in-texas/TeleOS-Platform/blob/main/INSTALL.md to install and verify TeleOS on this computer. Check for an existing copy first and ask before changing it. Preserve my games and saves.'
 export const gamePrompt = 'Read AGENTS.md and the game authoring guide for my edition of TeleOS. Ask about my idea, players and controls. Build a small playable prototype in a new game folder and let me try it. Use Universal Saves for progress. Help me test and polish the game.'
 
 export const variants = [
@@ -38,6 +38,7 @@ export const groups = [
     ['docs/gallery', 'Gallery', 'Capture a moment', 'Take screenshots, browse the gallery, try a filter and find your original files.', 'images'],
     ['docs/saves', 'Saves & play stats', 'Universal Saves and play stats', 'Move progress between computers, choose files to share, recover older versions and check storage use.', 'chart-no-axes-column'],
     ['docs/updates', 'Updates', 'Keep TeleOS up to date', 'Review a release, install it on your terms and recover a previous copy.', 'refresh-cw'],
+    ['update-help', 'Update help', 'Update TeleOS safely', 'Keep your games, saves and settings. Choose the edition you play to see how to update it and get back to your current version.', 'shield-check'],
     ['docs/compatibility', 'Compatibility', 'Check your edition', 'Compare Mac, Windows and Linux setup. Try the five-minute Compatibility Check in TeleOS Universal and review the results privately.', 'monitor-check'],
     ['docs/troubleshooting', 'Troubleshooting', 'Fix common problems', 'Get past missing tools, a blank cover, a silent controller or an unavailable update.', 'life-buoy'],
   ]],
@@ -129,13 +130,13 @@ export const screens = [
 
 const comet = screens.find(screen => screen.id === 'comet-run')
 export const worlds = [
-  ['sunset-canyon', 'Sunset Canyon', 'ghost', 'Start with First Light. Steer through four rings and keep your ship in the air for 90 seconds. On a return flight, chase the ghost of your best run.', 'A ghost ship on a glowing road over the canyon at sunset.'],
-  ['ember-gorge', 'Ember Gorge', 'ember', 'Fly by headlight in Firefly Pass. Choose a fork through the fireflies, then time a boost to break through the hot rocks.', 'A ship flies through Ember Gorge under a crescent moon.'],
-  ['aurora-fjord', 'Aurora Fjord', 'fjord', 'In Ice Dance, follow the trail of crystals as it curves across the ice. Keep an eye out for drifting obstacles on the way to Whiteout.', 'Crystals and a gold ring reflect in the ice beneath a blue-green aurora.'],
-  ['midnight-fjord', 'Midnight Fjord', 'midnight', 'Moonwake puts gates on the ice after dark. Watch the reflections ahead of your ship to see where the next gap will open.', 'Fence lights reflected in the icy road at midnight.'],
+  ['sunset-canyon', 'Sunset Canyon', 'ghost', 'Start with First Light. Steer through four rings and keep your ship in the air for 90 seconds. On a return flight, chase the ghost of your best run.', 'The translucent ship from a best flight lines up with a gold ring beside the current pilot.'],
+  ['ember-gorge', 'Ember Gorge', 'ember', 'Fly by headlight in Firefly Pass. Choose a fork through the fireflies, then time a boost to break through the hot rocks.', 'Two gold rings flank a rock above the lava in Firefly Pass.'],
+  ['aurora-fjord', 'Aurora Fjord', 'fjord', 'In Ice Dance, follow the trail of crystals as it curves across the ice. Keep an eye out for drifting obstacles on the way to Whiteout.', 'A ship heads for a gold ring beside a rock on the ice under a blue-green aurora.'],
+  ['midnight-fjord', 'Midnight Fjord', 'midnight', 'Moonwake puts gates on the ice after dark. Watch the reflections ahead of your ship to see where the next gap will open.', 'A gold ring marks the gap in a red gate under the full moon.'],
   ['voltage-city', 'Voltage City', 'city', 'Thread the gates in Rush Hour and High Voltage. Boosting can save your ship in a pinch. You need a clean pass for the gate to count.', 'A Comet Run pilot approaches a glowing gate in Voltage City.'],
-  ['glow-gardens', 'Glow Gardens', 'gardens', 'Grab a magnet to draw crystals in from a distance. Steer through the rings yourself to keep the streak alive in Wild Honey and Afterglow.', 'A racer collecting crystals with a magnet in Glow Gardens.'],
-  ['black-sun', 'Black Sun', 'eclipse', 'Weave between narrow gates and drifting asteroids in Solar Flare and Event Horizon. Hold a boost in reserve for a close call.', 'Asteroids drift across the track under a solar eclipse.'],
+  ['glow-gardens', 'Glow Gardens', 'gardens', 'Grab a magnet to draw crystals in from a distance. Steer through the rings yourself to keep the streak alive in Wild Honey and Afterglow.', 'A magnetic field surrounds a ship following a trail of gold crystals through Glow Gardens.'],
+  ['black-sun', 'Black Sun', 'eclipse', 'Weave between narrow gates and drifting asteroids in Solar Flare and Event Horizon. Hold a boost in reserve for a close call.', 'A ship approaches a ring between two asteroids under a solar eclipse.'],
 ].map(([slug, heading, image, description, alt]) => ({
   ...comet, heading, description, alt, image:'comet-' + image, title:'Comet Run · ' + heading,
   url:comet.url + slug + '/',

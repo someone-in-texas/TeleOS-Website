@@ -28,7 +28,18 @@ function snippet(content, language, index) {
 
 const bootOverview = readingOrder.find(page => page.id === 'developers/boot')
 const bootSection = [bootOverview, ...bootGuides]
+const editions = [
+  ['universal', 'Universal', 'Windows or Linux', 'monitor'],
+  ['boot', 'Boot', 'Live ISO or VM', 'disc-3'],
+  ['mac', 'Mac', 'TeleOS for Mac', 'laptop'],
+]
 const components = {
+  editions: {
+    html: () => `<nav class="update-editions" aria-label="Choose your TeleOS edition">${editions.map(([id,name,detail,symbol]) =>
+      `<a href="#${id}">${icon(symbol,24)}<strong>${name}</strong><span>${detail}</span>${icon('arrow-down',16)}</a>`
+    ).join('')}</nav>`,
+    markdown: editions.map(([id,name,detail]) => `- [${name} · ${detail}](#${id})`).join('\n'),
+  },
   bootpaths: {
     html: () => `<nav class="boot-paths" aria-label="TeleOS Boot guides">${bootGuides.map(page =>
       `<a href="${page.url}"><span>${icon(page.icon,22)}</span><strong>${esc(page.label)}</strong>${arrow}</a>`

@@ -18,7 +18,7 @@ Want a small example? [Download Orbit Tap](/downloads/orbit-tap.zip) or [play it
 
 ## Install from GitHub {#github}
 
-In the Universal development preview, direct GitHub downloads and remote shop installs require the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#add-from-github). You can still [add a local game](#local) without it.
+On Windows and Linux, Universal prepares the [native channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/updates.md#shop-markers) at launch when a suitable C compiler is available. This helper lets you install from GitHub or a remote shop after review. If **Review updates** says **Checks only**, you can still check for updates and [add a local game](#local).
 
 In a normal window, select **Add Game → Add Manually… → From GitHub…** and enter the repository’s HTTPS address in the form `https://github.com/OWNER/REPO`. Use the repository itself, without branch links, credentials or a ZIP suffix. It needs a root manifest and built game files.
 

@@ -157,21 +157,24 @@ test('guides distinguish the Mac reference, the guide series and the Universal d
   assert.match(article,/Start Star Trail/)
   assert.match(article,/Nothing is sent automatically/)
   assert.match(article,/Ubuntu 24\.04/)
-  assert.match(article,/Build 100 passed the core software checks.*All 16 save transfers/)
+  assert.match(article,/Build 102 passed the core software checks.*All 16 save transfers/)
   assert.match(read('/docs/compatibility/index.md'),/x64 and ARM64/)
   for (const path of ['/agents.md','/llms.txt','/install/index.md','/install/linux/index.md','/install/windows/index.md']) {
     assert.match(read(path),/development preview/i,path)
   }
   for (const {markdown} of guides) assert.doesNotMatch(read(markdown),/\{\{(?:macBuild|macVersion|guideVersion|installPrompt|gamePrompt)\}\}/)
   const releases = read('/open-source/index.md')
-  assert.match(releases,/Universal development preview.*3\.0\.3, build 100/)
+  assert.ok(releases.includes('[TeleOS Universal '+version+', build 102 · development preview]('+universal+'/releases/tag/v'+version+')'))
+  assert.ok(releases.includes(universal+'/releases)'))
+  assert.match(releases,/Game Gallery 1\.2\.12.*Comet Run 5\.1\.0.*releases\/tag\/v5\.1\.0/)
+  assert.ok(releases.includes('/update-help/'))
   assert.match(releases,/TeleOS Boot 3\.0\.3, build 7.*#from-6/)
   assert.match(releases,/Game Gallery 1\.2\.8.*#source-change/)
   assert.match(read('/docs/controls/index.md'),/Help & About → TeleOS Developer Log.*Game Details/)
   assert.match(read('/docs/shops/index.md'),/saved catalog can be older.*Keep your subscription/)
   assert.ok(releases.includes('TeleOS for Mac '+version+', build '+macBuild))
   assert.ok(releases.includes('https://github.com/someone-in-texas/Comet-Run-for-TeleOS/releases/tag/v5.0.0'))
-  for (const tag of ['2.0.0','2.1.0','3.0.0','3.0.1','3.0.2',version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
+  for (const tag of ['2.0.0','2.1.0','3.0.0','3.0.1','3.0.2','3.0.3',version]) assert.ok(releases.includes(repo+'/releases/tag/v'+tag))
   assert.match(read('/preview/index.html'), /Interactive screenshot tour · TeleOS for Mac 2\.1\.0/)
   const files = read('/docs/saves/index.md')
   for (const title of ['Comet Run 4.1.0','Lantern Isles 1.4.0','Soccer Breaker: Rebound 1.1.0','Splitstone 1.3.0','Sustain 1.3.0']) {
@@ -428,7 +431,8 @@ test('Play Games features selected titles and links to the full Gallery outside 
 
 test('shop instructions describe manual trust, revocation and both installation routes', () => {
   const guide = pages.get('/docs/shops/').querySelector('main')
-  for (const phrase of ['trusted by default','Manage Shops','Untrust','starts unchecked','Trust Shop','future games and updates','Approve for Pad']) {
+  for (const phrase of ['trusted by default','Manage Shops','Untrust','starts unchecked','Trust Shop','future games and updates','Approve for Pad',
+    'review local shop packages individually','Trust never enables daily checks','untrusted shop']) {
     assert.ok(guide.textContent.includes(phrase),phrase)
   }
   for (const setting of ['Get notified about updates', 'Mark as unread', 'Mark as read']) {
@@ -690,6 +694,12 @@ for (const [id,route] of [['overview','/overview/'],['launch','/overview/release
   assert.equal(head.headers.get('accept-ranges'),'bytes')
   assert.equal(head.headers.get('content-type'),'video/mp4')
   const size = Number(head.headers.get('content-length'))
+  if (media.source === id+'.mp4') {
+    const master = readFileSync('dist/media/'+id+'.mp4')
+    assert.equal(size,master.length)
+    assert.equal(media.checksum,'sha256:'+createHash('sha256').update(master).digest('hex'))
+    assert.equal(data.uploadDate,media.uploadDate)
+  }
   for (const [Range,start,end] of [['bytes=0-127',0,127],['bytes=-16',size-16,size-1],['bytes='+(size-10)+'-',size-10,size-1]]) {
     const response = await fetch(src,{headers:{Range}})
     assert.equal(response.status,206)

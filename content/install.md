@@ -6,15 +6,19 @@ Open Codex **on the computer where you want to play**. Start a local chat and pa
 {{installPrompt}}
 ```
 
+Already play TeleOS? Use [teleos.games/update-help](/update-help/) to update your existing copy and keep your library.
+
 1. **Check this computer.** On macOS, choose [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac). On a Windows PC or Linux desktop, choose [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal). If you already have a copy, keep the project and library together and follow its update instructions.
 2. **Review the source.** Check the project address, revision, tools and destination with Codex. A source build runs with your account’s permissions.
 3. **Verify the console.** On a fresh install, look for [Comet Run](/docs/updates/#install) on Home. Start a short race to check your controls.
+
+When TeleOS opens, [console checks](/docs/updates/#check) are on by default for eligible desktops. Game and controller checks are optional and start off. You’ll be asked whether to enable them. Nothing installs automatically when TeleOS checks for updates.
 
 Check your setup for [Mac](/install/mac/), [Windows PC](/install/windows/) or [Linux](/install/linux/).
 
 Keep the project folder for future launches and updates. You only need the edition you chose. [Platform, the website and the Game Gallery](/open-source/#platform) are separate projects for contributors.
 
-New to Terminal? [Set up Codex on your Mac](/docs/terminal/). You can also [read the agent guide](/agents/) or use the [Codex quickstart](https://developers.openai.com/codex/quickstart/).
+New to Terminal? [Set up Codex on your Mac](/docs/terminal/). Read the [agent guide](/agents/) or the [installation instructions on GitHub](https://github.com/someone-in-texas/TeleOS-Platform/blob/main/INSTALL.md). See the [Codex quickstart](https://developers.openai.com/codex/quickstart/) for help with Codex.
 
 > **TeleOS Boot · Advanced setup**\
 > With this source-only developer preview, you can try TeleOS in a virtual machine, start a spare PC from USB or build a dedicated console for your TV. [Explore the Boot guides](/developers/boot/).

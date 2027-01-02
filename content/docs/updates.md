@@ -1,12 +1,32 @@
 ## Check for updates {#check}
 
-Open **Settings → Updates**. Choose **Review updates** if shown, then **Check Now**. The badge on Home means there’s an available version. You can keep playing installed games offline. A failed check leaves them in place.
+Updating the console itself? Start at [teleos.games/update-help](/update-help/) for a backup checklist, edition guides and a prompt you can copy.
 
-**On Windows and Linux**, the Universal development preview checks eligible games and profiles with the [optional channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#update-checks). Your own checkouts stay under **Managed Locally**. Update [the console itself](#manual) separately.
+Open **Settings → Updates → Review updates**. The switches control daily checks on Home. Checks never install software. If you already chose a setting, TeleOS keeps that choice when you upgrade.
 
-![An example game with an update available in TeleOS Settings](/assets/screens/updates.webp)
+- **TeleOS checks** are on by default for eligible desktop installations. Turn it off here at any time. Mac checks the linked official checkout on GitHub. Universal looks for published releases on GitHub.
+- **Game and controller checks** are off by default. When TeleOS asks, choose **Yes** to enable daily checks, **Not now** to wait until your next TeleOS upgrade or **No** to stop asking. You can still turn them on here later.
+- **Check Now** checks eligible games and controllers once. On Mac it also checks the linked console. On Universal, check the console separately under **System → TeleOS updates**.
 
-Automatic checks and GitHub CLI access start off. Daily checks are optional. GitHub receives requests for repository information. TeleOS keeps game saves, photos, play history and controller data on your computer.
+You can keep playing installed games offline. A failed check leaves them in place.
+
+**On Windows and Linux**, starting Universal with `npm run console` automatically prepares the [source checker](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console.md#update-checks). It tells Universal whether to check a shop or a game or controller repository. **Checks only** means you can find updates, but you need the [native helper](/docs/games/#github) to install from GitHub.
+
+Review the sources listed with **Yes** in a normal window. If none are listed, **Yes** remembers your choice. With a mouse or keyboard, choose **Review sources** when eligible packages are ready. Only approved sources can be checked. Your own checkouts stay under **Managed Locally**. Update [the console itself](#manual) separately.
+
+If you see a single **Automatic checks** switch, you’re using an earlier version. You can [update the console](/update-help/) first.
+
+![Mac settings after a manual check. TeleOS checks are on, game and controller checks are off, and Sky Lab has an update.](/assets/screens/updates.webp)
+
+GitHub CLI access and automatic [shop checks](/docs/shops/#manage) have their own settings. GitHub sees your IP address, connection time and requests for repository information. TeleOS keeps game saves, photos, play history and controller data on your computer.
+
+## Universal console notices {#universal-console}
+
+On Windows and Linux, look for **Settings → System → TeleOS updates**. If that entry is missing or online checks are unavailable, use [Update help](/update-help/#universal) on a phone or computer.
+
+**Check now** checks the latest public release once. On an [eligible official copy](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console-updates.md), TeleOS checks at startup or while Home is idle, normally 24 hours after a successful check. This request uses no login and sends no game list. A result can wait until you finish playing.
+
+A TeleOS badge on Home opens **What’s new**, **How to update** and **Later**. Choose **Later** to hide that build on Home. You can still review it in Settings. If a check fails, look at the last successful check and try again when connected. A notice never installs software. Games, shops and Boot images have separate update rules.
 
 ## Review and install {#install}
 
@@ -28,7 +48,7 @@ Select a game or controller in **Settings → Updates** to see its source and al
 
 The review shows changes to that rule before you install. Check the exact commit, too. A branch can include work in progress. If a published tag has moved, wait for the author to release a new version. [How authors choose the rule](/developers/publishing/#policies).
 
-Console maintainers can mark an individual commit with a blank line followed by the exact footer `TeleOS-Update: quiet`. This works for documentation, videos, scripts or any other files. The next regular update includes those changes. It preserves earlier outstanding reminders. Independent games and controllers use their own policies.
+On TeleOS for Mac, console maintainers can mark an individual commit with a blank line followed by the exact footer `TeleOS-Update: quiet`. This works for documentation, videos, scripts or any other files. The next regular update includes those changes. It preserves earlier outstanding reminders. Independent games and controllers use their own policies.
 
 ## Shop updates {#shops}
 
